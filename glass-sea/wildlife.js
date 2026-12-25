@@ -14,10 +14,9 @@ const water = {
   crossing:'M0 0H600V330H398L305 277L159 288L0 227Z'
 };
 
-// Bottom centre of each perch, followed by the width of the animal.
+// Bottom centre and width of the two foreground reef illustrations.
+// The puffin and crab are painted directly into each room's lighting.
 const perches = {
-  pier:['puffin',386,187,59],
-  gate:['crab',72,141,86],
   kelp:['octopus',64,330,99],
   reef:['anemones',150,334,108]
 };

@@ -100,6 +100,7 @@ async function play(url) {
     await checkRoom('Moon Pier');await backdrop('pier');await shot('pier');
     const water=page.locator('#scene .wildlife canvas');
     assert(await water.isVisible());
+    assert.equal(await page.locator('.wildlife img').count(),0,'Puffin is already on the rail');
     assert.equal(await water.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
     assert(await water.evaluate(el=>el.getContext('2d').getImageData(0,0,el.width,el.height).data.some(Boolean)));
     const firstFrame=await water.evaluate(el=>el.toDataURL());
@@ -185,7 +186,9 @@ async function play(url) {
     assert.equal((await whale()).goodbye,true);await tap('close');
     await tap('map');await shot('all');await tap('close');
     await travel('gate');await backdrop('gate-empty');
-    await page.locator('.wildlife img[src="./art/crab.webp"]').evaluate(img=>img.decode());
+    assert.equal(await page.locator('.wildlife img').count(),0,'Crab is already on the pipe');
+    await travel('kelp');await backdrop('kelp-done');
+    await page.locator('.wildlife img[src="./art/octopus.webp"]').evaluate(img=>img.decode());
     await travel('bell');await backdrop('bell-empty');
     await require('./reset.cjs')(page,'meridian.glass-sea.v1','The Glass Sea');
     assert.deepEqual(await whale(),{});

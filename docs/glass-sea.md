@@ -58,9 +58,11 @@ Aster’s fictional sea brings together animals from different oceans. Each link
 
 [The wildlife animation](../glass-sea/wildlife.js) follows the openings in the painted scenes. Watch the fish change direction when the rotors start, or look through Frost Gate after the ice melts. **Settings → Pause motion** keeps the animals in view. Wildlife stays out of the workbench and requires no extra taps.
 
-| Moon Pier | Frost Gate | Kelp Forest | Mirror Reef |
-| --- | --- | --- | --- |
-| ![Puffin](../glass-sea/art/puffin.webp) | ![Rock crab](../glass-sea/art/crab.webp) | ![Octopus](../glass-sea/art/octopus.webp) | ![Sea star, anemones, urchin and sea fan](../glass-sea/art/anemones.webp) |
+Look at the snowy rail in the Moon Pier frames above. When the lamps light up, the puffin leans over the water and casts a shadow across the snow. At Frost Gate the crab grips the pipe behind the clamp. Once the gate opens, it moves towards the bubbles and raises a claw.
+
+| Kelp Forest | Mirror Reef |
+| --- | --- |
+| ![Octopus](../glass-sea/art/octopus.webp) | ![Sea star, anemones, urchin and sea fan](../glass-sea/art/anemones.webp) |
 
 ### Equipment cases
 
@@ -80,10 +82,42 @@ Each entry lists the input images in order. “Original” refers to the earlier
 
 ### Wildlife artwork
 
-<details>
-<summary>Puffin, rock crab, octopus and reef colony</summary>
+ChatGPT’s built-in image tool painted the animals on paired crops of the scenes. Each crop includes the surface beneath the animal and its shadow. Sharp aligned the new details with each version of the rail and pipe, including the open and empty equipment cases, before exporting the complete frames.
 
-The four lighting references were Moon Pier after the repair, the frozen gate, Kelp Forest after the repair and Mirror Reef after the repair. ChatGPT’s built-in image tool generated a transparent sheet. Sharp separated the four illustrations and exported them as [`art/puffin.webp`](../glass-sea/art/puffin.webp), [`art/crab.webp`](../glass-sea/art/crab.webp), [`art/octopus.webp`](../glass-sea/art/octopus.webp), [`art/anemones.webp`](../glass-sea/art/anemones.webp).
+<details>
+<summary>Puffin on the Moon Pier rail</summary>
+
+The snowy handrail before and after the lamps light up, then a photograph for anatomy ([Atlantic puffin](https://commons.wikimedia.org/wiki/File:Atlantic_puffin_%28Fratercula_arctica_arctica%29_Flatey.jpg)).
+
+Outputs include [`pier.webp`](../glass-sea/art/pier.webp), [`pier-open.webp`](../glass-sea/art/pier-open.webp), [`pier-empty.webp`](../glass-sea/art/pier-empty.webp), [`pier-done.webp`](../glass-sea/art/pier-done.webp).
+
+```text
+Precise local illustration edit. Image 1 is a SQUARE game art sheet of two separate wide rectangular paintings stacked vertically, split exactly halfway. Keep that exact format, camera, scale and alignment. Image 2 is only a puffin anatomy reference. Do not use the photo itself, its pose, rock, daylight or colours of its background. Work INTO the existing cinematic polar night paintings in image 1. Add ONE small Atlantic puffin to the snow-covered handrail in each panel, the same bird a few seconds apart. Change only the bird's immediate surroundings. Retain every lamp, rail, vertical post, pool, building and horizon where it is. No reframing, zoom, text, line or border.
+In each painting position its feet on top of the snowy foreground handrail at 44 percent of the panel width, just over the little icicles, between the two metal posts. The bird is a small incidental visitor, about one fifth of the panel WIDTH from tail to bill, entirely within the middle third of each panel. Face RIGHT, folded wings and tail to the left, compact body with real proportions, a small orange triangular striped bill. Natural quiet gesture. Side view from slightly behind. Its weight settles into compressed frost, snow partly hides the bases of the webbed orange toes as they grip the near edge of the round bar, with a soft contact shadow directly beneath the bird. Feather edges and shadows share the texture, atmospheric softness and illumination of the rail. No outline, no sticker edge, no halo, no studio lighting. The white cheek and breast are in blue twilight shadow.
+Upper frame: the lamp is off. Puffin standing upright and looking right in the cool blue night, slate navy back, soft cyan bounce from the pool under its breast. Lower frame: the lamp has just lit. Same puffin still on this spot, now leaning forward, dipping its head and looking DOWN to the right at the water. Soft amber light from left touches the back feathers and cheek, a little shadow falls rightwards across the golden snow while the underside reflects blue water. Preserve the existing beam, gold rail and surrounding night. The two panels must remain exact edge to edge edits of image 1.
+```
+
+</details>
+
+<details>
+<summary>Rock crab on the Frost Gate pipe</summary>
+
+The copper pipe before and after the gate opens, then a photograph for anatomy ([Red rock crab](https://commons.wikimedia.org/wiki/File:Cancer_productus.jpg)).
+
+Outputs include [`gate.webp`](../glass-sea/art/gate.webp), [`gate-open.webp`](../glass-sea/art/gate-open.webp), [`gate-empty.webp`](../glass-sea/art/gate-empty.webp).
+
+```text
+Precise local illustration edit. Image 1 is a SQUARE game art sheet with two distinct wide paintings stacked vertically, split exactly halfway. Keep both panels aligned with the originals, same width, height, camera and angle. Image 2 is only a red rock crab anatomy reference. Do not use the photo itself, bright daylight or its background. In each panel of image 1 paint a single small red rock crab gripping the sloping foreground copper pipe near the frosted black clamp. Same crab at two moments. Change only this small part of each scene. Keep the pipe diameter and diagonal, brackets, ice, dark cavern, walls, rising bubbles and light exactly in place. No extra pipes, characters, type, lines, border or zoom.
+The crab's entire span is about 34 percent of the width of ONE panel, its low wide shell about 17 percent. It is nestled against the curved metal. Seen obliquely, turned three quarters to the RIGHT and partly away, its body follows the cylinder lengthwise. It has a broad low smooth mottled dark brick-red carapace, two distinct chunky black-tipped claws reaching forward at different angles and bent walking legs. The near legs are visibly hooked DOWN around the front curvature of the pipe, tips touching the metal well BELOW its upper contour. The far legs vanish behind the pipe. Cast soft dark occlusion shadows from belly and individual joints onto the copper. A little granular frost lies over some feet. Muted underwater rust tones, rich dark blue-green shadows, glints of cold blue caustics overhead on its wet shell and subtle amber reflections on the underside from the copper. The crab shares the deep blue, softly painted low light and focus of the pipe, appearing submerged. No graphic outline, glow, sticker, frontal symmetry, floating, pedestal or sharp studio light.
+Upper frame: crouched low hugging the clamp at 36 percent of the frame width, front claw resting on the curved pipe, facing towards the bubbles. Lower frame: same crab has scuttled a short way down the pipe to the right, centred at 48 percent of the frame width, lifting one pincer slightly towards the bubbles. Keep it clear of the lower edge. Each panel stays the same size, edge to edge without a gap.
+```
+
+</details>
+
+<details>
+<summary>Original wildlife sheet for the octopus and reef colony</summary>
+
+The four lighting references were Moon Pier after the repair, the frozen gate, Kelp Forest after the repair and Mirror Reef after the repair. ChatGPT’s built-in image tool generated a transparent sheet. The game still uses the bottom two illustrations, [`art/octopus.webp`](../glass-sea/art/octopus.webp) and [`art/anemones.webp`](../glass-sea/art/anemones.webp).
 
 ```text
 Create a SQUARE transparent video game sprite sheet, an exact even 2 by 2 grid of FOUR separate individual cutouts for a polar ocean adventure. The four images provided are lighting, style and palette references ONLY. Paint four completely new animals. Output contains ONLY these four isolated assets floating on transparency with beautiful, crisp alpha edges. NO backgrounds, no water, no shadows in empty space, no grid lines, no letters, no numbers. Leave a wide entirely transparent gutter at the middle vertically and horizontally. Keep all parts of each sprite comfortably inside its own quadrant. All four should be large and occupy similar width in their cell. No component touches another. Do not replicate the scenes in the references.
