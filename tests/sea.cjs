@@ -98,8 +98,14 @@ async function play(url) {
     for(let i=1;i<4;i++){await tap('advance');await shot('film'+i);}
     await tap('prev');await tap('skip');
     await checkRoom('Moon Pier');await backdrop('pier');await shot('pier');
+    const water=page.locator('#scene .wildlife canvas');
+    assert(await water.isVisible());
+    assert.equal(await water.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
+    assert(await water.evaluate(el=>el.getContext('2d').getImageData(0,0,el.width,el.height).data.some(Boolean)));
+    const firstFrame=await water.evaluate(el=>el.toDataURL());
     await resize(375,667);await shot('short');
     await resize(320,568);await shot('small');
+    assert.equal(await water.evaluate((el,frame)=>el.toDataURL()===frame,firstFrame),!playback,'Wildlife follows the motion setting');
     await standard();await tap('map');await shot('map');
     assert(await one('[data-id=crossing]').isDisabled());await tap('close');
     await tap('objects');await click('#content [data-id=clue]');await tap('notes');
@@ -108,6 +114,7 @@ async function play(url) {
     await next();await backdrop('pier-empty');await tap('kit');await tap('hold');await spot('clue');
     assert.match(await one('#radio').innerText(),/fit here/);await spot('station');await spot('station');
     await shot('bench');
+    assert.equal(await page.locator('.wildlife').count(),0);
     await tap('submit');assert.match(await one('#feedback').innerText(),/Neither/);
     await op('sum');assert.match(await one('.result').innerText(),/Both letters/);
     await op('ba');assert.equal(await page.locator('.cut').count(),4);await dial('x+');await shot('combine');
@@ -178,6 +185,7 @@ async function play(url) {
     assert.equal((await whale()).goodbye,true);await tap('close');
     await tap('map');await shot('all');await tap('close');
     await travel('gate');await backdrop('gate-empty');
+    await page.locator('.wildlife img[src="./art/crab.webp"]').evaluate(img=>img.decode());
     await travel('bell');await backdrop('bell-empty');
     await require('./reset.cjs')(page,'meridian.glass-sea.v1','The Glass Sea');
     assert.deepEqual(await whale(),{});

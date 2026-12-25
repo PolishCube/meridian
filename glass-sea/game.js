@@ -3,6 +3,7 @@ import { rooms, ending } from './story.js';
 import { key, load, fresh, route, systemList, room, part, source } from './mission.js';
 import { startFilm, filmAction } from './film.js';
 import { visitCalf, memories, farewell, radioLine } from './calf.js';
+import { wildlife } from './wildlife.js';
 import { $, icon, art, still, thumbnail, showRoom } from '../shared/stage.js';
 import { checkForUpdate } from '../shared/offline.js';
 import { controls, mount, report, draft, answer, proof, equation, graph } from './bench.js';
@@ -128,6 +129,7 @@ function render(){
       ${solved?button('again','Practise this puzzle','wide secondary'):''}
       ${!done&&!held&&!selected?`<div class="clues"><small>Clues · ${state.seen.includes(r.id)?1:0}/1</small>${button('spot',(state.seen.includes(r.id)?icon('check'):icon('search'))+r.clue[0],'','clue')}</div>`:''}`;
   }
+  wildlife(working?null:r.id,g.done(r),state.motion);
   const viewport=$('#adventure');
   viewport.scrollTop=0;
   if(!working) {

@@ -39,6 +39,29 @@ After lighting Moon Pier, tap the calf or choose **Look → Calf**. Pick any two
 
 The Notebook keeps the greeting and the latest choice at each encounter. What you do with the kelp changes the dialogue at Frost Gate and the reunion. Players can skip every encounter and still finish all eight puzzles and say goodbye.
 
+### Wildlife references
+
+Aster’s fictional sea brings together animals from different oceans. Each link opens a real photograph on Wikimedia Commons with the photographer’s credit and the terms for using the image. The photographs stay outside the game.
+
+| Site | Photographs | What to look for |
+| --- | --- | --- |
+| Moon Pier | [Atlantic puffin](https://commons.wikimedia.org/wiki/File:Atlantic_puffin_%28Fratercula_arctica_arctica%29_Flatey.jpg) · [Pacific sardines](https://commons.wikimedia.org/wiki/File:Sardine_photo3_exp.jpg) | The puffin folds its wings over its back. Slender silver fish swim beneath the rail. |
+| Dive Bell | [Humpback calf](https://commons.wikimedia.org/wiki/File:Humpback_whale_%28Megaptera_novaeangliae%29_calf_Moorea.jpg) · [Moon jelly](https://commons.wikimedia.org/wiki/File:Moon_Jellies_%28Aurelia_aurita%29_%287153396279%29.jpg) | Four pale loops show through the moon jelly’s bell. The calf has long flippers and a rounded snout. |
+| Listening Post | [Sardine school](https://commons.wikimedia.org/wiki/File:Sardine_run_over_seafloor_in_Moalboal_03.jpg) · [Pacific sea nettle](https://commons.wikimedia.org/wiki/File:Pacific_sea_nettle_%28Chrysaora_fuscescens%29.jpg) | The sea nettle has a striped dome and trails fine tentacles above a loose school of fish. |
+| Kelp Forest | [Giant kelp](https://commons.wikimedia.org/wiki/File:Sanc0061_-_Flickr_-_NOAA_Photo_Library.jpg) · [Giant Pacific octopus](https://commons.wikimedia.org/wiki/File:GFNMS_-_giant_pacific_octopus_-_Rittenberg_Bank_%2828128852275%29.jpg) · [Octopus arm detail](https://commons.wikimedia.org/wiki/File:Giant_Pacific_octopus_%2811773%29.jpg) · [Blue-green chromis](https://commons.wikimedia.org/wiki/File:Blue_Green_Chromis_%28Chromis_viridis%29_%288506680243%29.jpg) | Pale suckers follow each curl of an octopus arm. The blue-green fish have deep bodies and narrow tails. |
+| Current Mill | [Garibaldi](https://commons.wikimedia.org/wiki/File:Garibaldi_fish.jpg) | The bright orange fins stand out against the dark rock beside the rotors. |
+| Frost Gate | [Red rock crab](https://commons.wikimedia.org/wiki/File:Cancer_productus.jpg) | The shell sits low over the legs. The claws fold in front. |
+| Chart Room | [Reef manta ray](https://commons.wikimedia.org/wiki/File:Reef_Manta_Ray_%2814463935971%29.jpg) · [Manta ray in a turn](https://commons.wikimedia.org/wiki/File:Reef_Manta_Ray_%2814466141794%29.jpg) | Look for the pale underside and the way the two wing tips curl at different angles in a turn. |
+| Mirror Reef | [Indo-Pacific sergeant](https://commons.wikimedia.org/wiki/File:Sargento_mayor_del_Pac%C3%ADfico_%28Abudefduf_vaigiensis%29,_Zanz%C3%ADbar,_Tanzania,_2024-05-31,_DD_30.jpg) · [Ochre sea star](https://commons.wikimedia.org/wiki/File:Orange_Starfish_at_Olympic_National_Park.jpg) · [Strawberry anemone](https://commons.wikimedia.org/wiki/File:Strawberry_anemone_New_England_Aquarium.jpg) · [Purple sea urchin](https://commons.wikimedia.org/wiki/File:Strongylocentrotus_purpuratus_%283108600644%29.jpg) · [Red sea fan](https://commons.wikimedia.org/wiki/File:Paramuricea_clavata_%282007%29.jpg) | The fish have dark bars that taper towards the belly. On the rocks, look for five arms, curled tentacles, spines and branching fans. |
+| Echo Trench | [Bigfin reef squid](https://commons.wikimedia.org/wiki/File:Sepioteuthis_lessoniana_%28Bigfin_reef_squid%29.jpg) · [Lanternfish](https://commons.wikimedia.org/wiki/File:Lanternfish_by_NOAA.jpg) · [Great scallop](https://commons.wikimedia.org/wiki/File:Coquilles_Saint-Jacques_%28Pecten_maximus%29_%28Ifremer_00561-67307_-_22618%29.jpg) | The squid has two longer tentacles and a spotted mantle. The lanternfish has rows of tiny lights. Ridges spread out from the scallop’s hinge. |
+| Star Crossing | [Humpback mother and calf](https://commons.wikimedia.org/wiki/File:Humpback_whale_%28Megaptera_novaeangliae%29_with_calf_Moorea.jpg) · [Bioluminescent surf](https://commons.wikimedia.org/wiki/File:Dinoflagellate_luminescence.jpg) | Notice the difference in size when the whales swim together and the broken lines of light along the waves. |
+
+[The wildlife animation](../glass-sea/wildlife.js) follows the openings in the painted scenes. Watch the fish change direction when the rotors start, or look through Frost Gate after the ice melts. **Settings → Pause motion** keeps the animals in view. Wildlife stays out of the workbench and requires no extra taps.
+
+| Moon Pier | Frost Gate | Kelp Forest | Mirror Reef |
+| --- | --- | --- | --- |
+| ![Puffin](../glass-sea/art/puffin.webp) | ![Rock crab](../glass-sea/art/crab.webp) | ![Octopus](../glass-sea/art/octopus.webp) | ![Sea star, anemones, urchin and sea fan](../glass-sea/art/anemones.webp) |
+
 ### Equipment cases
 
 The [open case at Moon Pier](../glass-sea/art/pier-open.webp) holds the fuse. After a pickup the case stays empty, even on a return visit to [Moon Pier](../glass-sea/art/pier-empty.webp), the [Dive Bell](../glass-sea/art/bell-empty.webp) or [Frost Gate](../glass-sea/art/gate-empty.webp).
@@ -54,6 +77,25 @@ The Sound plugin generated the calf’s underwater contact call. One short call 
 ## Generation prompts
 
 Each entry lists the input images in order. “Original” refers to the earlier Meridian collection frames documented in [Artwork](artwork.md).
+
+### Wildlife artwork
+
+<details>
+<summary>Puffin, rock crab, octopus and reef colony</summary>
+
+The four lighting references were Moon Pier after the repair, the frozen gate, Kelp Forest after the repair and Mirror Reef after the repair. ChatGPT’s built-in image tool generated a transparent sheet. Sharp separated the four illustrations and exported them as [`art/puffin.webp`](../glass-sea/art/puffin.webp), [`art/crab.webp`](../glass-sea/art/crab.webp), [`art/octopus.webp`](../glass-sea/art/octopus.webp), [`art/anemones.webp`](../glass-sea/art/anemones.webp).
+
+```text
+Create a SQUARE transparent video game sprite sheet, an exact even 2 by 2 grid of FOUR separate individual cutouts for a polar ocean adventure. The four images provided are lighting, style and palette references ONLY. Paint four completely new animals. Output contains ONLY these four isolated assets floating on transparency with beautiful, crisp alpha edges. NO backgrounds, no water, no shadows in empty space, no grid lines, no letters, no numbers. Leave a wide entirely transparent gutter at the middle vertically and horizontally. Keep all parts of each sprite comfortably inside its own quadrant. All four should be large and occupy similar width in their cell. No component touches another. Do not replicate the scenes in the references.
+The art should look like subjects lifted from a very high quality cinematic realistic fantasy painting. Beautiful dimensional natural anatomy, gorgeous texture, dark navy blue in the shadows, a sheen of cold cyan edge light from above, hints of amber light to the left. Strong, simple, legible, distinct silhouettes, detailed enough for close-ups. Each animal is charming in a natural way, no cartoon faces, no outlines or stickers.
+TOP LEFT quarter — ONE small plump Atlantic puffin, full body side view, facing to the RIGHT with bright orange striped bill angled slightly down toward the water in curiosity. Black-blue back, white oval face, gleaming black eye, soft white breast, a couple of sparkling frost flecks on the folded wing. Two orange webbed feet very close to each other, standing on an invisible flat surface at the very bottom of the animal, NO rock or perch.
+TOP RIGHT quarter — ONE handsome rust-red and amber spiny rock crab on all its legs, as seen from just a little above the front. Broad, low stance with two strong raised pincers. Vivid natural highlights on its polished copper carapace, blue on tips. Full view of all limbs with the leg tips at the same height near the bottom, on an invisible horizontal surface. No scenery.
+BOTTOM LEFT quarter — ONE charming small curled Pacific octopus, a luminous copper-orange mantle with tiny refractive turquoise and indigo spots that echo the whale's luminous speckles. Seen in three quarter profile looking up and to the right with a very expressive natural horizontal pupil and gold iris. A plump rounded head, gently curled thoughtful tentacles, intricate pink pearl suction cups. All arms gather into a wide low curled base. No rock underneath.
+BOTTOM RIGHT quarter — a compact low CLUSTER of colourful bottom-dwelling life with a single vividly orange five-point sea star front-facing, a pair of gorgeous pink and violet sea anemones with a crown of pale curled translucent tentacles, a purple sea urchin and a small tuft of red branching sea fan all growing from a single small, low piece of dark indigo rock seen from slightly above. One coherent little colony. The orange starfish sits on the front face of this piece of rock with all five arms fully visible.
+Ensure the exact four required subjects get their own quarter on the same size 2x2 sheet and no parts are cut off.
+```
+
+</details>
 
 ### Calf encounters
 
