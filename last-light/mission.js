@@ -127,22 +127,38 @@ export class Mission {
 }
 
 export function reading(id, n) {
+  const gap = (actual,goal) => actual === goal ? ' · Match' :
+    actual < goal ? ` · ${goal-actual} short` : ` · ${actual-goal} over`;
+  const left = 2*n + 2, right = n + 11;
   return {
-    'docking-bay': `3 + ${n} = ${3+n} marks`,
-    'coolant-lab': n < 3 ? 'The blue tank sent 3 litres. Start with at least 3.' : `${n} − 3 = ${n-3} litres left`,
-    'shield-workshop': `3 × ${n} = ${3*n} batteries`,
-    'signal-array': `2 × ${n} + 2 = ${2*n+2} flashes`,
-    'cargo-hold': `${n} + ${n+1} = ${2*n+1} total`,
-    'reactor-core': `Left ${2*n+2} · Right ${n+11}`
+    'docking-bay': `3 + ${n} = ${3+n} marks` + gap(3+n,8),
+    'coolant-lab': n < 3 ? 'Need at least 3 L to send.' : `${n} − 3 = ${n-3} L left` + gap(n-3,5),
+    'shield-workshop': `3 × ${n} = ${3*n} batteries` + gap(3*n,12),
+    'signal-array': `2 × ${n} + 2 = ${2*n+2}` + gap(2*n+2,14),
+    'cargo-hold': `${n} + ${n+1} = ${2*n+1}` + gap(2*n+1,15),
+    'reactor-core': `Left ${left} · Right ${right}` + (left === right ? ' · Balanced' : ` · ${Math.abs(left-right)} apart`)
   }[id];
 }
 
-// Preserve exact whole number, decimal and fraction checks, including x = 12/3.
-export function matches(input, solution) {
+// The counter, the + / − buttons and the answer check all read the same number.
+// Keep fractions exact, including x = 12/3. Only small whole numbers fit the instruments.
+function wholeNumber(input) {
   const value = input.trim().replace(/^x\s*=\s*/i,'').replaceAll('−','-').replace(',','.');
-  const goal = BigInt(solution.split('=')[1].trim());
   const fraction = value.match(/^([+-]?\d+)\s*\/\s*([+-]?\d+)$/);
-  if (fraction) return BigInt(fraction[2]) !== 0n && BigInt(fraction[1]) === BigInt(fraction[2])*goal;
   const number = value.match(/^([+-]?\d+)(?:\.0*)?$/);
-  return !!number && BigInt(number[1]) === goal;
+  if (!fraction && !number) return null;
+  const top = BigInt((fraction || number)[1]);
+  const bottom = fraction ? BigInt(fraction[2]) : 1n;
+  if (!bottom || top % bottom) return null;
+  return top / bottom;
+}
+
+export function trialNumber(input) {
+  const n = wholeNumber(input);
+  return n !== null && n >= 0n && n <= 9999n ? Number(n) : null;
+}
+
+export function matches(input, solution) {
+  const n = wholeNumber(input);
+  return n !== null && n === wholeNumber(solution);
 }

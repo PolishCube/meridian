@@ -13,6 +13,8 @@ A light blinks outside a stranded ship. A school bell rings on a moon that shoul
 
 Start anywhere. Use the gold marker to follow your next objective, **Look** to inspect objects, **Kit** to use tools and **Ask Pip** to get a hint. **Stories** returns to the menu during the introduction or play. The menu shows how many puzzles you’ve solved in each story. Use the map or **Settings** to reset just the current story.
 
+In **The Last Light**, inspect a clue or a device to see the quantities in the puzzle. Each question mark stands for the same missing number. Type a number or tap **+** and **−** to try it in the diagram. You can change your answer before operating the device. **Show me the steps** explains the calculation.
+
 The game saves progress in this browser on this device. The three individual PolishCube web games and this collection use the same save keys. In a browser profile sharing the same site storage, changes here also apply to the original game, including resets. Other browsers, installed apps with separate storage and the Windows editions have independent saves.
 
 Open the collection online once. Check **How to play** to see when the stories are ready offline. Install from your browser or use **Share → Add to Home Screen** in Safari. Each story has its own sound, motion and object name settings.

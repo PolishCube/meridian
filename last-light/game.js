@@ -1,4 +1,5 @@
-import {story, Mission, rooms, systems, roomBy, itemBy, clues, device, load, saveKey, add, fresh, matches, reading} from './mission.js';
+import {story, Mission, rooms, systems, roomBy, itemBy, clues, device, load, saveKey, add, fresh, matches, reading, trialNumber} from './mission.js';
+import {roomGauges, numberDisplay} from './instruments.js';
 import { startFilm, filmAction } from './film.js';
 import { $, icon, art, still, thumbnail, showRoom } from '../shared/stage.js';
 import { checkForUpdate } from '../shared/offline.js';
@@ -63,6 +64,8 @@ function render() {
   $('#deck').textContent = r.puzzle ? 'DECK 0' + (rooms.indexOf(r)+1) : 'CREW';
   $('#room').textContent = r.title;
   $('#scene').classList.toggle('minimal',!state.labels);
+  const solved = r.puzzle && game.done() ? trialNumber(r.puzzle.solution) : null;
+  $('#gauges').innerHTML = roomGauges(r.id, solved);
   showRoom(r, game.stage(), r.hotspots.map(s => marker(s,next)).join(''));
   const speaker = message.speaker;
   const face = speaker.toLowerCase();
@@ -83,9 +86,12 @@ function render() {
   else if (!selected && (game.done() || !r.puzzle || game.complete)) text = next.guide;
   const showGuide = next.guide && next.guide !== text && next.guide !== message.text && !held && !['answer','take','finale'].includes(next.action);
   const details = clues(r);
+  const measuring = r.puzzle && selectedInfo && ['detail','device'].includes(selected.kind);
+  const gaugeLabel = measuring && (device(r).afterText || device(r).description);
   $('#panel').innerHTML = `<div class="leadHead"><div><small class="eyebrow">${kind}</small><h2>${title}</h2></div>
     ${selected || held ? '<button data-do="dismiss" aria-label="Back to room">'+icon('close')+'</button>' : ''}</div>
-    <p>${text}</p>
+    <p id="description">${text}</p>
+    ${measuring ? `<div id="instrument" role="img" aria-label="${gaugeLabel}">${numberDisplay(r,solved)}</div>` : ''}
     ${next.action === 'answer' ? answerPanel(r) :
       (selected?.kind === 'device' && game.done() ? `<div class="solved">${icon('check')} Correct <strong>${r.puzzle.solution}</strong></div>` : '') +
       (showGuide ? `<p class="guide">${next.guide}</p>` : '') +
@@ -100,8 +106,9 @@ function render() {
   }
   // Keep the suggested action above the tool bar on short screens.
   const viewport = $('#adventure');
-  if (!selected && !held) viewport.scrollTop = 0;
-  else if (viewport.scrollHeight > viewport.clientHeight) {
+  if ((!selected && !held) || (game.done() && selected?.kind === 'device')) viewport.scrollTop = 0;
+  if ($('#answer')) keepNumbersVisible();
+  else if ((selected || held) && viewport.scrollHeight > viewport.clientHeight) {
     const cutoff = viewport.getBoundingClientRect().bottom - 10;
     const bottom = $('#panel .primary').getBoundingClientRect().bottom;
     if (bottom > cutoff) viewport.scrollTop += Math.max(bottom - cutoff, $('.location').getBoundingClientRect().height - viewport.scrollTop);
@@ -109,10 +116,21 @@ function render() {
   persist();
 }
 
+// Browsers can centre the field when it gains focus. Keep the diagram and action
+// together, prioritising the diagram and input if the keyboard leaves little room.
+function keepNumbersVisible() {
+  if (!$('#answer') || sheet.open) return;
+  const viewport = $('#adventure');
+  const bounds = viewport.getBoundingClientRect();
+  const top = $('#instrument').getBoundingClientRect().top - bounds.top - 4;
+  const bottom = $('#solve .primary').getBoundingClientRect().bottom - bounds.bottom + 5;
+  viewport.scrollTop += Math.min(top,Math.max(0,bottom));
+}
+
 function answerPanel(r) {
   return `<form id="solve"><label for="answer">${r.puzzle.question}</label>
     <div class="stepper"><button type="button" aria-label="Take away 1" data-do="minus">−</button>
-    <div><input id="answer" type="text" inputmode="numeric" enterkeyhint="done" maxlength="48" autocomplete="off" placeholder="?" aria-describedby="units">
+    <div><input id="answer" type="text" inputmode="numeric" enterkeyhint="done" maxlength="48" autocomplete="off" placeholder="?" aria-describedby="units description">
     <span id="units">${r.puzzle.units}</span></div>
     <button type="button" aria-label="Add 1" data-do="plus">+</button></div>
     <div id="reading" aria-live="polite"></div>
@@ -120,9 +138,14 @@ function answerPanel(r) {
 }
 function preview() {
   const input = $('#answer'), output = $('#reading');
+  const n = trialNumber(input.value);
+  $('#instrument').innerHTML = numberDisplay(game.room,n);
   output.className = '';
-  output.textContent = /^\d{1,4}$/.test(input.value.trim()) ? reading(game.room.id,Number(input.value)) : '';
+  output.textContent = n !== null ? reading(game.room.id,n) : input.value.trim() ?
+    'Use a whole number from 0 to 9999.' :
+    game.room.puzzle.workbench[0].equation.replace(/(\d)x/g,'$1 × ?').replaceAll('x','?');
   state.drafts[state.room] = input.value;
+  requestAnimationFrame(keepNumbersVisible);
   persist();
 }
 function submit() {
@@ -134,7 +157,7 @@ function submit() {
     preview();
     $('#reading').className = 'error';
     $('#reading').textContent = !input.value.trim() ? 'Type a number or tap + to start.' :
-      'Try again. ' + ($('#reading').textContent || p.hints[0]);
+      'Try again. ' + $('#reading').textContent;
     input.select();
     return;
   }
@@ -379,7 +402,7 @@ document.addEventListener('click',event => {
     case 'plus': case 'minus': {
       cue('inspect');
       const input = $('#answer');
-      input.value = Math.max(0, Math.min(9999,(parseInt(input.value,10)||0)+(action==='plus'?1:-1)));
+      input.value = Math.max(0, Math.min(9999,(trialNumber(input.value) ?? 0)+(action==='plus'?1:-1)));
       return preview();
     }
     case 'hold':
@@ -414,6 +437,13 @@ document.addEventListener('click',event => {
   }
 });
 document.addEventListener('submit', e => { e.preventDefault(); submit(); });
+document.addEventListener('focusin', e => { if (e.target.id === 'answer') requestAnimationFrame(keepNumbersVisible); });
+window.addEventListener('resize', () => {
+  if ($('#answer') && !sheet.open) {
+    $('#adventure').scrollTop = 0;
+    keepNumbersVisible();
+  }
+});
 document.addEventListener('input', e => { if (e.target.id === 'answer') preview(); });
 document.addEventListener('keydown',e => {
   if (sheet.open || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;

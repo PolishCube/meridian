@@ -14,6 +14,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../shared/game.css">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./instruments.css">
   <link rel="modulepreload" href="./story.js">
   <script type="module" src="./game.js"></script>
 </head>
@@ -59,7 +60,7 @@
     <div id="adventure">
       <section class="world">
         <div class="location"><span id="deck"></span><h1 id="room"></h1><button data-do="objects"><svg class="i"><use href="#search"/></svg> Look</button></div>
-        <div id="scene"><div id="markers"></div></div>
+        <div id="scene"><div id="gauges" aria-hidden="true"></div><div id="markers"></div></div>
         <div id="radio" aria-live="polite"></div>
       </section>
       <section id="panel"></section>
