@@ -13,12 +13,12 @@ export const rooms = [
       ['B − A\n(2x + y) − (x + y) = 10 − 7','Tap B − A. Take away one x and one y. That leaves one x. Subtract the totals too.'],
       ['x = 3\n3 + y = 7','Set x to 3. Row A says x + y = 7. What do you add to 3 to make 7?']
     ],
-    result:'The little whale swims through the lights and nudges our dive bell. I think she wants us to follow.'
+    result:'There she is, just under the rail! Tap the calf to say hello. I think she wants us to follow.'
   },
   {
     id:'bell', title:'Dive Bell', device:'Tanks', needs:['pier'],
     goal:'Steady the dive bell', speaker:'Pip',
-    line:'We’re tipping to the left. I just slid all the way across the floor. Twice.',
+    line:'We’re tipping to the left. I just slid all the way across the floor. Twice. Is she watching me through the window?',
     clue:['Gauge','The top dial shows how much water is in both tanks together. The bottom dial shows how much more is on the left.'],
     task:'Put 9 litres of water into two tanks. The left tank (x) needs 3 litres more than the right (y).',
     rows:[[1,1,9],[1,-1,3]], mode:'combine', action:'Start the dive',
@@ -48,7 +48,7 @@ export const rooms = [
       ['2x + (x + 2) = 11\n3x + 2 = 11','Tap Replace y. Now you have 2x + x, which is 3x. Take 2 away from both sides.'],
       ['3x = 9   →   x = 3\ny = 3 + 2','Divide 9 by 3 to find x. Add 2 to get the speed of the large fan.']
     ],
-    result:'She’s free! She’s carrying a ribbon of kelp on her nose. I think that’s for you.'
+    result:'She’s free! Tap the calf. She’s balancing a ribbon of kelp on her nose, and I think it’s for you.'
   },
   {
     id:'mill', title:'Current Mill', device:'Rotors', needs:['post'],
@@ -88,7 +88,7 @@ export const rooms = [
   {
     id:'reef', title:'Mirror Reef', device:'Mirrors', needs:['chart'],
     goal:'Guide the calf', speaker:'Nia',
-    line:'The calf sees herself in every mirror. She keeps turning around! Let’s give her one clear path.',
+    line:'Which one is our calf? Only the real one can answer your light. Then let’s give her one clear path.',
     clue:['Glass','These crystals grow a layer every winter. The largest one has more rings than Grandad is years old.'],
     task:'Tilt the west mirror (x) and east mirror (y). Try making +2y in A to balance −2y in B.',
     rows:[[2,1,13],[3,-2,2]], mode:'scale', action:'Align the mirrors',
@@ -134,4 +134,97 @@ export const items = [
   {id:'coil', name:'Listening coil', from:'bell', icon:'coil', detail:'Tess can use this coil at the Listening Post.'},
   {id:'key', name:'Brass key', from:'gate', icon:'key', detail:'A tiny whale is stamped on it. It fits the lock on Nia’s chart table.'}
 ];
-export const ending = 'Two noses break the surface, so close that the spray lands on my boots. The calf lays her ribbon of kelp across her mum’s back. Then they dive together. Grandad hands me his pencil. “Your turn to draw the way home.”';
+
+// Each encounter is optional. The notebook remembers the chosen exchange at each stop.
+export const encounters = {
+  pier:{
+    title:'Under the rail', image:'pier-done',
+    prompt:'She follows the little patch of light from your lamp. Where will you lead her?',
+    choices:[
+      ['Draw a circle','She swims round your circle twice. On the third lap she rolls over and finishes it upside down.'],
+      ['Light the bell','She races your light to the dive bell. A little blue nose is already at the window when you get there.','bell']
+    ]
+  },
+  bell:{
+    title:'At the window', image:'bell',
+    prompt:'One enormous eye is watching you. You move your head to the left. So does she.',
+    choices:[
+      ['Raise a hand','You put your palm to the glass. She rests her nose against it and holds perfectly still.','hello'],
+      ['Play peekaboo','You duck below the window. When you peek out, the sea is empty. Then up pops a nose, right against your glove!','hello']
+    ]
+  },
+  post:{
+    title:'The family call', image:'post-done', pattern:'sl',
+    prompt:'Tess picks up the call her mum taught her. Send it back with your lamp.',
+    choices:[['Echo her family','She answers you. A second, deeper call comes through the ice. For a moment her whole back shines.','calf','sl']]
+  },
+  kelp:{
+    title:'Between the leaves', image:'kelp',
+    prompt:'The kelp tightens each time she wriggles. Her eye finds your lamp through the leaves.',
+    choices:[
+      ['Dim the lamp','In the soft light she stops wriggling. The leaves loosen a little around her fin.'],
+      ['Send our hello','Two lights shine through the green. She knows you’re here. She settles down to wait for the fans.']
+    ]
+  },
+  ribbon:{
+    title:'A gift for you', image:'ribbon',
+    prompt:'A golden strand floats off her nose. She catches it, brings it back and waits for you to take it.',
+    choices:[
+      ['Tie it to my lamp','You knot the kelp round your lamp. She brushes the loose end with her fin and follows its golden trail.'],
+      ['Save it for Mum','You point beyond the ice. She scoops the kelp back onto her nose. She’ll carry it to her mum.']
+    ]
+  },
+  gate:{
+    title:'Through the gate', image:'gate-open',
+    prompt:'The channel is open. She swims half a length into the blue, then looks back at you.',
+    choices:[
+      ['Go beside her','You keep your lamp level with her eye. Halfway through, a warm puff of bubbles fogs your window.','hello'],
+      ['Let her lead','She darts ahead. Every few strokes she flashes your hello so you can follow her through the dark.']
+    ]
+  },
+  reef:{
+    title:'The real calf', image:'reef', pattern:'hello',
+    prompt:'The mirrors can copy her shape. Send the hello you taught her and watch for the one who answers.',
+    choices:[['Find her in the mirrors','In the middle, one bright eye turns towards you. She sends your hello back before the light reaches the mirrors.']]
+  },
+  beam:{
+    title:'One path of light', image:'reef-done',
+    prompt:'She swims into the beam, turns back and tilts a fin towards you.',
+    choices:[
+      ['Wave back','You wave. She answers with a great sweep of her flipper that sends the dive bell spinning. Pip grabs a handle.'],
+      ['Follow the beam','She lets you catch up, then swims just ahead. You can see the light of a much bigger whale beyond her.']
+    ]
+  },
+  echo:{
+    title:'A speck of blue', image:'trench',
+    prompt:'Far above the sonar, one tiny light winks at you. The echoes make it hard to tell who’s calling.',
+    choices:[
+      ['Flash our hello','The little light answers straight away. The echoes are slower. You’ve found the calf’s voice.'],
+      ['Switch off my lamp','In the quiet, you spot a second glow beyond the calf. Someone is answering her from across the trench.']
+    ]
+  },
+  trench:{
+    title:'Across the trench', image:'trench-done',
+    prompt:'Two clear signals. Yours is the only lamp in the dark between them.',
+    choices:[
+      ['Call the calf','She turns at your hello. This time she sends it on across the trench, all the way to her mum.'],
+      ['Call her mum','You send the family call. Her mum answers first. The calf races to join in.','trench-done','sl']
+    ]
+  },
+  crossing:{
+    title:'Just a little closer', image:'crossing',
+    prompt:'She can see her mum now. They wait on opposite sides of the thick ice.',
+    choices:[
+      ['Show the beacon','You trace the outline of the beacon with your light. She follows it with her nose. Her mum turns too.'],
+      ['Send our hello','Your little friend answers. Then, very slowly, the same two lights appear on her mum’s back.']
+    ]
+  }
+};
+
+export function ending(whale) {
+  const ribbon = [
+    'You untie the kelp from your lamp. The calf takes it gently and lays it across her mum’s back.',
+    'She kept the ribbon safe all this way. Now she lays the golden kelp across her mum’s back.'
+  ][whale.ribbon] || 'The calf lays her ribbon of kelp across her mum’s back.';
+  return 'Two noses break the surface, so close that the spray lands on my boots. '+ribbon+' Grandad hands me his pencil. “Your turn to draw the way home.”';
+}

@@ -1,4 +1,4 @@
-import { rooms, items } from './story.js';
+import { rooms, items, encounters } from './story.js';
 export const key = 'meridian.glass-sea.v1';
 export const room = id => rooms.find(r=>r.id===id);
 export const systemList = rooms.filter(r=>r.rows);
@@ -6,7 +6,7 @@ export const part = id => items.find(i=>i.id===id);
 export const source = r => items.find(i=>i.from===r.id);
 export const clamp = v => Number.isInteger(v) ? Math.max(0,Math.min(10,v)) : 0;
 export function fresh(){
-  return {here:'pier', done:[], seen:[], found:[], used:[], drafts:{}, intro:false, labels:true, muted:false,
+  return {here:'pier', done:[], seen:[], found:[], used:[], drafts:{}, whale:{}, intro:false, labels:true, muted:false,
     motion:!matchMedia('(prefers-reduced-motion: reduce)').matches};
 }
 export function load(){
@@ -22,12 +22,21 @@ export function load(){
     for (const r of rooms) {
       if (!r.needs.every(id=>s.done.includes(id))) continue;
       if (r.id===data.here) s.here=r.id;
+      if (data.seen.includes(r.id)) s.seen.push(r.id);
       if (data.done.includes(r.id) && (!r.part || s.used.includes(r.part))) s.done.push(r.id);
       const d=data.drafts?.[r.id];
       if (d && r.rows) s.drafts[r.id]={x:clamp(d.x),y:clamp(d.y), graph:!!d.graph,
         a:[2,3].includes(d.a)?d.a:1,b:[2,3].includes(d.b)?d.b:1,
         op:['sum','ab','ba','x','y'].includes(d.op)?d.op:'',hint:clamp(d.hint)};
     }
+    const whale=data.whale;
+    if (typeof whale?.hello==='string' && /^[sl]{2}$/.test(whale.hello)) {
+      s.whale.hello=whale.hello;
+      for(const [id,scene] of Object.entries(encounters)){
+        if(Number.isInteger(whale[id]) && scene.choices[whale[id]]) s.whale[id]=whale[id];
+      }
+    }
+    if(s.done.includes('crossing') && whale?.goodbye===true) s.whale.goodbye=true;
   } catch { /* Continue in memory if storage is blocked. */ }
   return s;
 }

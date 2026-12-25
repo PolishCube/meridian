@@ -22,6 +22,74 @@ pre{border:1px solid #2b4d6e;background:#091a31;color:var(--mint);padding:14px;b
 .mark.active span{border-color:var(--mint)}
 .mark.gold span{min-height:27px}
 .mark span{transform:translateY(22%)}
+.mark[data-id="calf"]{z-index:2}
+#scene[data-room="reef"] .mark[data-id="lumen"]{z-index:3}
+.mark[data-id="calf"] span{color:#c2f7ff;background:#062137f2;border-color:#82d4ed;box-shadow:0 0 12px #41ccff55}
+.mark[data-id="calf"] .i{color:#89e2ff}
+.whaleView{position:relative;aspect-ratio:20/11;overflow:hidden;border-radius:5px;background:#06162a;isolation:isolate}
+.whaleView img,.ending .whaleView img{width:100%;height:100%;object-fit:cover;margin:0}
+.whaleView i{
+  position:absolute;top:var(--y);left:var(--x);width:38%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(#fff 1%,#b6faff 4%,#51d3ffe5 9%,#3565ff66 34%,transparent 70%);
+  mix-blend-mode:screen;opacity:0;transform:translate(-50%,-50%)
+}
+.whaleView i:after{content:"";position:absolute;inset:0;border:1px solid #acefff;border-radius:inherit}
+body:not(.still) .whaleView i{animation:answerGlow var(--duration) ease-out var(--delay)}
+body:not(.still) .whaleView b{
+  position:absolute;inset:0;background:radial-gradient(ellipse at 50% 105%,#fff 2%,#ffd989 9%,#ffc05640 42%,transparent 63%);
+  mix-blend-mode:screen;animation:lampFlash var(--duration) ease-out both
+}
+@keyframes lampFlash{0%,100%{opacity:0}30%{opacity:1}}
+@keyframes answerGlow{
+  from{opacity:0;transform:translate(-50%,-50%) scale(.25)}
+  28%{opacity:.95}
+  to{opacity:0;transform:translate(-50%,-50%) scale(1.3)}
+}
+.exchange{padding-top:14px}
+.exchange>p,.whaleView+p{color:var(--text);text-wrap:pretty}
+.signal,.responses,.signal span{display:flex;align-items:center;gap:9px}
+.signal{border-block:1px solid var(--edge);padding:11px 1px;margin-top:13px;justify-content:space-between;color:#bcecff}
+.signal small{color:var(--mint);margin-right:auto}
+.signal span{justify-content:center;min-width:74px;font-size:14px}
+.signal+.myLight .signal{margin-top:0;border-top:none}
+.myLight p{padding:9px 0;color:var(--gold);border-bottom:1px solid var(--edge)}
+.beat,.emptyBeat{width:10px;height:10px;display:inline-block;border-radius:10px;flex:none}
+.beat{background:currentColor;box-shadow:0 0 11px #6ddfff66}
+.beat.l{width:29px}
+.emptyBeat{width:29px;border:1px dashed #92b4c9}
+.responses{align-items:stretch;margin-top:14px}
+.responses button,.farewell{background:linear-gradient(#1a4856,#133641);border-color:#508e9c;color:#ddfbff}
+.responses button{padding-inline:8px;flex:1;min-height:49px}
+.responses .beat{color:#88e9ff}
+.whaleNotes summary{cursor:pointer;color:var(--mint);padding-block:12px}
+.whaleNotes details article{margin:0;padding:9px 0}
+.whaleNotes summary:focus-visible{outline:2px solid var(--gold)}
+@media(max-width:370px){
+  .responses button{font-size:14px;gap:5px;padding:7px}
+  .signal{gap:4px}.signal small{font-size:10px;letter-spacing:.6px}
+  .signal span{min-width:69px;gap:6px}
+}
+@media(max-height:680px){
+  dialog:has(.visit,.ending){max-height:96dvh}
+  dialog:has(.visit,.ending) .sheetHead{padding-block:4px}
+  dialog:has(.visit,.ending) #content{padding-block:9px calc(10px + var(--bottom))}
+  .ending{margin-bottom:0}
+  .ending img,.ending p{margin-block:6px}
+  .ending p{font-size:14px}
+  .ending .wide{margin-top:6px;padding-block:5px}
+}
+@media(orientation:landscape) and (min-width:600px) and (max-height:550px){
+  dialog:has(.visit,.ending){width:min(900px,96vw);margin:auto}
+  .ending{display:grid;grid-template-columns:1fr 1.15fr;gap:0 14px;align-items:center}
+  .ending>:first-child{grid-column:1;grid-row:1/6}
+  .ending>:not(:first-child){grid-column:2}
+  .ending .wide{min-height:42px;font-size:14px}
+  .ending p{margin-block:3px}
+  .visit{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:16px}
+  .exchange{padding:0;font-size:14px}
+  .exchange .wide,.responses{margin-top:7px}
+  .signal{margin-top:8px;padding-block:6px}
+}
 .working #scene{aspect-ratio:auto;max-width:none;background:transparent}
 .working .location button{white-space:nowrap}
 .bench{padding:0 var(--pad) 8px;font-variant-numeric:tabular-nums}

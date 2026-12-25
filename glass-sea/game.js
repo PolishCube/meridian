@@ -2,6 +2,7 @@ import {startAudio, setMuted, cue} from '../shared/audio.js';
 import { rooms, ending } from './story.js';
 import { key, load, fresh, route, systemList, room, part, source } from './mission.js';
 import { startFilm, filmAction } from './film.js';
+import { visitCalf, memories, farewell, radioLine } from './calf.js';
 import { $, icon, art, still, thumbnail, showRoom } from '../shared/stage.js';
 import { checkForUpdate } from '../shared/offline.js';
 import { controls, mount, report, draft, answer, proof, equation, graph } from './bench.js';
@@ -37,24 +38,42 @@ function stage(g,r) {
 // Centres and sizes of the interactive objects on the 800 × 440 scene.
 const areas = {
   pier:     {station:[366,196,200,252], clue:[655,337,146,142], case:[144,339,188,158]},
-  bell:     {station:[532,225,290,338], clue:[733,209,118,162], case:[118,334,218,174], scoutX:314},
+  bell:     {station:[532,225,290,338], clue:[733,209,118,162], case:[118,334,218,174], scoutX:356},
   post:     {station:[400,224,364,312], clue:[679,327,136,144]},
   kelp:     {station:[490,240,344,284], clue:[728,277,124,216]},
   mill:     {station:[404,237,248,362], clue:[665,209,258,136]},
   gate:     {station:[416,188,405,338], clue:[730,225,110,144], case:[120,338,178,166]},
   chart:    {station:[128,221,252,378], clue:[697,307,176,184]},
-  reef:     {station:[374,252,606,230], clue:[734,309,108,158], scoutX:330},
+  reef:     {station:[374,266,606,262], clue:[734,309,108,158], scoutX:330},
   trench:   {station:[152,224,284,258], clue:[687,322,142,148], scoutX:358},
   crossing: {station:[360,293,156,200], clue:[676,355,190,118], scoutX:120}
 };
+// The calf swims to a different spot after a repair. The mill and chart
+// show pictures of whales rather than the calf herself.
+function calfAt(g){
+  const id=g.here.id, done=g.done(g.here);
+  switch(id){
+    case 'pier':return done && [id,693,338,149,143];
+    case 'bell':return done ? [id,218,198,148,120] : [id,146,185,230,232];
+    case 'post':return done && [id,98,159,155,136];
+    case 'kelp':return done ? ['ribbon',162,166,284,220] : [id,185,232,214,180];
+    case 'gate':return done && [id,445,204,164,158];
+    case 'reef':return done ? ['beam',410,184,302,206] : [id,393,220,308,216];
+    case 'trench':return done ? [id,499,147,136,130] : ['echo',650,111,144,148];
+    case 'crossing':return done ? ['goodbye',170,283,260,256] : [id,162,206,180,150];
+  }
+}
 function places(g){
   const r=g.here, item=source(r), area=areas[r.id];
+  const calf=calfAt(g);
+  const clue=r.id==='pier'&&calf ? [538,349,138,120] : area.clue;
   const spots=[
     ['station',r.friend||r.device,...area.station,g.done(r),r.friend?'talk':'search'],
-    ['clue',r.clue[0],...area.clue,state.seen.includes(r.id),'search'],
+    ['clue',r.clue[0],...clue,state.seen.includes(r.id),'search'],
     ['lumen','Lumen',area.scoutX??685,73,142,120,false,'talk']
   ];
   if(item && g.available(r)) spots.push(['case','Case',...area.case,g.found(item),'kit']);
+  if(calf) spots.push(['calf','Calf',...calf.slice(1),false,'call']);
   return spots;
 }
 function marker([id,label,x,y,w,h,checked,type],next) {
@@ -80,7 +99,7 @@ function render(){
   } else {
     showRoom(r,stage(g,r),places(g).map(s=>marker(s,n)).join(''));
     const item=source(r),done=g.done(r);
-    let speaker=r.speaker, line=done?r.result:r.line;
+    let speaker=r.speaker, line=radioLine(r,done,state.whale);
     if(r.friend&&!done&&g.found(part(r.part))) line=r.id==='post'
       ? 'You found my coil! Fit it here and I can listen for the baby whale’s family.'
       : 'That’s Grandad’s key! Pass it over and I’ll show you his map of the winter crossing.';
@@ -136,6 +155,15 @@ function fit(){
 function inspect(id) {
   const g=route(state),r=g.here;
   if(!places(g).some(s=>s[0]===id)) return;
+  if(id==='calf') {
+    const [scene]=calfAt(g);
+    if(scene==='goodbye') return finale(true);
+    return visitCalf(scene,state.whale,modal,()=>{
+      save();
+      // Keep the focused marker, current tool and puzzle in place behind the sheet.
+      if(!notice && selected!=='lumen') $('#radio p').textContent=radioLine(r,g.done(r),state.whale);
+    });
+  }
   if (held) {
     if(id==='station'&&held===r.part) return fit();
     cue('retry');
@@ -185,6 +213,11 @@ function submit(){
 }
 function modal(title,html){
   $('#sheetTitle').textContent=title;$('#content').innerHTML=html;
+  const prompt=$('#content .visit p, #content .ending p');
+  if(prompt) {
+    prompt.id='whaleText';
+    $('#sheetTitle').setAttribute('aria-describedby',prompt.id);
+  } else $('#sheetTitle').removeAttribute('aria-describedby');
   if(!sheet.open) sheet.showModal();
   $('#content').scrollTop=0;
 }
@@ -212,7 +245,7 @@ function notebook(){
       entries.push(`<article><small>${r.title}</small><p>${r.result}</p>${r.rows?`<pre>x = ${x}    y = ${y}\n${proof(r,{x,y})}</pre>`:''}</article>`);
     }
   }
-  modal('Notebook',button('replay',icon('play')+' Replay opening')+`<article><small>Next step</small><p>${working?g.here.task:g.next(selected,held).guide}</p></article>`+entries.reverse().join(''));
+  modal('Notebook',button('replay',icon('play')+' Replay opening')+`<article><small>Next step</small><p>${working?g.here.task:g.next(selected,held).guide}</p></article>`+memories(state.whale)+entries.reverse().join(''));
 }
 function steps(i) {
   const r=current();
@@ -270,8 +303,17 @@ function chart(index){
     <pre>${math}</pre><p>${explain}</p><div class="controls">${index?button('chart','Back','',index-1):''}
     ${index===2?button('close','Explore the sea','primary'):button('chart','Next'+icon('arrow'),'primary',index+1)}</div>`);
 }
-function finale(){
-  modal('Home together',`<div class="ending">${still('reunion')}<small>Nia · Moon Pier</small><p>${ending}</p>${button('chart','See how the equations worked','wide primary',0)}${button('close','Explore the sea')}</div>`);
+function finale(goodbye=false){
+  const whale=state.whale;
+  const scene=goodbye ? farewell(whale) : still('reunion')+'<small>Nia · Moon Pier</small><p>'+ending(whale)+'</p>'+
+    button('goodbye',icon('call')+' Say goodbye','wide farewell');
+  modal('Home together',`<div class="ending">${scene}${button('chart','See how the equations worked','wide primary',0)}${button('close','Explore the sea')}</div>`);
+  if(goodbye) {
+    whale.goodbye=true;
+    save();
+    $('#sheetTitle').focus({preventScroll:true});
+    cue('call-'+(whale.hello||'sl'));
+  }
 }
 function opening(){
   sheet.close();
@@ -315,6 +357,7 @@ document.addEventListener('click',e=>{
     case 'kit':return kit();
     case 'hold':sheet.close();clear();held=id;return render();
     case 'notes':return notebook();
+    case 'goodbye':return finale(true);
     case 'chart':return chart(Number(id));
     case 'hint':return hint();
     case 'steps':return steps(0);

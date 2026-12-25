@@ -29,6 +29,16 @@ The two bubble trails in the moon pool, the whale stamped between two stars on t
 | Echo Trench | ![A faint signal on the sonar](../glass-sea/art/trench.webp) | ![The sonar picks up two distinct signals](../glass-sea/art/trench-done.webp) |
 | Star Crossing | ![Mother and calf approach the beacon](../glass-sea/art/crossing.webp) | ![They touch noses beneath the ice](../glass-sea/art/reunion.webp) |
 
+### Meeting the calf
+
+After lighting Moon Pier, tap the calf or choose **Look → Calf**. Pick any two flashes for a greeting. The calf answers with lights and a call of matching lengths. Each flash has a written label, and there is no time limit. Tess can teach you the family call at the Listening Post. At Mirror Reef, your own greeting helps you spot the real calf.
+
+| At the window | A gift in the kelp | One last call |
+| --- | --- | --- |
+| ![The calf touches her nose to the glass opposite a gloved hand](../glass-sea/art/hello.webp) | ![The calf offers a golden strand of kelp](../glass-sea/art/ribbon.webp) | ![The calf raises a flipper as her mother swims towards the light](../glass-sea/art/farewell.webp) |
+
+The Notebook keeps the greeting and the latest choice at each encounter. What you do with the kelp changes the dialogue at Frost Gate and the reunion. Players can skip every encounter and still finish all eight puzzles and say goodbye.
+
 ### Equipment cases
 
 The [open case at Moon Pier](../glass-sea/art/pier-open.webp) holds the fuse. After a pickup the case stays empty, even on a return visit to [Moon Pier](../glass-sea/art/pier-empty.webp), the [Dive Bell](../glass-sea/art/bell-empty.webp) or [Frost Gate](../glass-sea/art/gate-empty.webp).
@@ -37,11 +47,54 @@ The [open case at Moon Pier](../glass-sea/art/pier-open.webp) holds the fuse. Af
 
 ChatGPT’s built-in image tool generated the stills. The first four references guided the luminous whale skin, the moon pool, the station’s steel interiors and the exterior of the polar outpost. Two further marine photographs guided the machinery. The Kelp Forest fans share a mounting rail and have projecting motors inside circular guards. At Current Mill, four curved glass blades echo the sweep of the ship propeller in the photograph. The top rotor is cyan for *x* and the bottom rotor is gold for *y*, matching the colours in the equations. The reference files remain outside the project.
 
-The cover measures 760 × 1520 pixels. The three images used only in the opening measure 1440 × 810. The room images use 1200 × 660 pixels to match the 800 × 440 interaction area. Paired frames were cut apart before WebP export. Scene changes use the existing story progress and inventory.
+The cover measures 760 × 1520 pixels. Moon Pier at night, the expedition and the calf portrait measure 1440 × 810. Room images and the three new encounters use 1200 × 660 pixels. The rooms have an 800 × 440 interaction area. Paired frames were cut apart before WebP export.
+
+The Sound plugin generated the calf’s underwater contact call. One short call was trimmed, levelled and retimed into 400 ms and 760 ms versions. The four pairs in `glass-sea/audio/call-*.wav` have a 200 ms gap between calls and use 24 kHz mono PCM. The game plays them with the existing mute and offline controls.
 
 ## Generation prompts
 
 Each entry lists the input images in order. “Original” refers to the earlier Meridian collection frames documented in [Artwork](artwork.md).
+
+### Calf encounters
+
+<details>
+<summary>A hello through the glass</summary>
+
+Output [`art/hello.webp`](../glass-sea/art/hello.webp).
+
+The calf portrait and the Dive Bell window.
+
+```text
+Create a single wide 20:11 illustrated first-person game still for The Glass Sea. A wordless, moving first encounter. Use image 1 for the exact character. This same luminous, translucent indigo-blue glass whale calf with jewel-like stars and peach edges, real young humpback anatomy and a beautifully expressive natural dark eye, now comes right up to our observation window under the ice. Use image 2 for the industrial brass porthole materials and underwater lighting. New camera, extreme close-up looking straight out through the window, the blue sea fills the frame. Only slivers of the riveted curved brass rim appear on the outermost corners. Her enormous gentle head faces RIGHT. Eye at 38% across, her snout gently touches the glass near 72% across. From the bottom RIGHT of the frame one small explorer’s navy and ochre insulated dive glove raises a spread palm to the glass exactly opposite her nose, on the dry side of the window. Seen from behind the glove with wrist entering at bottom right and five natural fingers pointing up. A warm amber lamp glows on its cuff. A delicate ripple of icy blue light, tiny bubbles and little stars glow where they meet. She is looking directly at the player. Wonder, recognition and trust. Beautiful clear silhouette even at phone size. Deep ocean blues and pink gold, quiet cinematic lighting matching image 1. No extra fingers, no faces or people other than the single glove, no other whales, no text, letters, symbols, interface, borders or title. Full bleed painted game art.
+```
+
+</details>
+
+<details>
+<summary>A ribbon for the player</summary>
+
+Output [`art/ribbon.webp`](../glass-sea/art/ribbon.webp).
+
+The freed calf at Kelp Forest and the calf portrait.
+
+```text
+Paint a single widescreen 20:11 cinematic game still for The Glass Sea. A new joyous, intimate underwater close-up of the SAME little living glass humpback calf from images 1 and 2 presenting her gift directly to the player. The blue-violet calf is free from the seaweed now, her body curving in from the left, her head in the centre in three-quarter view facing us and slightly right. A gentle dark sparkling eye, beautiful indigo transparent skin with specks of starlight and glowing peach edges exactly like the references. A single long slender strand of real translucent honey-gold kelp lies over the tip of her snout like a ribbon, its two ends lazily curling out into the water towards the lower right. Make that one golden gift very clear and playfully balanced on her nose. Delicate little air bubbles and deep blue water between softly swaying green kelp fronds framing the left and rightmost edges, dramatic pale rays of light filtering down from high overhead. The freed whale is large in the frame, with an uncluttered, tender visual focus on her and her gift. Same cinematic underwater world, same natural anatomy. No machinery in this close-up. No people, no other animals, no nets, no text, no UI or lettering, no borders. Only one full-bleed view.
+```
+
+</details>
+
+<details>
+<summary>The last flash under the ice</summary>
+
+Output [`art/farewell.webp`](../glass-sea/art/farewell.webp).
+
+The reunion and the calf portrait.
+
+```text
+Create ONE widescreen 20:11 cinematic game ending still for The Glass Sea, the next shot after image 1. Exactly the same two glass humpback whales, mother and calf reunited, beneath glacial ice. Image 2 shows the exact calf. This is the last look back at the player. A wide underwater shot, a new composition. In the middle distance in the upper right the big mother swims away from us toward a brilliant sunlit break in the ice, seen from behind at a slight side angle. Her beautiful flukes are visible, a single fine strand of gold kelp trails across her back. Down in the left foreground the little calf has turned back to face the viewer one last time, body curving away towards her mother, head at about one-third across the picture. She lifts ONE long luminous pectoral flipper in a natural wave, almost close enough to touch. We see her familiar, inquisitive black eye, starlit glass-blue translucent skin with pink and amber edges. Small silver bubbles and speckled trails of starlight curl between them like a path. Dark, still, midnight blue sea at the bottom, blue rays of light fan down from the ice above. Give the two figures clear, separate silhouettes, space in the scene and a strong sense of depth. Emotional, quiet, full of life and hope. Exact existing whale designs and natural anatomy from the reference. No humans or other animals, no artificial objects, no letters, borders, titles, logos or interface, no panels, full bleed.
+```
+
+</details>
 
 ### Current Mill rotors
 
