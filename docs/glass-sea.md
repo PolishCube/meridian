@@ -22,7 +22,7 @@ The two bubble trails in the moon pool, the whale stamped between two stars on t
 | Dive Bell | ![Two ballast tanks and the calf outside](../glass-sea/art/bell.webp) | ![The left tank holds more water and the coil is in the open case](../glass-sea/art/bell-done.webp) |
 | Listening Post | ![Tess listens to a signal](../glass-sea/art/post.webp) | ![Tess has her coil and the display shows a short call and a long call](../glass-sea/art/post-done.webp) |
 | Kelp Forest | ![The calf peeks through the kelp beside two guarded marine fans](../glass-sea/art/kelp.webp) | ![The fans clear a path for the calf](../glass-sea/art/kelp-done.webp) |
-| Current Mill | ![Two four-bladed ship propellers stand still as the ribbon streams to the left](../glass-sea/art/mill.webp) | ![The spinning propellers send the ribbon to the right](../glass-sea/art/mill-done.webp) |
+| Current Mill | ![A cyan glass rotor rests above a gold one as the ribbon streams to the left](../glass-sea/art/mill.webp) | ![The glass rotors spin and the ribbon streams to the right](../glass-sea/art/mill-done.webp) |
 | Frost Gate | ![Ice seals the gate](../glass-sea/art/gate.webp) | ![The gate is open and the key is visible](../glass-sea/art/gate-open.webp) |
 | Chart Room | ![Nia waits by the locked table](../glass-sea/art/chart.webp) | ![Two routes meet on Grandad’s chart](../glass-sea/art/chart-done.webp) |
 | Mirror Reef | ![Reflections surround the calf](../glass-sea/art/reef.webp) | ![A single shaft of light points the way](../glass-sea/art/reef-done.webp) |
@@ -35,15 +35,51 @@ The [open case at Moon Pier](../glass-sea/art/pier-open.webp) holds the fuse. Af
 
 ## Production notes
 
-ChatGPT’s built-in image tool generated the stills. The first four references guided the luminous whale skin, the moon pool, the station’s steel interiors and the exterior of the polar outpost. Two further marine photographs guided the machinery. The Kelp Forest fans share a mounting rail and have projecting motors inside circular guards. The Current Mill uses two exposed ship propellers on separate shafts. The reference files remain outside the project.
+ChatGPT’s built-in image tool generated the stills. The first four references guided the luminous whale skin, the moon pool, the station’s steel interiors and the exterior of the polar outpost. Two further marine photographs guided the machinery. The Kelp Forest fans share a mounting rail and have projecting motors inside circular guards. At Current Mill, four curved glass blades echo the sweep of the ship propeller in the photograph. The top rotor is cyan for *x* and the bottom rotor is gold for *y*, matching the colours in the equations. The reference files remain outside the project.
 
 The cover measures 760 × 1520 pixels. The three images used only in the opening measure 1440 × 810. The room images use 1200 × 660 pixels to match the 800 × 440 interaction area. Paired frames were cut apart before WebP export. Scene changes use the existing story progress and inventory.
 
 ## Generation prompts
 
-Each entry lists the input images in order. “Original” refers to the earlier Meridian collection frames documented in [Artwork](artwork.md). The latest fan and propeller edits use the [previous scenes](https://github.com/PolishCube/meridian/tree/e9c623bb1be521309bd4266f12b571fb1b77887b/glass-sea/art) as their starting point.
+Each entry lists the input images in order. “Original” refers to the earlier Meridian collection frames documented in [Artwork](artwork.md).
+
+### Current Mill rotors
+
+<details>
+<summary>Current Mill with glass rotors</summary>
+
+Output [`art/mill.webp`](../glass-sea/art/mill.webp).
+
+The [earlier Current Mill](https://github.com/PolishCube/meridian/blob/32794d04b4466b8cd4f8cb0337da85efe778351f/glass-sea/art/mill.webp), the supplied ship propeller photograph and the [calf portrait](../glass-sea/art/calf.webp) for the glass and lighting.
+
+```text
+Use case: precise-object-edit. ONE single wide 20:11 cinematic still. Edit image 1 from the game The Glass Sea. Completely REDESIGN the machinery in the dark centre of the tower. Keep everything else in image 1 fixed. This time take a very ABSTRACT, graceful, graphic approach to the two marine rotors. Image 2 is only a distant inspiration for the sweep of the blades. Eliminate every trace of the literal ship propellers, big protruding noses, holes and bolts. Image 3 is a material and colour reference for luminous glass ONLY. No whales in the water here.
+Create two exquisite, architecturally integrated tidal turbines, each like a sculpted whirlpool made of glass. Two LARGE matching circular apertures vertically aligned in the frame of the steel tower, seen almost straight on. Each thick dark titanium annulus is mechanically attached to the side pillars, with a slim brushed brass inset and real bevelled depth. Open clear deep blue water is visible through the spaces between blades, replacing that featureless black wall. Each rotor is a graceful fourfold spiral composed of four identical swept, curved, tapering crescent-shaped glass fins radiating out from a small flat circular central bearing flush with the blades. Blades curve in one direction like waves in a whirlpool, simple bold silhouettes and generous negative space. Clean geometry, beautiful symmetry, no fussy detail. The top rotor blades are translucent deep ocean blue through luminous ICE CYAN. The bottom rotor blades are warm burnt amber through luminous honey GOLD. Light refracts through the bevelled blades, subtle edge caustics and a scattering of glints within the glass like image 3. Both are stationary. Distinct glass solids lit by sunlight underwater. Refined fantasy-industrial design with weight and cast shadows, no neon UI. The two rotors completely fill the tower width between the two posts, just clear of each other with a horizontal brace between. Keep centres at 50% across, 33% and 67% down. Easy to distinguish at small scale.
+Preserve the surrounding steel columns, gold work lamps, railings, overhead ice and light beams, blue canyon, the small orange fish at left and red ribbon on its pole streaming LEFT, embroidered white whale on cloth as in image 1. Preserve the exact original scene framing. No other decoration or characters. No writing, numbers, overlays, signs or borders.
+```
+
+</details>
+
+<details>
+<summary>Current Mill with the glass rotors turning</summary>
+
+Output [`art/mill-done.webp`](../glass-sea/art/mill-done.webp).
+
+The stationary glass rotors and the [earlier running mill](https://github.com/PolishCube/meridian/blob/32794d04b4466b8cd4f8cb0337da85efe778351f/glass-sea/art/mill-done.webp) for the bubble trails, indicator lights and ribbon.
+
+```text
+Use case: precise-object-edit. Create ONE single wide cinematic 20:11 still for the second state of a game scene. Use IMAGE 1 as the exact base. Keep its camera, lighting, colours, fish, rocks, icy surface, tower and magnificent new glass rotors. The mill has just come to life. Show only three changes.
+1. Both sculpted four-bladed glass turbines are SPINNING in place on their tidy small flat brass bearings. Keep the two circular steel and brass rims perfectly crisp, in the same places with exactly the same diameters. Keep the same graceful shape, four identical distinct tapering glass crescents per wheel with open water between. Ice CYAN above, honey AMBER below. Turn the top rotor forward about 40 degrees and the bottom about 22 degrees, so their phases differ. Show a beautiful smooth sense of rotation using short arcs of luminous light tracing the trailing edges and soft directional blur on the tips of the glass blades, the cyan rotor turning a little faster. Maintain clean silhouettes, jewel-like refraction and negative space. No opaque discs, no new machinery.
+2. Small green status lights glow on the steel uprights. A few beautiful, subtle winding trails of silver bubbles run through the water to the right, behind the tower, with the restored current.
+3. The red ribbon at right MUST REVERSE DIRECTION. It now streams off the RIGHT edge of the picture, flowing from the right side of the same brass flagpole. Leave uninterrupted blue water between tower and pole. Keep the small white embroidered whale clearly visible on the ribbon to the RIGHT of the pole.
+Image 2 is ONLY a guide for where the bubbles, status lights and reversed ribbon should be. Ignore its old metal propellers and black panel entirely. Retain the entire composition and glass design of image 1. No lettering, UI, signs, borders, divers or extra objects. A single edge-to-edge finished painting.
+```
+
+</details>
 
 ### Marine fans and ship propellers
+
+These edits started from the [first versions of the two scenes](https://github.com/PolishCube/meridian/tree/e9c623bb1be521309bd4266f12b571fb1b77887b/glass-sea/art).
 
 <details>
 <summary>Kelp Forest marine fans</summary>
@@ -107,7 +143,7 @@ Use image 2 ONLY for current direction, the billowing bubbles, and the flag on t
 <details>
 <summary>Current Mill blade clearance</summary>
 
-Output [`art/mill.webp`](../glass-sea/art/mill.webp).
+The [stationary propellers](https://github.com/PolishCube/meridian/blob/32794d04b4466b8cd4f8cb0337da85efe778351f/glass-sea/art/mill.webp) provided the setting for the glass rotors.
 
 The stationary ship propeller edit.
 
@@ -120,7 +156,7 @@ Use case: precise-object-edit. Edit this SINGLE wide 20:11 underwater film still
 <details>
 <summary>Current Mill blade clearance in motion</summary>
 
-Output [`art/mill-done.webp`](../glass-sea/art/mill-done.webp).
+The [spinning propellers](https://github.com/PolishCube/meridian/blob/32794d04b4466b8cd4f8cb0337da85efe778351f/glass-sea/art/mill-done.webp) show how the water flows after the repair.
 
 The running ship propeller edit.
 
