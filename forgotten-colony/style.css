@@ -1,3 +1,5 @@
+/* Leave the entire perimeter visible, including the near row of lights. */
+.mark[data-id="rim"] span{position:relative;top:50%}
 #scene:has(#drawing){aspect-ratio:auto;background:transparent;max-width:none}
 #drawing{background:#0c1e36;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .plan{display:block;width:100%;height:auto;aspect-ratio:800/440;background:#0c1e36;pointer-events:none}

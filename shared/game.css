@@ -279,7 +279,8 @@ main header{border-bottom:1px solid color-mix(in srgb,var(--edge) 70%,transparen
 #screen.shot0 img{object-position:68% center}
 .forgotten-colony #screen.shot0 img{object-position:92% center}
 #screen[data-shot="contact"] img{object-position:65% center}
-#screen[data-shot="docking-bay-closed"] img,#screen[data-shot="landing"] img{object-position:9% center;transform-origin:15% 88%}
+#screen[data-shot="docking-bay-closed"] img{object-position:9% center;transform-origin:15% 88%}
+#screen[data-shot="approach"] img{object-position:50% 62%;transform-origin:50% 62%}
 #screen.shot0:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#03070abb,transparent 72%)}
 .titles{position:absolute;left:6%;bottom:17%;max-width:60%;text-shadow:0 2px 18px #000;z-index:1}
 .titles span{color:var(--gold);text-transform:uppercase;font-size:clamp(13px,1.6cqi,21px);letter-spacing:.33em;font-weight:600}

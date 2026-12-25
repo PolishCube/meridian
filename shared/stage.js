@@ -17,7 +17,11 @@ function picture(id, stage) {
     if (stage === 'start') return 'docking-bay-closed';
     if (stage === 'empty') return 'docking-bay-unlocked';
   }
-  if (id === 'med-bay' && stage === 'empty') return 'med-bay-empty';
+  if (id === 'landing') {
+    if (stage === 'open') return 'landing-open';
+    if (stage === 'empty' || stage === 'ready') return 'landing-empty';
+  }
+  if (stage === 'empty' && (id === 'med-bay' || id === 'tram')) return id + '-empty';
   return id;
 }
 

@@ -51,6 +51,7 @@ export class Mission {
     if (this.done(r)) stage = r.hotspots.some(s => s.availableAfterSolved && this.found(s.itemId)) ? 'taken' : 'done';
     else if (this.used(r.activationId)) stage = 'ready';
     else if (r.hotspots.some(s => s.itemId && this.found(s.itemId))) stage = 'empty';
+    else if (r.id === 'landing' && this.seen('landing-case')) stage = 'open';
     return stage;
   }
   objective(r = this.room) {

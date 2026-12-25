@@ -40,6 +40,7 @@ const check = async url => {
     };
     const spot = id=>page.locator('#scene [data-id="'+id+'"]').tap();
     const room = async name=>assert.equal(await page.locator('#room').textContent(), name);
+    const backdrop = name=>page.locator('#scene .background[src="./art/'+name+'.webp"]').waitFor();
     const pic = async name=>{
       await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))));
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Viewport overflow '+name);
@@ -86,15 +87,19 @@ const check = async url => {
     await page.waitForSelector('#opening:not([hidden])');
     await pic('intro');
     for(let n=1;n<5;n++){await tap('advance');await pic('film'+n);}
+    assert.equal(await page.locator('#screen img').getAttribute('src'),'./art/approach.webp');
     await tap('prev'); await tap('skip');
     await room('Landing Pad');
+    await backdrop('landing');
     await pic('landing');
     await page.setViewportSize(tablet?viewport(false,100):{width:390,height:664});
     await pic('short');
     assert.ok(await page.evaluate(()=>document.querySelector('#panel .primary').getBoundingClientRect().bottom<=document.querySelector('nav').getBoundingClientRect().top));
     await tap('map'); await pic('map');
     assert.ok(await page.locator('[data-do=travel][data-id=dome]').isDisabled());
-    await tap('close'); await next(2);
+    await tap('close'); await spot('landing-case');
+    await backdrop('landing-open');await pic('landing-open');
+    await next();await backdrop('landing-empty');await pic('landing-empty');
     await tap('kit');await tap('hold');await spot('landing-log');
     assert.match(await page.locator('#radio').textContent(),/fit/);
     await spot('rim');await pic('blueprint');
@@ -105,7 +110,7 @@ const check = async url => {
       assert.equal(await page.locator('#answer').inputValue(),'17');
       await page.setViewportSize(viewport(false,100));
     }
-    await page.reload();await page.waitForSelector('#scene .mark');await next();
+    await page.reload();await backdrop('landing-empty');await next();
     assert.equal(await page.locator('#answer').inputValue(),'17');
     assert.match(await page.locator('#drawing').textContent(),/1 m laid/);
     await pick('tape');
@@ -127,11 +132,14 @@ const check = async url => {
     assert.match(await page.locator('#drawing').textContent(),/Tape\s*·\s*6 m/);
     await pick('tape');await tap('hint');await tap('steps');await tap('later');await tap('later');await pic('sketch');await tap('close');
     await answer('20 m',1,'24');
+    await backdrop('landing-done');await pic('landing-done');
     await next(2);await room('Relay Hut');await pic('tess');
-    await next(3);await room('Tram Stop');await pic('tram');
+    await next();await room('Tram Stop');await backdrop('tram');await pic('tram');
+    await spot('tram-case');await next();await backdrop('tram-empty');await pic('tram-empty');
     await next(2);await room('Relay Hut');await pic('tess-fixed');
     assert.match(await page.locator('#radio').textContent(),/brake/);
-    await next(2);await room('Greenhouse');
+    await next();await room('Greenhouse');await backdrop('greenhouse');await pic('greenhouse');
+    await spot('bed');
     if(tablet) {
       const box=await page.locator('#drawing').boundingBox();
       const tile=()=>page.touchscreen.tap(box.x+box.width*.5,box.y+box.height*.45);
@@ -141,6 +149,7 @@ const check = async url => {
     await drag(180,105,605,105);
     assert.match(await page.locator('#drawing').textContent(),/5 m² tiled/);
     await pic('tiles');await answer('15 m^2',2,'15 m');
+    await backdrop('greenhouse-done');await pic('greenhouse-done');
     await next(2);await room('Habitat');await pick('w+');await pic('wall');await answer('18/3',3,'54');
     await next(4);await room('Solar Farm');await pick('advance');await pic('solar');await answer('20',4,'40');
     await next(2);await room('School Lift');await pic('nia');
@@ -180,6 +189,7 @@ const check = async url => {
       await page.reload();await page.waitForSelector('#scene .mark');
       await tap('map');await page.locator('[data-do="travel"][data-id="tram"]').tap();
       await room('Tram Stop');
+      await backdrop('tram-empty');
       await page.locator('.background').evaluate(img=>img.decode());
       if (isChrome) await context.setOffline(false);
       console.log('Offline reload and travel passed');

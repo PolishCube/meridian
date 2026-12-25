@@ -4,6 +4,8 @@ The cinematic stills, portraits and props were generated with ChatGPT’s built-
 
 The orbital mark and background stars are SVG. The diagrams are rendered from puzzle data so they remain measurable and interactive.
 
+See [The Forgotten Colony artwork](forgotten-colony.md) for the current cover, approach to Aster, Landing Pad, Greenhouse and Tram Stop. The original sheets below show how those locations first appeared.
+
 ## Covers
 
 `last-light/cover, forgotten-colony/cover, glass-sea/cover`
