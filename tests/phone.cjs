@@ -190,7 +190,12 @@ const check = async url => {
     await spot('linkage-plate'); await spot('clamp-crank');
     assert.equal(await page.inputValue('#answer'),'1');
     await tap('hint'); await tap('hint'); await tap('steps'); await tap('later');await pic('steps');await tap('close');
-    await answer('5',1); await tap('next'); await room('Lookout'); await pic('lookout');
+    await answer('5',1);
+    // The repaired doorway replaces the wheel. Tapping inside it must now lead to Mike.
+    await page.locator('#scene .background[src$="docking-bay-open.webp"]').waitFor();
+    const bay = await page.locator('#scene').boundingBox();
+    await page.locator('#scene').tap({position:{x:bay.width*.26,y:bay.height*.46}});
+    await room('Lookout'); await pic('lookout');
     await page.waitForFunction(()=>new Set(window.played.filter(c=>!c.loop).map(c=>c.duration)).size === 5)
       .catch(async error => {
         console.error('Clips heard',await page.evaluate(()=>window.played));

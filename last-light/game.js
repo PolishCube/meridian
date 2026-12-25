@@ -50,8 +50,10 @@ function marker(s,next) {
   const symbol = locked ? 'lock' : done ? 'check' : s.kind === 'exit' ? 'arrow' : s.kind === 'character' ? 'talk' : 'search';
   const name = shortNames[s.id] || (s.kind === 'exit' && s.title.includes('passage') ? 'Exit' : s.title);
   const title = s.kind === 'exit' ? 'Go to ' + roomBy(s.targetRoomId).title : s.title;
-  const cls = [suggested?'gold':'', selected===s?'active':'', done?'done':'', locked?'locked':'',s.x>670?'edge':''].join(' ');
-  return `<button class="mark ${cls}" style="left:${(s.x+s.width/2)/8}%;top:${(s.y+s.height/2)/4.4}%;width:${s.width/8}%;height:${s.height/4.4}%"
+  // The open hatch takes the place of the crank once the door is repaired.
+  const {x,y,width,height} = game.done() && s.solvedBounds ? s.solvedBounds : s;
+  const cls = [suggested?'gold':'', selected===s?'active':'', done?'done':'', locked?'locked':'',x>670?'edge':''].join(' ');
+  return `<button class="mark ${cls}" style="left:${(x+width/2)/8}%;top:${(y+height/2)/4.4}%;width:${width/8}%;height:${height/4.4}%"
     data-do="spot" data-id="${s.id}" aria-label="${title}${locked?', locked':''}" title="${title}">
     <span>${icon(symbol)}<small>${locked && s.kind==='exit' ? '' : name}</small></span></button>`;
 }

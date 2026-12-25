@@ -1,3 +1,17 @@
+.last-light #screen[data-shot="contact"] img{object-position:77% center;transform-origin:80% 36%}
+.last-light #screen[data-shot="galley"] img{object-position:60% center}
+.last-light #screen[data-shot="docking-bay-closed"] img{object-position:9% 82%}
+.last-light #scene[data-stage="start"] .background{filter:none}
+.mark[data-id="cards"] span{align-self:flex-start}
+.mark[data-id="hatch-marker"] span{transform:translateY(42%)}
+/* Put the labels beside the low cases so the player can see what's inside. */
+#scene .mark:is([data-id="toolkit"],[data-id="key-case"],[data-id="tether-locker"]) span{
+  position:absolute;left:100%;transform:translateY(-25%)
+}
+@container (max-width:510px){
+  .mark[data-id="shield-exit"] span{transform:translate(1.3cqw,17%)}
+  #scene:not(.minimal) .mark.gold[data-id="shield-exit"] span .i{display:none}
+}
 .captain{display:flex;align-items:flex-start;gap:12px;background:#1c2b36;border:1px solid var(--edge);padding:12px;border-radius:6px}
 .captain img{width:clamp(48px,14vw,66px);flex:none}
 .captain b{color:var(--gold)}

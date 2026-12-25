@@ -16,33 +16,70 @@ RIGHT poster: Deep blue-teal underwater wildlife photograph of a majestic natura
 The three colour-graded photographs are completely separate. No design elements or gutters. Compose for premium cinematic story selection menu.
 ```
 
-## Ship systems
+## Ship interiors
 
-`last-light/art/{docking-bay, coolant-lab, shield-workshop, signal-array}`
+ChatGPT’s built-in image tool generated four sheets for The Last Light. A spacecraft interior by David Garrett inspired the segmented pressure windows, dark metal ribs and shafts of warm sunlight across the deck. The reference image stays outside the repository.
 
-```text
-Create a single 16:9 landscape background atlas for an original cinematic science fiction point-and-click adventure, maximum detail. EXACT 2 x 2 GRID of FOUR adjacent wide 16:9 location photographs, two rows and two columns, equal quadrants separated by hard cuts at exact halfway marks. NO spacing, panels must touch with no outer border, no gaps or frames. Each quadrant is a distinct widescreen image with its own composition. Use the entire canvas. Absolutely no text, labels, lettering, icons, watermarks, or overlays anywhere. Hard sci-fi with extremely realistic present-day technology. Like a still from a handcrafted big budget live-action movie shot on 35mm: lifelike material textures, tangible depth, crisp, subtle film grain, sophisticated high contrast with rich colour, luminous yet legible shadows, practical warm and cool light. No animation or cartoon aesthetics. Eye level compositions. Aboard the Meridian, a lived-in scientific spaceship, gunmetal and off-white steel, dark navy details, scratched paint, tactile analogue switches, amber work lamps, intermittent blue spill from space. No people in any view.
-TOP LEFT: The docking bay seen straight on. Large crimson round mechanical hatch crank wheel with orange protective rim on a heavy circular pressure door on the LEFT, a bright blue technical schematic panel at centre, small orange indicator strip on right, a passable silver corridor door on far right edge. A large unmistakable RED metal toolbox on the floor at bottom left.
-TOP RIGHT: Coolant lab. Blue coolant pump and braided hoses on left, telemetry screen in centre, translucent cylindrical glowing ORANGE tank on right, silver corridor doorway on far right. Small metal lockbox on floor lower left.
-BOTTOM LEFT: Battery workshop. Industrial rack with three long trays on left, small blue-white engineering screen in middle, rows of yellow cylindrical battery cells glow on right, silver exit on far right.
-BOTTOM RIGHT: Spacious secure communications deck with a spectacular wall of panoramic windows showing distant stars and the edge of a planet. Blue pulse trace monitor on left, centre console of retro radio equipment and switches with headset, warm blinking amber lights on panel at right. Exit on far right.
-```
+Each sheet measured 1672 × 941 pixels. Each quadrant was exported at 820 × 451, inset 8 pixels from the left and 10 from the top of each 836 × 470 cell, using WebP quality 92. The room coordinates in `last-light/story.js` use an 800 × 440 grid with the same aspect ratio. The countable displays in `last-light/instruments.css` stay independent of the artwork.
 
-## Crew quarters
-
-`last-light/art/{lookout, galley, med-bay, contact}`
+Each prompt started with this shared direction and continued with the matching sheet description.
 
 ```text
-Create a single 16:9 landscape background atlas for an original cinematic science fiction point-and-click adventure, maximum detail. EXACT 2 x 2 GRID of FOUR adjacent wide 16:9 location photographs, two rows and two columns, equal quadrants separated by hard cuts at exact halfway marks. NO spacing, panels must touch with no outer border, no gaps or frames. Each quadrant is a distinct widescreen image with its own composition. Use the entire canvas. Absolutely no text, labels, lettering, icons, watermarks, or overlays anywhere. Hard sci-fi with extremely realistic present-day technology. Like a still from a handcrafted big budget live-action movie shot on 35mm: lifelike material textures, tangible depth, crisp, subtle film grain, sophisticated high contrast with rich colour, luminous yet legible shadows, practical warm and cool light. No animation or cartoon aesthetics. Eye level compositions. Aboard the Meridian, a lived-in scientific spaceship, gunmetal and off-white steel, dark navy details, scratched paint, tactile analogue switches, amber work lamps, intermittent blue spill from space.
-TOP LEFT: Spacecraft lookout. An enormous wide observation window overlooking the bright blue curve of a planet in the stars. A big professional black optical telescope on tripod on left. In centre a young adult lean Black man with short dark curls in dark navy flight suit, seen from behind as he looks out of the window at a tiny glint of gold on right. Hatch far right.
-TOP RIGHT: Spaceship galley with an emergency pilot station. At centre a young adult Black woman pilot with tight dark curls tied in a bun wearing a dark navy flight suit and headset is seen from behind seated at a console. A metal table with scattered playing cards on left, steering yoke on right. Wide bright window with view of stars. Door far right.
-BOTTOM LEFT: Empty infirmary. Narrow padded medical bed at left, large well-lit white medical cabinet with open shelves, blue inhaler and small medicine bottles in centre, illuminated cyan vital signs monitor at right, open exit far right.
-BOTTOM RIGHT: Dramatic cinematic close-up, from inside the ship just past the left shoulder of a young adult Black man with short tight curls in navy uniform, his hand is touching a thick porthole on left. A single brilliant tiny golden point of light is suspended in black starlit space beyond porthole. Atmosphere of mystery, reflected glass.
+Use case: style-transfer. Create ONE high resolution 16:9 landscape game environment atlas, 2048x1152 or larger. EXACT 2 x 2 grid of FOUR wide realistic 16:9 renders that meet edge to edge at the midpoints with hard cuts. Equal sized quadrants. NO gutters, borders, labels or UI. Each individual view will be extracted as a background for a point-and-click adventure aboard the research vessel Meridian.
+Image 1 is the art direction reference ONLY. Design original rooms in this very particular style. Match its cinematic weight, chunky near-black graphite and dark olive-grey metal, slightly worn satin steel, beautifully rounded, deeply recessed bevels, low coffered overhead plating with grilles, burnt-orange conduit runs integrated along the ceiling. Substantial horizontal capsule-shaped windows inset deep into the hull with thick multi-faceted gunmetal surrounds, dark inner mullions and polygonal segmented pressure glass just like the reference, a pale planet against black space visible through them. A strong low warm ivory light pours through the windows casting distinct oblong pools of light with dark rib shadows across the subtly reflective metal floor plates and grates. Gentle haze in the sunbeams, delicate dust motes, near black soft foreground occlusion in the corners. Sparse practical illuminated white keys. Muted and restrained, realistic atmospheric sci-fi environment photography, physically based AAA game render. Rich darks, very clear readable midtones and light glinting on the edges of the interactive objects. Use depth, perspective and wide-angle natural eye-level composition. No garish neon, cartoons, flat illustration, fantasy, lettering, logos, branding, watermarks, bottom bar or credits. Full-bleed image in every quadrant.
 ```
 
-## Engines and orbit
+### Docking Bay
 
-`last-light/art/{cargo-hold, reactor-core, orbit}, forgotten-colony/art/orbit`
+`last-light/art/{docking-bay-closed, docking-bay-unlocked, docking-bay, docking-bay-open}`
+
+```text
+Every quadrant is EXACTLY THE SAME docking bay and the SAME frozen camera and lighting. No people. Show the entire floor at the front, an industrial pressure door to the Lookout on the left and sunlight pouring in from a big framed horizontal window at upper right. On the LEFT at x=27%, y=43% is an imposing rounded blast hatch taking up about 35% of the width. The hatch has a flush circular protective cover of brushed steel over the central wheel hub. A very distinct red metal carry toolbox on the floor, lower left at x=14% y=82%. On the right beneath the window at x=59% y=43% a small built-in pale blue schematic display showing a fine line drawing of the wheel. At x=79% a narrow blank vertical metal counter plate. A second passage at the far right edge. Bold segmented window reflections across floor on right. Keep objects fixed for four game states. No writing anywhere.
+TOP LEFT: Door CLOSED, round solid steel cover in place hiding the wheel, red toolbox SHUT.
+TOP RIGHT: The identical closed door with cover in place. Only change, the red toolbox is OPEN with lid raised and tools inside.
+BOTTOM LEFT: The same red toolbox open. Door still CLOSED, but the round protective cover is removed revealing a conspicuous large industrial deep red crank wheel with five spokes on the door.
+BOTTOM RIGHT: The same open toolbox. Now the large LEFT blast door stands completely OPEN, we see a beautiful empty deep sunlit passage through it with receding ribbed windows reflecting on its deck. The rest of the scene stays the same.
+```
+
+### Crew and Med Bay
+
+`last-light/art/{lookout, galley, med-bay, med-bay-empty}`
+
+```text
+TOP LEFT: The Lookout, a dramatic observation gallery directly inspired by the reference, looking diagonally along the room to create deep perspective. Broad segmented pod windows surround the viewer, a vast soft cream sunlit arc of a planet outside and one tiny pinprick of gold against the black starfield in the pane near x=75%. In the foreground on the left at x=18%, a large professional optical telescope on tripod angled toward the window. Standing in the centre x=53% an athletic young adult Black man with short tight curly black hair in a practical fitted navy flight suit seen from behind, facing out at that point of light, rim-lit with a warm edge. Exit hatch far right.
+TOP RIGHT: The galley and emergency flight deck. Cups, stores and cooker on left. A prominent metal table with white playing cards scattered across it on the left foreground. At x=59% an adult Black woman pilot with tight curls in a bun, dark navy flight suit and headset, sitting in a pilot's chair seen from behind facing a console under a vast segmented window. Distinct black steering yoke to her right at x=79%, doorway just visible at extreme right. Slanting pools of gold daylight.
+BOTTOM LEFT: Empty infirmary. First-aid bed with ivory pillow at left below a long ribbed pressure window casting the distinctive warm light. Centre wall built-in open illuminated medical cabinet with a few bottles and a very distinct L-shaped blue asthma inhaler standing prominently alone on middle shelf dead centre. Small black vitals monitor with cool pulse trace on right, passage far right.
+BOTTOM RIGHT: EXACT same empty infirmary, identical camera, furniture and lighting as bottom left, with a SINGLE change, blue asthma inhaler has been taken, leaving the centre of the shelf empty. No people or duplicates of the inhaler in the bottom row.
+```
+
+### Workshop, radio, winch and contact
+
+`last-light/art/{shield-workshop, signal-array, reactor-core, contact}`
+
+```text
+TOP LEFT: Empty battery workshop in a ship. At x=20% on the left is a substantial wall rack with exactly THREE broad rectangular empty heavy duty horizontal battery trays in a vertical stack. At centre a workshop bench with a small blue engineering schematic screen under a bright, low, ribbed hull window. At x=78% a tall vertical empty recessed metal equipment cabinet with dark blank face (reserve space for the digital battery display added later). No battery cells, no people. Door far right. Warm window patterns across workbench and metal floor.
+TOP RIGHT: Signal Array, dramatic communications room with spectacular sweeping perspective down a long gallery of broad ribbed portholes exactly like the reference, showing the horizon arc of a pale planet in space. In the foreground under the window on the left a low console with small blue waveform monitor x=17%, main vintage physical shortwave radio transceiver with dials and headphones at x=47% centre, on the right a vertical dark blank rectangular receiver panel on pillar at x=79%. Passage at extreme right edge. No people.
+BOTTOM LEFT: Reactor deck. Powerful cylindrical rescue WINCH with copper steel cable on a large horizontal spindle centred low at x=47%, industrial control panels sat on left x=16% and right x=75% both with physical switches and instruments. Wide view of the machinery bay, immense cylindrical reactor rising behind it, dark ribs and low-key cold blue reactor glow. Segmented windows along left wall cast beautiful warm light across machinery towards the right, exit at far right edge. No people.
+BOTTOM RIGHT: Cinematic intimate film still, close over-the-shoulder from behind a young adult Black man, short tight curly hair in dark navy flight suit on the LEFT. He gently rests his left fingertips against a pane of a broad faceted pressure window. A single tiny, brilliant gold point of light beyond the glass on the RIGHT against dark stars, his reflection barely visible in the glass. Deeply moving moment. Warm sidelight outlines his face and fingers. Accurate natural hands.
+```
+
+### Coolant Lab and Cargo Hold
+
+`last-light/art/{coolant-lab, coolant-lab-done, cargo-hold, cargo-hold-done}`
+
+```text
+No people in any frame. Each row is a locked camera before-and-after pair, keep it perfectly registered so the room remains stationary.
+TOP LEFT: Coolant lab. Anchored at left (x=17%) a prominent industrial cobalt blue liquid pump with attached blue reservoir and braided hoses. At centre x=49% a valve control station with a small cyan flow diagram on a physical monitor under a broad segmented observation window. On the right at x=77% a tall clear cylindrical glass tank with luminous amber-orange liquid in a steel stand. A compact silver metal key case, CLOSED and distinctly crusted in white frost on the floor in front of the pump at lower left. Exit far right. Warm platinum sunlight breaks across the floor.
+TOP RIGHT: EXACT SAME coolant lab and camera and equipment and colours. Now the key case on the floor lower left has thawed, case OPEN black interior with a small brass key. The monitor shows a green trace.
+BOTTOM LEFT: Cargo hold. Very recognisable steel clipboard at x=11% on the left wall. In the middle x=47% a bank of tall individual gear lockers with narrow doors and small vents, ALL CLOSED. Orange hard rescue case on floor at bottom left x=12%. A small backlit map screen set into the metal on right x=76%, passage at the far right. Strong pools of crosshatched sunlight cast through a long segmented overhead or left-hand window.
+BOTTOM RIGHT: EXACT SAME cargo hold and camera and equipment. Two adjacent central locker doors now OPEN revealing an empty dark compartment on left and a compact radio on the right, and the orange rescue case is OPEN at lower left with coiled steel rescue cable visible. No other changes.
+```
+
+## Orbit scenes
+
+`last-light/art/orbit, forgotten-colony/art/orbit`
+
+Only the lower row of this earlier sheet is still in use.
 
 ```text
 Create a single 16:9 landscape background atlas for an original cinematic science fiction point-and-click adventure, maximum detail. EXACT 2 x 2 GRID of FOUR adjacent wide 16:9 location photographs, two rows and two columns, equal quadrants separated by hard cuts at exact halfway marks. NO spacing, panels must touch with no outer border, no gaps or frames. Each quadrant is a distinct widescreen image with its own composition. Use the entire canvas. Absolutely no text, labels, lettering, icons, watermarks, or overlays anywhere. Hard sci-fi with extremely realistic present-day technology. Like a still from a handcrafted big budget live-action movie shot on 35mm: lifelike material textures, tangible depth, crisp, subtle film grain, sophisticated high contrast with rich colour, luminous yet legible shadows, practical warm and cool light. No animation or cartoon aesthetics. Eye level compositions. Aboard the Meridian, a lived-in scientific spaceship, gunmetal and off-white steel, dark navy details, scratched paint, tactile analogue switches, amber work lamps, intermittent blue spill from space. No people.
@@ -153,28 +190,15 @@ BOTTOM RIGHT: Inside an underwater expedition vessel. A compact white metal boxy
 
 ## Opening locks
 
-`last-light/art/{docking-bay-open, med-bay-empty}, forgotten-colony/art/habitat-open, glass-sea/art/gate-open`
+`forgotten-colony/art/habitat-open, glass-sea/art/gate-open`
 
-Reference frames in order were `docking-bay, med-bay, habitat, gate`.
+Only the lower row of this earlier sheet is still in use. Reference frames in order were `docking-bay, med-bay, habitat, gate`.
 
 ```text
 Make one 16:9 landscape game background atlas at maximum detail. Precisely 2 by 2 grid, no borders, no lines or gaps, FOUR ADJACENT PHOTOGRAPHS of identical dimensions. Recreate each provided photorealistic image in the exact same cinematic style and same camera position in its own quadrant, with a very specific change for each room to show that a puzzle has been solved. Everything else in the scene stays in place. Do not combine scenes. No text, UI, watermarks or labels. TOP LEFT reference 1: The round door is now OPEN to reveal a well-lit corridor to the ship's lookout. The red toolbox lid is open, and the indicator lights beside the blue screen have gone green.
 TOP RIGHT reference 2: Show exactly the same empty infirmary with only one change: REMOVE the blue inhaler entirely, it has been taken. The shelf is bare between the medicine bottles.
 BOTTOM LEFT reference 3: The cream panel wall is now fully retracted to the right, showing another bed, and the lid of the orange case on the floor to the left is open.
 BOTTOM RIGHT reference 4: Two halves of the frozen gate have slid open to reveal an enchanting bright turquoise path through the ice with a small whale calf swimming away on the other side. Steam rising from the warm pipes. Keep the orange case.
-```
-
-## Ship repairs
-
-`last-light/art/{docking-bay-closed, docking-bay-unlocked, coolant-lab-done, cargo-hold-done}`
-
-Reference frames in order were `docking-bay, coolant-lab, cargo-hold`.
-
-```text
-Make one 16:9 landscape game background atlas at maximum detail. Precisely 2 by 2 grid, no borders, no lines or gaps, FOUR ADJACENT PHOTOGRAPHS of identical dimensions. Recreate each provided photorealistic image in the exact same cinematic style and same camera position in its own quadrant, with a very specific change for each room to show that a puzzle has been solved. Everything else in the scene stays in place. Do not combine scenes. No text, UI, watermarks or labels. TOP LEFT: Image 1 with one small change, a solid round protective steel cover is fitted directly over the red crank wheel, hiding it. Leave tool box and everything else where it is.
-TOP RIGHT: Image 1, again with the same protective cover hiding the wheel as top left but this time the red toolbox lid has been flipped open showing tools inside. Keep closed doors and machinery unchanged.
-BOTTOM LEFT: Image 2 with more orange coolant and a shower of bubbles in the transparent orange tank, green indicator lights on blue pump, lit green monitor with graph. Lid of small silver case in lower left open.
-BOTTOM RIGHT: Image 3 with two of the metal lockers in centre opened revealing empty lit interiors, and an orange equipment bag now unzipped with contents visible. Keep other details.
 ```
 
 ## Colony repairs
