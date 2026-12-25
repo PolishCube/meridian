@@ -41,8 +41,9 @@ async function play(url) {
   const op=a=>click(`[data-op="${a}"]`);
   const dial=a=>click(`[data-dial="${a}"]`);
   const spot=a=>click(`.mark[data-id="${a}"]`);
+  const backdrop=name=>page.locator(`#scene .background[src="./art/${name}.webp"]`).waitFor();
   const shot=async name=>{
-    await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))));
+    await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
     const over=await page.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,document.querySelector('#adventure').scrollWidth-document.querySelector('#adventure').clientWidth]);
     assert(over.every(x=>x<2),name+' overflow '+over);
     await page.screenshot({path:path.join(out,(ipad?'pad-':chrome?'chrome-':'phone-')+name+'.png'),scale:'css'});
@@ -71,6 +72,7 @@ async function play(url) {
     assert.equal(await page.locator('.match').count(),2);
     await shot('matched'+i);
     await tap('submit');await score(scoreAfter);
+    await backdrop(['pier-done','bell-done','kelp-done','mill-done','gate-open','reef-done','trench-done','reunion'][i]);
   }
   try {
     await standard();await page.goto(url,{waitUntil:'load'});
@@ -84,14 +86,15 @@ async function play(url) {
     }
     for(let i=1;i<4;i++){await tap('advance');await shot('film'+i);}
     await tap('prev');await tap('skip');
-    await checkRoom('Moon Pier');await shot('pier');
+    await checkRoom('Moon Pier');await backdrop('pier');await shot('pier');
     await resize(375,667);await shot('short');
     await resize(320,568);await shot('small');
     await standard();await tap('map');await shot('map');
     assert(await one('[data-id=crossing]').isDisabled());await tap('close');
     await tap('objects');await click('#content [data-id=clue]');await tap('notes');
     assert.match(await one('dialog').innerText(),/trails/);await tap('close');
-    await next(2);await tap('kit');await tap('hold');await spot('clue');
+    await next();await backdrop('pier-open');await shot('fuse');
+    await next();await backdrop('pier-empty');await tap('kit');await tap('hold');await spot('clue');
     assert.match(await one('#radio').innerText(),/fit here/);await spot('station');await spot('station');
     await shot('bench');
     await tap('submit');assert.match(await one('#feedback').innerText(),/Neither/);
@@ -102,13 +105,18 @@ async function play(url) {
     assert.equal(await one('#valx').innerText(),'1');assert.match(await one('.result').innerText(),/x = 3/);
     await op('graph');await shot('graph');await op('graph');
     await solve(0);await shot('lit');await tap('again');await dial('x+');await tap('objects');await score(1);
-    await next(2);await op('sum');assert.equal(await page.locator('.cut').count(),2);await solve(1);
-    await travel('post');await shot('tess');await next(4);await checkRoom('Listening Post');await next();
+    await next();await backdrop('bell');await next();await op('sum');
+    assert.equal(await page.locator('.cut').count(),2);await solve(1);await shot('coil');
+    await travel('post');await backdrop('post');await shot('tess');
+    await next(3);await backdrop('bell-empty');await next();await checkRoom('Listening Post');
+    await next();await backdrop('post-done');
     await travel('mill');await next();await op('y');await op('x');await shot('swap');await solve(3,3);await next(2);await op('y');await solve(2,4);await next(2);
     await op('a2');await op('ba');await shot('gate');
     await resize(375,667);await shot('scale-short');
     await resize(ipad?1180:844,ipad?820:390);await shot('scale-wide');
-    await standard();await solve(4);await next(3);await shot('nia');await next(3);
+    await standard();await solve(4);await shot('key');
+    await next(2);await backdrop('gate-empty');await next();await backdrop('chart');await shot('nia');
+    await next();await backdrop('chart-done');await shot('chart');await next(2);
     await op('a2');await op('sum');await solve(5);
     await next(2);await op('a3');await op('b2');await op('ab');await shot('trench');
     await solve(6);await next(2);await shot('beacon');
@@ -129,6 +137,8 @@ async function play(url) {
     else assert(await page.evaluate(async()=>!!(await caches.match(location.href))));
     await page.reload();await one('.mark').waitFor();await score(8);
     await tap('map');await shot('all');await tap('close');
+    await travel('gate');await backdrop('gate-empty');
+    await travel('bell');await backdrop('bell-empty');
     await require('./reset.cjs')(page,'meridian.glass-sea.v1','The Glass Sea');
     await score(0);await checkRoom('Moon Pier');
     assert.deepEqual(failures,[]);

@@ -1,3 +1,20 @@
+/* Keep the station and the whale in frame when the film fills a phone. */
+#screen[data-shot="moon"] img{object-position:93% 55%;transform-origin:82% 62%}
+#screen[data-shot="post"] img{object-position:28% 28%;transform-origin:45% 33%}
+#screen[data-shot="calf"] img{object-position:94% 22%;transform-origin:72% 32%}
+#screen[data-shot="expedition"] img{object-position:30% 47%;transform-origin:42% 50%}
+@media(max-width:620px) and (orientation:portrait){
+  #screen[data-shot="moon"]:after{background:linear-gradient(42deg,#030711ed,transparent 56%)}
+  #screen[data-shot="post"] img{object-position:55% center}
+}
+@media(max-height:550px) and (min-aspect-ratio:5/3){
+  #screen[data-shot="moon"] img{
+    left:auto;width:auto;max-width:none;transform-origin:right center;
+    mask-image:linear-gradient(to right,transparent,#000 36%)
+  }
+}
+/* Each frame already carries the light level of its equipment. */
+#scene[data-stage] .background{filter:none}
 .verified{display:flex;align-items:center;color:var(--mint);gap:6px;font-weight:700;margin-bottom:6px}
 pre{border:1px solid #2b4d6e;background:#091a31;color:var(--mint);padding:14px;border-radius:5px;font:600 clamp(15px,4.2vw,19px)/1.8 -apple-system,system-ui,sans-serif;white-space:pre-wrap}
 .example{margin-top:12px;color:var(--gold);font-size:17px}

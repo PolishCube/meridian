@@ -1,0 +1,379 @@
+# The Glass Sea artwork
+
+The glass whale’s markings first appear beneath the ice by Moon Pier. Look for the same blue and violet lights in the Dive Bell window, in the kelp and on the far side of Frost Gate.
+
+![A glass whale swims beneath the ice alongside the pier at Aster’s polar research station](../glass-sea/art/moon.webp)
+
+## Opening
+
+The [story cover](../glass-sea/cover.webp) shows the calf from below. In the opening, Tess hears a faint reply and Pip sets out to help. The second shot uses the Listening Post scene from the game.
+
+| The first close encounter | Pip at the window |
+| --- | --- |
+| ![The calf under the ice](../glass-sea/art/calf.webp) | ![Pip looking back from the window of the research vessel](../glass-sea/art/expedition.webp) |
+
+## Along the route
+
+The two bubble trails in the moon pool, the whale stamped between two stars on the gate and Grandad’s sketch are clues the player can inspect. The map shows how each site looked when the crew last visited.
+
+| Site | On arrival | After the repair or delivery |
+| --- | --- | --- |
+| Moon Pier | ![The lamps are dark](../glass-sea/art/pier.webp) | ![The lamps cast blue and gold light across the deck](../glass-sea/art/pier-done.webp) |
+| Dive Bell | ![Two ballast tanks and the calf outside](../glass-sea/art/bell.webp) | ![The left tank holds more water and the coil is in the open case](../glass-sea/art/bell-done.webp) |
+| Listening Post | ![Tess listens to a signal](../glass-sea/art/post.webp) | ![Tess has her coil and the display shows a short call and a long call](../glass-sea/art/post-done.webp) |
+| Kelp Forest | ![The calf peeks through the kelp](../glass-sea/art/kelp.webp) | ![The fans clear a path for the calf](../glass-sea/art/kelp-done.webp) |
+| Current Mill | ![The ribbon streams to the left](../glass-sea/art/mill.webp) | ![The spinning rotors send the ribbon to the right](../glass-sea/art/mill-done.webp) |
+| Frost Gate | ![Ice seals the gate](../glass-sea/art/gate.webp) | ![The gate is open and the key is visible](../glass-sea/art/gate-open.webp) |
+| Chart Room | ![Nia waits by the locked table](../glass-sea/art/chart.webp) | ![Two routes meet on Grandad’s chart](../glass-sea/art/chart-done.webp) |
+| Mirror Reef | ![Reflections surround the calf](../glass-sea/art/reef.webp) | ![A single shaft of light points the way](../glass-sea/art/reef-done.webp) |
+| Echo Trench | ![A faint signal on the sonar](../glass-sea/art/trench.webp) | ![The sonar picks up two distinct signals](../glass-sea/art/trench-done.webp) |
+| Star Crossing | ![Mother and calf approach the beacon](../glass-sea/art/crossing.webp) | ![They touch noses beneath the ice](../glass-sea/art/reunion.webp) |
+
+### Equipment cases
+
+The [open case at Moon Pier](../glass-sea/art/pier-open.webp) holds the fuse. After a pickup the case stays empty, even on a return visit to [Moon Pier](../glass-sea/art/pier-empty.webp), the [Dive Bell](../glass-sea/art/bell-empty.webp) or [Frost Gate](../glass-sea/art/gate-empty.webp).
+
+## Production notes
+
+ChatGPT’s built-in image tool generated the stills. The four supplied references guided the luminous whale skin, the moon pool, the station’s steel interiors and the exterior of the polar outpost. The reference files remain outside the project.
+
+The cover measures 760 × 1520 pixels. The three images used only in the opening measure 1440 × 810. The room images use 1200 × 660 pixels to match the 800 × 440 interaction area. Paired frames were cut apart before WebP export. Scene changes use the existing story progress and inventory.
+
+## Generation prompts
+
+Each entry lists the input images in order. “Original” refers to the earlier Meridian collection frames documented in [Artwork](artwork.md). Kelp Forest, Current Mill and Mirror Reef each had a wide layout study before the final pair of frames.
+
+<details>
+<summary>Story cover</summary>
+
+Output [`cover.webp`](../glass-sea/cover.webp).
+
+Inputs in order — luminous whale reference, original `cover.webp`.
+
+```text
+Use case: style-transfer. Create a single beautiful very tall 1:2 portrait, full bleed, cinematic key art for an underwater adventure, with NO text. Reimagine the whale of image 2 as the fantastical living glass whale of image 1. Keep the composition of image 2, one juvenile humpback suspended diagonally facing up and to the right under translucent fractured sea ice, sweeping flippers and tail down to left. Recreate the extraordinary luminosity and colour of image 1: opalescent translucent sapphire glass skin, fine flaming edges of peach and hot violet light around its nose and fins, an entire starfield of distinct tiny turquoise, periwinkle, pink, and white bioluminescent dots suspended just beneath the skin. The eye is dark, gentle, curious and lifelike, its reflection a brilliant pinpoint of light. Beautiful natural anatomy with long graceful pectoral fins, pleated throat, flukes and knobbly rostrum. It is a real magical animal caught in a live action nature film. Crisp glancing caustics shine through the ice ceiling, creating diagonal shafts in velvety deep navy water and a small wake of luminous plankton. The luminous whale leaps out dramatically against dark, soft focus surroundings. Fit its full outline into the upper 65 percent, head around 70% across and 27% down, body the central focus of the upper middle third. Leave the bottom third a very dark blue fading underwater canyon with almost no detail for game type to be added later. Premium cinematic realism, wonder, deep contrast and delicately radiant colour. No other animals or figures, no equipment, no actual space, no graphics, no lettering, no borders.
+```
+
+</details>
+
+<details>
+<summary>Moon Pier from the air</summary>
+
+Output [`art/moon.webp`](../glass-sea/art/moon.webp).
+
+Inputs in order — polar outpost reference, original `moon.webp`, luminous whale reference.
+
+```text
+Use case: stylized-concept. One expansive 16:9 live-action cinematic aerial establishing shot for the opening of an original polar science fiction adventure. Reimagine the remote research outpost of image 1 on Aster, the ice moon of image 2. Look down at a slight angle from an approaching airship, toward a monumental wall of ancient ice cliffs. Ahead at x=63%, y=39% a lonely angular connected U-shaped steel station with rows of honey-gold lit windows stands on a shelf of windswept powder blue snow. Preserve the tangible industrial layout, antennae, solar panels, line of little runway lamps and tiny snow tracks from image 1. An open-sided moon pool hangar at the waterfront, and one long metal pier with two rows of warm guide lights lead diagonally toward us across the ice. In the clear dark blue glassy ice below to the right of the pier, one small unmistakable luminous spectral whale shape glows beneath the surface, sapphire with a constellation of bright cyan and pink points as in image 3, seen faintly through ice and cracks. Dark negative space across the lower left for a title to be added later. Keep station and end of pier visible in a portrait crop around 62% across. A thin ribbon of mint aurora and tiny crescent in a deep starry blue sky above distant cliffs. Midnight blue hour, realistic light from amber windows and floodlights pools in the snow, faint drift of fine snow, striking warm-cold contrast, clear layered silhouettes. Make us feel we could really visit this place. Stunning, crisp medium-format location photography with realistic atmospheric depth, no people, no UI, no words or digits, no logo, no graphic overlays, no borders.
+```
+
+</details>
+
+<details>
+<summary>Below the ice</summary>
+
+Output [`art/calf.webp`](../glass-sea/art/calf.webp).
+
+Inputs in order — Story cover, luminous whale reference, original `calf.webp`.
+
+```text
+Use case: stylized-concept. A single wide 16:9 cinematic film still, edge to edge. A stunning underwater portrait of the one lost glass whale calf from image 1 with the bioluminescence of image 2. This is the first close encounter, side-on at eye level. A playful young humpback swims toward the right, knobbly snout tilted slightly up. An intimate view of the soft intelligent black eye with one tiny reflected star. Natural short, round juvenile proportions, flukes curling into depth on left, long graceful pectoral fins. Composition like image 3 but move the eye toward centre (at 61% across) so we can see the whole head when cropped for a phone screen. Iridescent opaline translucent indigo skin, intricate delicate undulating striations and scattered luminous points of cyan, white, violet and pink like stars under glass, warm peach rim light along the jaw and around the flippers. Luminous specks of disturbed plankton disperse behind the tail. A thin ceiling of cracked crystalline sea ice overhead, a few dazzling shafts of cyan light slant down into deep ultramarine black ocean. Gorgeous cinematic contrast and realistic underwater optics, the whale luminous against deep blue. Magical and gentle, a living animal, real wildlife cinematography. No literal stars or galaxy background. No other whales, no humans, no props, no lettering, captions, border or graphics.
+```
+
+</details>
+
+<details>
+<summary>Rescue team</summary>
+
+Output [`art/expedition.webp`](../glass-sea/art/expedition.webp).
+
+Inputs in order — [pip](../shared/art/pip.webp), steel station interior reference, Story cover, original `expedition.webp`.
+
+```text
+Use case: stylized-concept. One cinematic widescreen 16:9 photograph. A close, characterful portrait of Pip inside a polar research submersible. Match the single little box-shaped maintenance robot in image 1: one large luminous cyan lens eye, chipped ivory shell with orange stripe and black handle, two articulated gripper arms. He is perched on the control console, casting a little reflection, turning to us excitedly as if ready to dive. Pip's eye located at x=42%, y=49%, his head and both grippers clearly visible. Like image 4 but reimagine the cabin in the realistic industrial design language of image 2: recessed cool white strip lights overhead, hefty blue steel doorframe bevels, ribbed slate grey wall panels, heavy pipes, yellow indicator lights. A large pressure window behind him framing a distant single luminous spectral glass whale calf in the right distance, in beautiful violet and blue starlight just like image 3, under blue white shafts through the ice. On the left in the shadows, tactile switches, warm worklight. A few beads of water on the glass. Deep rich contrast of amber lights on dark steel against the glowing blues and purples. High-end practical movie effects photographed on a 35mm lens, tactile precise detail, tender storybook feeling. Original art. No humans, no other robots, no lettering, no words or digits, no logos, no frames, no overlays.
+```
+
+</details>
+
+<details>
+<summary>Moon Pier</summary>
+
+Output [`art/pier.webp`](../glass-sea/art/pier.webp).
+
+Inputs in order — moon pool reference, steel station interior reference, polar outpost reference, original `pier.webp`.
+
+```text
+Use case: stylized-concept. ONE wide full bleed 16:9 still, a highly realistic playable sci-fi environment. Combine the moon pool architecture and glowing azure water of image 1 with the tactile steel panels, pipes, haze, light shafts and railings of image 2. This is the waterfront hangar attached to the isolated polar research station in image 3. Use image 4 ONLY to identify game props. View from a person on foot standing on a frost-dusted metal catwalk in an open-sided hangar beside a broad rectangular pool cut into the sea ice. Hero prop at the very centre: a PAIR of substantial industrial cylindrical flood lamps on SHORT struts at the edge of the catwalk, one unlit deep blue glass on left, one unlit amber glass on right, side by side in rugged metal protective bars between x=38–59%, y=28–55%. Both switched OFF. The low stands terminate at y=68%. The foreground at lower LEFT contains a single prominent CLOSED bright safety orange hard-shell equipment case with black clasps resting on steel deck, its entire silhouette visible, centred x=15% y=77%, width 22% of frame. To the right of the lamps a beautiful luminous cyan moon pool fills the lower right, two trails of bubbles curving through the water. Reflected light dances on black overhead ribs and railings. Frost, fine water droplets in a cool shaft of light, bundled ceiling conduits, worn nonslip deck with reflected highlights. Through the big open hangar mouth behind the lamps see a deep blue polar night with an ice cliff, sky with a trace of aurora, warm windows and gold guide lights on snow like image 3. Cinematic realism with crisp contours and highly readable props, tangible engineering, deep atmospheric perspective. No people, animals, lettering, logo or graphic overlays. No floating holograms, no steampunk, no cropping the orange case, no borders. A single movie frame.
+```
+
+</details>
+
+<details>
+<summary>Pier lights restored</summary>
+
+Output [`art/pier-done.webp`](../glass-sea/art/pier-done.webp).
+
+Inputs in order — Moon Pier, Story cover.
+
+```text
+Use case: precise-object-edit. Create ONE landscape 16:9 film still for a second game state. Edit the FIRST image. Lock the framing, size, camera, props and every detail of the scene exactly as shown. Turn ON the two big lamps in the centre. The left lamp is now shining brilliant CYAN BLUE light, the right lamp is shining warm GOLDEN light. Let their beams catch the mist and cast vivid long reflections of blue and gold on the wet deck, icy railing and water, with the grille of each lamp clear against its glow. The lid of the orange case at bottom left is now hinged OPEN with an EMPTY black foam lining. Keep the case in exactly its original position. Through the water to the right of the lamps we glimpse just one small luminous glass whale calf with violet skin flecked with cyan stars like image 2, gracefully diving away under the surface of the turquoise pool past the bubble trails. The blue water must be preserved. Retain the visible station, aurora, ice cliff and exact reference architecture. No other changes, no humans or text. Highly realistic, atmospheric, bright with sharp focal point. One single image with original composition, edge to edge.
+```
+
+</details>
+
+<details>
+<summary>The lamp fuse</summary>
+
+Output [`art/pier-open.webp`](../glass-sea/art/pier-open.webp).
+
+Inputs in order — Moon Pier, Pier lights restored, [fuse](../shared/art/fuse.webp).
+
+```text
+Use case: precise-object-edit. One full bleed widescreen 16:9 still. Edit image 1, exactly replicate the whole first scene with ONE change: the orange case at lower left now has its lid hinged open, with a single beautiful glass electrical cartridge fuse with copper end caps laying in the black foam inside, picking up a crisp reflection. Match image 2 for the case ONLY. The fuse looks exactly like image 3, lying left to right across the inside of the case, filling the majority of its length and easy to see. Keep image 1 unchanged everywhere else, particularly the two dark UNLIT lamps, the empty blue water with two bubble tracks, steel railing and distant station. No whale yet. No other changes. Absolutely no lettering, no typography, no UI. One image.
+```
+
+</details>
+
+<details>
+<summary>Empty fuse case</summary>
+
+Output [`art/pier-empty.webp`](../glass-sea/art/pier-empty.webp).
+
+Inputs in order — Moon Pier, Pier lights restored.
+
+```text
+Use case: precise-object-edit. Make ONE wide 16:9 game frame. Edit image 1 by replacing just the closed orange case in the lower left with exactly the OPEN EMPTY orange case from the second image. Lid hinged open. Black foam. NOTHING is inside. Everything else absolutely identical to image 1: lamps both switched OFF, no light in the glass lamps, no whale in the water, two bubble trails. Do not change any outlines or positions, the framing, lighting, or camera in image 1. No other changes, no border, no UI or type.
+```
+
+</details>
+
+<details>
+<summary>Dive Bell</summary>
+
+Outputs [`art/bell.webp`](../glass-sea/art/bell.webp) and [`art/bell-done.webp`](../glass-sea/art/bell-done.webp).
+
+Inputs in order — steel station interior reference, Below the ice, original `bell.webp`, [coil](../shared/art/coil.webp).
+
+```text
+Use case: stylized-concept. One high resolution 8:9 slightly portrait game art sheet. Exactly TWO separate widescreen 16:9 film stills stacked vertically, one above the other, a straight hard cut at the exact horizontal halfway mark, no divider, no gaps, no borders. Each half must fill the entire width. They are precisely matched before and after views of ONE place with identical camera, framing and equipment positions. No UI, no text or numbers, no logos. High-end realistic sci-fi movie cinematography, exquisite material textures, believable light, clear silhouette and rich contrast even at small scale. Inside a submerged research dive bell, designed like the steel industrial interior of image 1. Thick anthracite metal ceiling pipes with silver collars, slate-grey walls with deep bevels, warm amber practical lights, icy white strips and reflections. Match the layout of image 3, replace its vintage brass interior with this modern station equipment. On left a broad reinforced porthole looking out into brilliant blue water, with a beautiful bioluminescent young glass whale as in image 2 quite close to the window, trailing blue and pink pinpoints of light. In centre right (x=56% y=49%) TWO large upright titanium cylindrical ballast tanks side by side with vertical glass water indicators. TWO illuminated round white pressure gauges stacked vertically on a panel isolated at the far right, x=85% y=49%. A compact orange safety case, wholly visible at bottom left, x=15% y=78% and width 21%. No people.
+TOP HALF: orange toolbox CLOSED. The twin tanks are dark and the water level tubes have an orange indicator.
+BOTTOM HALF: exactly the same cabin and framing. The tanks now each have softly lit cool blue water in their indicator tubes, a higher water level on the left and a lower one on the right, and GREEN ready lights. The orange toolbox is now OPEN with its lid up, a bright COPPER wire coil like image 4 visible inside. Beyond the porthole the calf is now diving into the distance, leaving a sparkling trail of bubbles.
+```
+
+</details>
+
+<details>
+<summary>Listening Post</summary>
+
+Output [`art/post.webp`](../glass-sea/art/post.webp).
+
+Inputs in order — [tess](../shared/art/tess.webp), Story cover, steel station interior reference, original `post.webp`.
+
+```text
+Use case: stylized-concept. Make one very detailed wide 16:9 cinematic still for an underwater game, no text. A single rugged six-wheeled white and safety orange radio rover, Tess, from image 1 is sitting in an UNDERWATER listening station below a moon of ice, on a submerged service platform open to the sea. Match her articulated binocular camera eyes on a mast, warm headlamps and the round silver dish antenna in image 1. This distinctive little rover is the hero, seen at a low front three quarter view, positioned dead centre of frame (x=50%, y=52%), occupying about 40 percent width. At left, a single small luminous glass whale calf just like image 2 glides in dark navy water in the middle distance, flecks of violet and turquoise and gold on its skin. Incredible white-blue light shafts slant down from the ice. A bulkhead frames the upper right and the steel deck below with grating, bundled cables, thin strips of pearly light, sturdy arched ribs like image 3 receding into teal distance. Isolated on the right foreground (x=84% y=73%) one small angled black tablet on a low stand displaying a bright cyan audio waveform WITHOUT typography, the rover's log. Crystalline ice and stone on the seabed. Use image 4 as story inspiration. Cool azure caustics, scattered bubbles and particles, warm gold practical lights, carefully composed, handsome photoreal sci-fi feature film look. Crisp and tangible. No people. No lettering, no digits, no watermarks, no UI, no borders. A single immersive scene.
+```
+
+</details>
+
+<details>
+<summary>Tess hears the call</summary>
+
+Output [`art/post-done.webp`](../glass-sea/art/post-done.webp).
+
+Inputs in order — Listening Post, [coil](../shared/art/coil.webp).
+
+```text
+Use case: precise-object-edit. ONE wide 16:9 single film still of this underwater listening post. Recreate image 1 with the exact same camera and framing. This is the same location a few moments later. Fit the shiny copper listening coil from image 2 on a horizontal spindle on the white-and-orange rover's upper deck between the camera mast and satellite dish. Switch on the rover's green running lights. Turn her binocular camera slightly to look off left in the direction of the glowing whale as she receives its signal. On the little freestanding screen on the right foreground replace the abstract single waveform with TWO separated luminous green waveform pulses, one short sharp pulse, then a much longer pulse, on black. The same little luminous blue and violet calf on the left has moved slightly away and is swimming off to the left under the ice. Keep the rest of the exact architecture, light, colour, style and composition. No new objects besides the single coil. No person, no lettering, numbers, logos or overlays. No split frame or borders.
+```
+
+</details>
+
+<details>
+<summary>Kelp Forest layout study</summary>
+
+This study guided the final framing.
+
+Inputs in order — original `kelp.webp`, Below the ice, Moon Pier.
+
+```text
+The scene is under the icy ocean of the moon Aster. Deep blue-green water, glittering marine snow, fan-like beams of icy sunlight slanting down from a broken translucent ceiling of sea ice. Rich inky shadows offset warm amber accents, subtle reflected caustics and detailed rugged engineering set in a believable natural environment. No people or submarines. An enchanting giant kelp forest. Use image 1 for the layout, the animal from image 2, the industrial detail of image 3. To the left the ONE little glass humpback calf, cerulean opal skin peppered with luminous cyan, violet and pink stars, gentle bright eye, warm rim light. Dead centre and centre-right are two weathered steel marine water fans on short stands, protective wire grilles, industrial orange accents, one smaller and one larger, surrounded by tall undulating ribbons of olive and amber kelp. At x=86% across on the right, a thick close-up frond of golden kelp with vivid pairs of bioluminescent dots on its leaves.
+TOP HALF: fans STATIONARY, clear blades behind a light grille. Kelp tangled on left, parting just enough to frame the young whale's luminous face peeking out, looking at us.
+BOTTOM HALF: SAME CAMERA AND FANS. Now both fans are spinning (circular motion blur), their green lights on, ribbons of kelp billow out to each side. The calf is now free and banking up through a sunbeam at left, her full body visible, with one little strand of kelp caught on her nose. Bubbles and dancing light.
+```
+
+</details>
+
+<details>
+<summary>Kelp Forest</summary>
+
+Outputs [`art/kelp.webp`](../glass-sea/art/kelp.webp) and [`art/kelp-done.webp`](../glass-sea/art/kelp-done.webp).
+
+Inputs in order — Dive Bell sheet, Kelp Forest layout study, Below the ice.
+
+```text
+Use case: style-transfer. Output one PORTRAIT image, aspect ratio 8:9, exactly 1182 pixels wide by 1330 pixels tall like image 1. Two equal height frames, stacked vertically as in image 1. Match the proportions and frame layout of the FIRST image exactly. REPLACE THE CONTENT OF BOTH FRAMES. Image 2 is an overly wide rough guide to the content. Recompose the scenes in image 2 to fill the taller frames, no letterboxing. Each frame contains the same environment and the same frozen camera amid the deep blue polar undersea canyon. Give everything more vertical headroom, including a gorgeous luminous sea ice ceiling in each frame and a textured seabed below. Brilliant cinematic, realistic materials, rays of light in clear water, scattering particles, atmospheric 35mm movie stills. No UI, text, logos, dividers, gutters, borders. Hard cut at the halfway point in height. Only use the kelp forest content of image 2. No interior or window. All underwater. The same beautiful glowing glass whale calf as image 3, head emerging on left, two prominent water fans with circular wire safety guards at centre and centre-right and beautiful golden kelp fronds with tiny paired glowing blue dots on right. Plenty of open water and a bright shaft of sunlight in the upper part of each picture. Preserve the violet luminous markings on her skin and rich amber and teal contrasts.
+UPPER PICTURE: stationary fan blades, calf peeks out from behind dense wavy kelp at left.
+LOWER PICTURE: same camera, fan blades SPINNING with crisp wire guards, green lights, fronds blown to the sides freeing the calf. We see her whole body in a shaft of light on the left with one long ribbon of kelp across her nose. The two views must both fit in a single 8:9 portrait canvas.
+```
+
+</details>
+
+<details>
+<summary>Current Mill layout study</summary>
+
+This study guided the final framing.
+
+Inputs in order — original `mill.webp`, steel station interior reference.
+
+```text
+The scene is under the icy ocean of the moon Aster. Deep blue-green water, glittering marine snow, fan-like beams of icy sunlight slanting down from a broken translucent ceiling of sea ice. Rich inky shadows offset warm amber accents, subtle reflected caustics and detailed rugged engineering set in a believable natural environment. No people or submarines. Current Mill. The layout in image 1, with the weight and engineering quality of image 2. Two large orange-bladed water turbine rotors stacked VERTICALLY one above the other in a single central column (x=50%). Both rotors fully visible from a slight angle, supported by dark steel structure with cable conduits and an amber work lamp, anchored to a black basalt sea floor in a steep ice canyon. A clearly visible long flowing scarlet cloth ribbon on a slim pole on the right (x=83%, y=53%) with a tiny white whale embroidered in it. On the left a small shoal of brilliant tangerine fish, shafts of light under sculpted ice overhead. No whales in the water.
+TOP HALF: rotors sharp and stationary, the current pushes the ribbon toward the LEFT, shoal of fish on the left all facing LEFT.
+BOTTOM HALF: EXACTLY the same composition with the rotors SPINNING in circular motion blur, brilliant little green lamps lit on the rotor housings and streaks of swirling bubbles, the ribbon now streaming to the RIGHT from its post and the orange fish now moving to the RIGHT in the turned current.
+```
+
+</details>
+
+<details>
+<summary>Current Mill</summary>
+
+Outputs [`art/mill.webp`](../glass-sea/art/mill.webp) and the starting frame for the ribbon edit.
+
+Inputs in order — Frost Gate sheet, Current Mill layout study.
+
+```text
+Use case: style-transfer. Output one PORTRAIT image, aspect ratio 8:9, exactly 1182 pixels wide by 1330 pixels tall like image 1. Two equal height frames, stacked vertically as in image 1. Match the proportions and frame layout of the FIRST image exactly. REPLACE THE CONTENT OF BOTH FRAMES. Image 2 is an overly wide rough guide to the content. Recompose the scenes in image 2 to fill the taller frames, no letterboxing. Each frame contains the same environment and the same frozen camera amid the deep blue polar undersea canyon. Give everything more vertical headroom, including a gorgeous luminous sea ice ceiling in each frame and a textured seabed below. Brilliant cinematic, realistic materials, rays of light in clear water, scattering particles, atmospheric 35mm movie stills. No UI, text, logos, dividers, gutters, borders. Hard cut at the halfway point in height. Only the twin tidal turbines from image 2, no gate, no orange case, no whale in the water. The turbines should fit within each frame WITH SPACE above AND below. One sturdy central industrial support holding exactly two big propellers vertically one above the other, orange blades in blue steel weathered housings. On left bright little orange fish. On right a long torn red cloth ribbon tied to a post with a small white whale embroidered on the ribbon. Sunlight pours through the ice into a mysterious rugged rocky canyon with turquoise glints on dark basalt all around the rotors.
+UPPER PICTURE: twin orange rotor blades sharp and stationary. Cloth ribbon streams LEFTWARDS in water off the pole.
+LOWER PICTURE: identical shot, same turbines in motion with a circular blur on both rotors, little green lamps on, streaks of turbulent bubbles, ribbon now pointing to the RIGHT. Each view with full height and depth of the ocean setting. Deliver just one slightly taller than square portrait image.
+```
+
+</details>
+
+<details>
+<summary>A change in the current</summary>
+
+Output [`art/mill-done.webp`](../glass-sea/art/mill-done.webp).
+
+Inputs in order — the lower frame of the revised Current Mill sheet.
+
+```text
+Use case: precise-object-edit. Single wide 16:9 movie still. A tiny local change to the attached image, the water current has reversed. ONLY change the red ribbon on the flagpole. The ribbon now flutters to the RIGHT side of the pole, flowing off the RIGHT edge of the frame. Keep the base of its pole at exactly x=89% as it is now. No red ribbon to the left of the pole at all, clear blue water there. The cloth is now foreshortened, so its tiny embroidered white whale is just visible close to the pole. Preserve the entire composition and every other detail, the fast spinning twin propellers with orange blades in motion blur, green lights, the shoal of orange fish, the light shafts, the exact camera and framing. No other changes, no letters, no numbers, no overlays or borders.
+```
+
+</details>
+
+<details>
+<summary>Frost Gate</summary>
+
+Outputs [`art/gate.webp`](../glass-sea/art/gate.webp) and [`art/gate-open.webp`](../glass-sea/art/gate-open.webp).
+
+Inputs in order — original `gate.webp`, steel station interior reference, Story cover, [key](../shared/art/key.webp).
+
+```text
+Use case: stylized-concept. One high resolution 8:9 slightly portrait game art sheet. Exactly TWO separate widescreen 16:9 film stills stacked vertically, one above the other, a straight hard cut at the exact horizontal halfway mark, no divider, no gaps, no borders. Each half must fill the entire width. They are precisely matched before and after views of ONE place with identical camera, framing and equipment positions. No UI, no text or numbers, no logos. High-end realistic sci-fi movie cinematography, exquisite material textures, believable light, clear silhouette and rich contrast even at small scale. The Frost Gate. Use image 1 for layout. A huge round two-part steel pressure gate blocks the passage through jagged crystal-blue glacial walls UNDERWATER, with blue caustics and air bubbles. A beautifully engineered massive silver disk with heavy sliding doors, dark structural ribs like image 2, luminous pale strip lights, ice crust on the metal. Two substantial copper heat pipes lead toward the gate from either side. On the lower left at x=15%, y=79% one bright orange equipment case on the steel catwalk. On the right pillar at x=84%, y=54%, clearly visible is a round brass SEAL with a simple whale engraved between two stars. No people.
+TOP HALF: two door halves are tightly CLOSED and frozen together, a near vertical seam, frost crystals across the seams and heavy ice formations. The orange case is CLOSED.
+BOTTOM HALF: the giant gate is fully OPEN. Both metal doors have retracted sideways into the walls, revealing a luminous turquoise glacial underwater corridor, with the one small luminous calf from image 3 swimming away into it, trailing tiny sparks of violet and cyan. The copper pipes glow amber, bubbles streaming upwards. The orange case in the same place in foreground now stands OPEN with a gold brass vintage key like image 4 inside on black foam, brightly glinting. The same round brass seal still on pillar at right. Keep camera view identical.
+```
+
+</details>
+
+<details>
+<summary>Coil and key collected</summary>
+
+Outputs [`art/bell-empty.webp`](../glass-sea/art/bell-empty.webp) and [`art/gate-empty.webp`](../glass-sea/art/gate-empty.webp).
+
+Inputs in order — [`art/bell-done.webp`](../glass-sea/art/bell-done.webp), [`art/gate-open.webp`](../glass-sea/art/gate-open.webp).
+
+```text
+Use case: precise-object-edit. A single 8:9 game art sheet, two different wide 16:9 images stacked TOP and BOTTOM. Each of the two input images must be reproduced in its entirety at full width in exactly one half of the canvas. A hard cut at exactly half the height, no gap, no border, no text.
+TOP HALF: Recreate the first image, the room with the whale through a porthole and the two ballast tanks. Make ONE change only. Remove the spool of copper wire from the open orange case. The orange case remains OPEN and is now EMPTY with black foam inside. Freeze the exact camera, composition, colour, tank water levels, whale size, and lighting.
+BOTTOM HALF: Recreate the second image, the open ice gate with the whale in the passage. Make ONE change only. Remove the brass key and its glint from the bottom left orange case. The case is still OPEN but now EMPTY, only black foam inside. Keep the gate fully open, keep whale, keep golden seal with two stars on the right pillar, retain the camera and all the colours and textures in exactly the same position.
+Two separate reproductions, no blending. Do not close either case. No objects left inside either case. No other changes.
+```
+
+</details>
+
+<details>
+<summary>Chart Room</summary>
+
+Outputs [`art/chart.webp`](../glass-sea/art/chart.webp) and [`art/chart-done.webp`](../glass-sea/art/chart-done.webp).
+
+Inputs in order — [nia](../shared/art/nia.webp), steel station interior reference, original `chart.webp`, Below the ice.
+
+```text
+A cosy cartography room built inside a deep-sea research facility, with an extraordinary view of blue light streaming through fractured ice underwater beyond a big armoured window. Nia from image 1 with her braided dark hair, ochre-yellow hooded parka and scarf is HERE, standing to the LEFT of the centre, at x=35%, looking down in three-quarter profile, in the middle distance beyond the chart table, one hand on the table. Follow image 2 for blue steel bevelled architecture, pipes, grilles, embedded strip lights, image 3 for an old navigator's table, books and lamps. Large broad glass chart table fills low centre with a distinctive brass keyhole at its front edge, dark blue surface, suspended amber work lamp over it. At lower RIGHT (x=84%) propped up in clear view an ivory paper sketch showing a tiny elderly man on a pier above two whales, pen and brass compass on desk. Sense of wonder, lifelike skin, cold ocean light and warm study lights. No text, no other people.
+TOP HALF: Chart table dark and locked.
+BOTTOM HALF: SAME GIRL and same room. The table is unlocked and comes to life with a dazzling intricate miniature 3D luminous turquoise terrain map of the canyons under the ice projected just above the glass surface. Two delicate dotted trails, gold and pink, cross at one bright point between the mountains, casting a faint blue glow up on Nia's interested face. Tiny luminous whale shapes like image 4 over the map. No words anywhere.
+```
+
+</details>
+
+<details>
+<summary>Mirror Reef layout study</summary>
+
+This study guided the final framing.
+
+Inputs in order — original `reef.webp`, Below the ice.
+
+```text
+The scene is under the icy ocean of the moon Aster. Deep blue-green water, glittering marine snow, fan-like beams of icy sunlight slanting down from a broken translucent ceiling of sea ice. Rich inky shadows offset warm amber accents, subtle reflected caustics and detailed rugged engineering set in a believable natural environment. No people or submarines. An otherworldly reef of enormous translucent glassy quartz spires. Image 1 is the layout, image 2 is the calf to use. Two large rectangular upright mirror panels with slim metallic silver rims mounted on pivot stands, one on each side, at x=30% and x=68%. In the middle the swimming juvenile glass whale from image 2, sapphire and violet with tiny glowing turquoise and pink star markings and peach edges. Beautiful refraction, stray little rainbows. A particularly distinct cluster of silvery banded crystals at the right foreground edge.
+TOP HALF: the two angled mirrors face each other and are full of the whale's reflections. A kaleidoscope of the same calf reflected several times, with the real single whale in the gap swimming to the right.
+BOTTOM HALF: same scene, angle the two mirrors outward so they catch one brilliant single shaft of sunlight that cuts a luminous diagonal through the reef to the upper right. They now reflect only the ice, NO more reflections of the whale. Only ONE glass whale, the little calf, swimming up along the shaft of light. Preserve camera and all crystal formations.
+```
+
+</details>
+
+<details>
+<summary>Mirror Reef</summary>
+
+Outputs [`art/reef.webp`](../glass-sea/art/reef.webp) and [`art/reef-done.webp`](../glass-sea/art/reef-done.webp).
+
+Inputs in order — Frost Gate sheet, Mirror Reef layout study, Below the ice.
+
+```text
+Use case: style-transfer. Output one PORTRAIT image, aspect ratio 8:9, exactly 1182 pixels wide by 1330 pixels tall like image 1. Two equal height frames, stacked vertically as in image 1. Match the proportions and frame layout of the FIRST image exactly. REPLACE THE CONTENT OF BOTH FRAMES. Image 2 is an overly wide rough guide to the content. Recompose the scenes in image 2 to fill the taller frames, no letterboxing. Each frame contains the same environment and the same frozen camera amid the deep blue polar undersea canyon. Give everything more vertical headroom, including a gorgeous luminous sea ice ceiling in each frame and a textured seabed below. Brilliant cinematic, realistic materials, rays of light in clear water, scattering particles, atmospheric 35mm movie stills. No UI, text, logos, dividers, gutters, borders. Hard cut at the halfway point in height. Replace the gate contents entirely with the underwater quartz Mirror Reef from image 2. No gate, pipes or orange case. Two upright oblong mirror panels on either side of the little glass whale from image 3. We see the entire tall mirrors, standing on short silver pivot posts on a seabed among silvery clear quartz spires and a prominent cluster of crystals on right. Keep a pool of open water above the tops of the mirrors. A magical refraction of pale blue light.
+TOP PICTURE: the mirror panels facing each other contain many repeated reflections of the one whale as in the top picture of image 2. The real calf in between, swimming to the right.
+BOTTOM PICTURE: the same scenery and crystal spires with the mirrors swung outwards. They now reflect only ice. One brilliant diagonal shaft of light slants across the little whale swimming up toward the upper right. Exactly ONE whale here and no other reflections. A slightly taller than square 8:9 game sheet.
+```
+
+</details>
+
+<details>
+<summary>Echo Trench</summary>
+
+Outputs [`art/trench.webp`](../glass-sea/art/trench.webp) and [`art/trench-done.webp`](../glass-sea/art/trench-done.webp).
+
+Inputs in order — original `trench.webp`, steel station interior reference, Story cover.
+
+```text
+The scene is under the icy ocean of the moon Aster. Deep blue-green water, glittering marine snow, fan-like beams of icy sunlight slanting down from a broken translucent ceiling of sea ice. Rich inky shadows offset warm amber accents, subtle reflected caustics and detailed rugged engineering set in a believable natural environment. No people or submarines. Reimagine the underwater abyss of image 1 as seen from a research platform built into an undersea cliff. Use the dark technical steel plates, pipes and luminous deck strips of image 2. Interesting strong composition. One large physical angled sonar console with a distinctive circular glowing green radar display in the left foreground (x=23% y=50%), a few tactile switches and wires. To the right a great rift, mysterious and deep, in dark rock and ice. Above the abyss, dramatic sun shafts under crystalline glacier ice. A single prominent pearlescent scallop shell on a ledge in the right foreground (x=84% y=72%). Keep the scene open, clear and readable.
+TOP HALF: the console shows a diffuse green sonar sweep with ONE indistinct smudge in it. One small distant star-speckled glowing blue and violet glass whale calf like image 3 barely seen above the chasm on the right. Subdued, suspenseful.
+BOTTOM HALF: identical scene, now sonar has TWO very distinct separate bright contacts, one blue blip and one gold blip spread across the green scope. Two distinctly separate luminous glass whales in the distance above the rift, the little calf and the much larger mother like image 3 facing each other to either side of the shaft of light, suspended specks of turquoise and violet. The chasm is flooded with beautiful scattered blue light.
+```
+
+</details>
+
+<details>
+<summary>Star Crossing</summary>
+
+Output [`art/crossing.webp`](../glass-sea/art/crossing.webp).
+
+Inputs in order — original `crossing.webp`, Below the ice, Moon Pier.
+
+```text
+Use case: stylized-concept. ONE single expansive 16:9 widescreen cinematic frame. Stage a breathtaking underwater encounter in this polar science fiction story, with layout similar to image 1. Beyond the dark rock a beautiful circular opening in an immense translucent ceiling of faceted sea ice admits a central column of ethereal cool silver light. Two distant, separate wild glass whales from the magical species of image 2 approach each other. At x=19%, y=42%, one clearly defined small juvenile swims RIGHT toward the light shaft from the dark left side, warm peach rim on nose, brilliant opalescent indigo skin, sparkling pinpoints of pink, turquoise and white. To the right, from x=57% to the right edge, a much LARGER graceful adult humpback mother looks LEFT towards her child, same constellation of luminous markings, slightly deeper sapphire, kind eyes and pleated throat. Leave enough water between the two silhouettes. A clearly recognisable life size physical industrial rescue beacon lamp emitting warm golden light on a slender tripod centred in the foreground at x=45%, y=69%, resting on a low black rock with a little ice, like the caged lights in image 3. Countless tiny specks of bioluminescent plankton form beautiful undulating streams of icy cyan points beneath the ice and close to the seabed, a distinct bright cluster across the lower right. Glorious deep atmosphere and realistic underwater lighting, tender sense of anticipation. Exquisite highly detailed 35mm live-action film still. No literal stars or galaxies, no space, no boats or people, no extra animals. No text, overlays, icons or logos. Edge to edge.
+```
+
+</details>
+
+<details>
+<summary>Home together</summary>
+
+Output [`art/reunion.webp`](../glass-sea/art/reunion.webp).
+
+Inputs in order — original `reunion.webp`, Below the ice, Story cover.
+
+```text
+Use case: style-transfer. A single full bleed 16:9 landscape emotionally arresting final shot in an underwater adventure. Reimagine image 1 in the world of images 2 and 3. Match image 1 closely for composition, anatomy, scale difference and story. Exactly TWO living luminous glass humpback whales. Close view of the much larger loving mother filling the right half, facing left, closing her eye in relief as her tiny young calf swims up from the lower left. The two noses are JUST TOUCHING at the centre of the frame, snout tip to snout tip. A little warm glint at the point of contact. One thin, unmistakable ribbon of olive-gold kelp draped over the mother's back. Make both animals the same entrancing glass species as image 2: real living wild humpbacks with rich translucent sapphire and indigo opalescent skin, fine shimmering pink, lilac and aquamarine constellations of bioluminescence beneath the surface, delicate flowing striations, pearly pleated throats, soft peach and gold highlights tracing their knobbly rostrums, dark expressive eyes, realistic pectoral flippers. Bright raking rays of sunlight through a small opening in crystalline ice overhead illuminate a few drifting silver motes and little bubbles against a rich deep navy background. Magical gently radiant and natural like a truly great wildlife photo. Awe and tenderness. No humans, no structures, no other whales, no lettering or graphic elements, no frame.
+```
+
+</details>

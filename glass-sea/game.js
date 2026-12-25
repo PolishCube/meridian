@@ -22,19 +22,39 @@ function clear(){
   practice=null;
 }
 function stage(g,r) {
-  if (g.done(r)) return 'done';
+  if (g.done(r)) {
+    const item=source(r);
+    return item && g.found(item) ? 'taken' : 'done';
+  }
+  if (r.id==='pier') {
+    if (g.found(source(r))) return 'empty';
+    if (r===g.here && selected==='case') return 'open';
+  }
   if (r.part && g.used(r)) return 'ready';
   return 'start';
 }
+
+// Centres and sizes of the interactive objects on the 800 × 440 scene.
+const areas = {
+  pier:     {station:[366,196,200,252], clue:[655,337,146,142], case:[144,339,188,158]},
+  bell:     {station:[532,225,290,338], clue:[733,209,118,162], case:[118,334,218,174], scoutX:314},
+  post:     {station:[400,224,364,312], clue:[679,327,136,144]},
+  kelp:     {station:[490,240,344,284], clue:[728,277,124,216]},
+  mill:     {station:[402,224,248,362], clue:[665,209,258,136]},
+  gate:     {station:[416,188,405,338], clue:[730,225,110,144], case:[120,338,178,166]},
+  chart:    {station:[128,221,252,378], clue:[697,307,176,184]},
+  reef:     {station:[374,252,606,230], clue:[734,309,108,158], scoutX:330},
+  trench:   {station:[152,224,284,258], clue:[687,322,142,148], scoutX:358},
+  crossing: {station:[360,293,156,200], clue:[676,355,190,118], scoutX:120}
+};
 function places(g){
-  const r=g.here, item=source(r);
-  const stationX=({bell:502,post:468,kelp:470,mill:470,trench:204,crossing:323})[r.id] || 400;
+  const r=g.here, item=source(r), area=areas[r.id];
   const spots=[
-    ['station',r.friend||r.device,stationX,r.id==='pier'?180:210,stationX>450?270:326,267,g.done(r),r.friend?'talk':'search'],
-    ['clue',r.clue[0],692,302,143,127,state.seen.includes(r.id),'search'],
-    ['lumen','Lumen',685,73,142,120,false,'talk']
+    ['station',r.friend||r.device,...area.station,g.done(r),r.friend?'talk':'search'],
+    ['clue',r.clue[0],...area.clue,state.seen.includes(r.id),'search'],
+    ['lumen','Lumen',area.scoutX??685,73,142,120,false,'talk']
   ];
-  if(item && g.available(r)) spots.push(['case','Case',105,360,148,121,g.found(item),'kit']);
+  if(item && g.available(r)) spots.push(['case','Case',...area.case,g.found(item),'kit']);
   return spots;
 }
 function marker([id,label,x,y,w,h,checked,type],next) {

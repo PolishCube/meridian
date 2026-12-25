@@ -9,17 +9,18 @@ function picture(id, stage) {
   if (stage === 'done' || stage === 'taken') {
     if (id === 'dome') return 'orchard';
     if (id === 'crossing') return 'reunion';
+    if (stage === 'taken' && (id === 'bell' || id === 'gate')) return id + '-empty';
     if (['docking-bay', 'habitat', 'gate'].includes(id)) return id + '-open';
     if (['coolant-lab', 'cargo-hold', 'landing', 'greenhouse', 'research', 'depot',
-         'pier', 'kelp', 'reef', 'trench'].includes(id)) return id + '-done';
+         'pier', 'bell', 'post', 'kelp', 'mill', 'chart', 'reef', 'trench'].includes(id)) return id + '-done';
   }
   if (id === 'docking-bay') {
     if (stage === 'start') return 'docking-bay-closed';
     if (stage === 'empty') return 'docking-bay-unlocked';
   }
-  if (id === 'landing') {
-    if (stage === 'open') return 'landing-open';
-    if (stage === 'empty' || stage === 'ready') return 'landing-empty';
+  if (id === 'landing' || id === 'pier') {
+    if (stage === 'open') return id + '-open';
+    if (stage === 'empty' || stage === 'ready') return id + '-empty';
   }
   if (stage === 'empty' && (id === 'med-bay' || id === 'tram')) return id + '-empty';
   return id;

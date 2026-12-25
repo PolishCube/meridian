@@ -6,6 +6,8 @@ The orbital mark and background stars are SVG. The diagrams are rendered from pu
 
 See [The Forgotten Colony artwork](forgotten-colony.md) for the current cover, approach to Aster, Landing Pad, Greenhouse and Tram Stop. The original sheets below show how those locations first appeared.
 
+See [The Glass Sea artwork](glass-sea.md) for the new cover, opening, ten locations and reunion. The earlier prompts below describe the original versions.
+
 ## Covers
 
 `last-light/cover, forgotten-colony/cover, glass-sea/cover`
