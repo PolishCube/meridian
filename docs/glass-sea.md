@@ -21,8 +21,8 @@ The two bubble trails in the moon pool, the whale stamped between two stars on t
 | Moon Pier | ![The lamps are dark](../glass-sea/art/pier.webp) | ![The lamps cast blue and gold light across the deck](../glass-sea/art/pier-done.webp) |
 | Dive Bell | ![Two ballast tanks and the calf outside](../glass-sea/art/bell.webp) | ![The left tank holds more water and the coil is in the open case](../glass-sea/art/bell-done.webp) |
 | Listening Post | ![Tess listens to a signal](../glass-sea/art/post.webp) | ![Tess has her coil and the display shows a short call and a long call](../glass-sea/art/post-done.webp) |
-| Kelp Forest | ![The calf peeks through the kelp](../glass-sea/art/kelp.webp) | ![The fans clear a path for the calf](../glass-sea/art/kelp-done.webp) |
-| Current Mill | ![The ribbon streams to the left](../glass-sea/art/mill.webp) | ![The spinning rotors send the ribbon to the right](../glass-sea/art/mill-done.webp) |
+| Kelp Forest | ![The calf peeks through the kelp beside two guarded marine fans](../glass-sea/art/kelp.webp) | ![The fans clear a path for the calf](../glass-sea/art/kelp-done.webp) |
+| Current Mill | ![Two four-bladed ship propellers stand still as the ribbon streams to the left](../glass-sea/art/mill.webp) | ![The spinning propellers send the ribbon to the right](../glass-sea/art/mill-done.webp) |
 | Frost Gate | ![Ice seals the gate](../glass-sea/art/gate.webp) | ![The gate is open and the key is visible](../glass-sea/art/gate-open.webp) |
 | Chart Room | ![Nia waits by the locked table](../glass-sea/art/chart.webp) | ![Two routes meet on Grandad’s chart](../glass-sea/art/chart-done.webp) |
 | Mirror Reef | ![Reflections surround the calf](../glass-sea/art/reef.webp) | ![A single shaft of light points the way](../glass-sea/art/reef-done.webp) |
@@ -35,13 +35,102 @@ The [open case at Moon Pier](../glass-sea/art/pier-open.webp) holds the fuse. Af
 
 ## Production notes
 
-ChatGPT’s built-in image tool generated the stills. The four supplied references guided the luminous whale skin, the moon pool, the station’s steel interiors and the exterior of the polar outpost. The reference files remain outside the project.
+ChatGPT’s built-in image tool generated the stills. The first four references guided the luminous whale skin, the moon pool, the station’s steel interiors and the exterior of the polar outpost. Two further marine photographs guided the machinery. The Kelp Forest fans share a mounting rail and have projecting motors inside circular guards. The Current Mill uses two exposed ship propellers on separate shafts. The reference files remain outside the project.
 
 The cover measures 760 × 1520 pixels. The three images used only in the opening measure 1440 × 810. The room images use 1200 × 660 pixels to match the 800 × 440 interaction area. Paired frames were cut apart before WebP export. Scene changes use the existing story progress and inventory.
 
 ## Generation prompts
 
-Each entry lists the input images in order. “Original” refers to the earlier Meridian collection frames documented in [Artwork](artwork.md). Kelp Forest, Current Mill and Mirror Reef each had a wide layout study before the final pair of frames.
+Each entry lists the input images in order. “Original” refers to the earlier Meridian collection frames documented in [Artwork](artwork.md). The latest fan and propeller edits use the [previous scenes](https://github.com/PolishCube/meridian/tree/e9c623bb1be521309bd4266f12b571fb1b77887b/glass-sea/art) as their starting point.
+
+### Marine fans and ship propellers
+
+<details>
+<summary>Kelp Forest marine fans</summary>
+
+Output [`art/kelp.webp`](../glass-sea/art/kelp.webp).
+
+The earlier Kelp Forest scene and the supplied underwater fan photograph.
+
+```text
+Use case: precise-object-edit. Edit the FIRST image, a single wide 20:11 still for the game The Glass Sea. Image 2 is an engineering reference for the new devices only. Keep the entire original composition of image 1, its rich colour, dimensional lighting, and crisp cinematic underwater realism. Replace ONLY the two old boxy fans with realistic underwater circulation thrusters inspired very closely by image 2.
+The unmistakable silhouette of EACH marine fan is a thick rounded turquoise metal ring surrounding a stationary dark propeller, with sparse thin radial stainless guard bars and an elongated, solid torpedo-shaped motor pod projecting toward the camera out of the centre. Make these protruding cylindrical sea-green pods with domed ends, mounting bolts and hanging black power cables VERY prominent just as in image 2. See the fans from a slightly oblique three-quarter angle to see the depth, shrouds and long motor housings. Soft wear and patina on the sea-green metal, bright cyan light catching the top edges, warm amber rectangular status lamps at their bases. Use short sturdy uprights bolted to one common heavy horizontal cross rail on the seabed, as in the photograph. Replace the square mesh completely. They are both stopped. Respect the game layout precisely. Larger unit with its centre at 53 percent across and 47 percent down, smaller unit at 75 percent across and 53 percent down, as in the first image. Clearly different sizes and two separate round silhouettes.
+Keep the SAME little glowing purple-blue glass whale peeking out of the golden kelp at left, paired blue dots on the broad fronds at right, shafts of light, crystalline ice overhead and rocks. No changes to the whale or environment. No other machinery, no people. No writing, watermarks, arrows, interface elements, borders or collage. Full bleed.
+```
+
+</details>
+
+<details>
+<summary>Kelp Forest with the fans running</summary>
+
+Output [`art/kelp-done.webp`](../glass-sea/art/kelp-done.webp).
+
+The new marine fans and the earlier view of the freed calf.
+
+```text
+Use case: precise-object-edit. Make ONE wide 20:11 full bleed photograph. Image 1 is the EDIT TARGET. The new marine circulation fans in the first scene are now switched ON. Keep the layout, camera and every detail of the two turquoise metal rings, large domed green submarine motor housings, thin radial safety bars, power cables, support rail, and mounting bolts exactly as in image 1. The two dark propellers spinning behind the radial guards have a fine circular motion blur stirring delicate streams of tiny bubbles, while the fixed radial guard bars, motors and metal shrouds stay perfectly sharp. The small amber indicator lights on both short support legs now glow bright GREEN.
+Use image 2 only to guide the change to the surrounding kelp and the whale on the left. The fans gently blow the kelp outward, opening a bright path through the middle. Show the entire beautiful luminous whale calf free of the kelp swimming upward on the LEFT, a single thin trailing ribbon of kelp resting on her nose, under a shaft of bright sunlight like the second image. Preserve her indigo skin flecked with luminous pink, violet and cyan dots with gold edging, just like image 2. Keep the foreground leaves with paired glowing blue specks at the far right. Preserve the clear icy blue water and seabed. Use ONLY the fans of IMAGE 1. No mesh screens, no people, no lettering, no UI, no borders or diptychs.
+```
+
+</details>
+
+<details>
+<summary>Current Mill marine propellers</summary>
+
+This edit established the exposed propeller design.
+
+The earlier Current Mill scene and the supplied ship propeller photograph.
+
+```text
+Use case: precise-object-edit. Make ONE wide full bleed 20:11 cinematic game scene. Edit the FIRST image, preserving its exact camera, lighting, palette and composition. Image 2 is the reference for the propeller design only. Replace both enclosed orange fan assemblies at the centre of the mill with TWO huge exposed ship propellers like image 2, mounted one directly ABOVE the other on the same rugged dark steel tower. Both are stopped.
+Show two separate unmistakable marine screw propellers. Each one has FOUR very broad, smooth, swept and twisted paddle-shaped blades with rounded tips in pale silvery bronze metal and a weathered, slightly green underwater patina, exactly like the real ship screw in image 2. Each has a substantial bullet-shaped shaft hub with the distinctive oval indents around the nose, small clamping bolts at the roots and glints of burnished gold on the edges of the broad blades. Show the two propellers in the same slight three-quarter perspective so we can see the rounded projecting hubs and pitched blades clearly. The open blades extend out into clear water, with dark water visible between them. NO surrounding rim, drum, grille or cylindrical casing, no orange fan blades. Keep the heavy support tower behind their central drives, side girders, power cables, platforms and warm service lights, with a few worn orange safety brackets. Both propellers are completely visible, centred around 50 percent across, upper hub a third down, lower hub two thirds down. A little space between the tips.
+Preserve the ice ceiling, sun shafts, deep blue undersea canyon, school of little orange fish on the left, the freestanding pole on right with its flowing red ribbon extending LEFT toward the tower and the tiny white embroidered whale, just like image 1. Keep the scale dramatic and believable and the centre very clear for a point-and-click puzzle. No divers, boat hulls, ropes, other figures, text, logos, interface or borders. Single photograph.
+```
+
+</details>
+
+<details>
+<summary>Current Mill with the propellers turning</summary>
+
+This edit established the appearance of the spinning blades and the direction of the ribbon.
+
+The new stationary ship propellers and the earlier view of the turned current.
+
+```text
+Use case: precise-object-edit. Make ONE wide 20:11 full bleed game photograph. Image 1 is the EDIT TARGET. Same exact scene as image 1 with its two big exposed pale bronze marine propellers now in motion and the current reversed. Same steel support tower, proportions, ice, sun shafts, dramatic deep blue canyon, rocks, individual warm work lights and believable scale. Do not change camera angle, light, metal patina or position of any equipment.
+The two large four-blade ship screws in image 1 are now rotating, the top one a little faster than the bottom one. Show beautiful natural directional motion blur on their broad rounded metal blades, streaks of bubbles trailing with the current, and small green indicator lights on the support pillars. Keep BOTH propeller hubs sharp, projecting forward, with their distinctive oval holes and bolts. Blades remain clearly identifiable. Preserve a slim gap between the two spinning sets of blades. No outside rings or barrels, no orange blades.
+Use image 2 ONLY for current direction, the billowing bubbles, and the flag on the right. The red cloth with its tiny white whale MUST now extend from the pole out to the RIGHT edge of the picture as in image 2, leaving open blue water between the tower and the pole. Keep the pole anchored at the same position, 89 percent across the frame. Preserve the school of orange fish in the water to the left facing right. No humans, no text, no labels or overlays. Single cinematic image.
+```
+
+</details>
+
+<details>
+<summary>Current Mill blade clearance</summary>
+
+Output [`art/mill.webp`](../glass-sea/art/mill.webp).
+
+The stationary ship propeller edit.
+
+```text
+Use case: precise-object-edit. Edit this SINGLE wide 20:11 underwater film still. A small mechanical correction to the two four-bladed ship propellers on the middle tower. Their tips nearly touch. They need clear water separating them. ONLY reduce the outside diameter of BOTH propellers by about 22 percent and space their centres a little farther apart vertically on the same tower. Move the upper propeller up slightly and lower propeller down slightly. Show a clear dark horizontal gap between the two sets of blades across the exact middle of the scene, about the height of half of one bronze hub, so they could physically rotate freely. Each complete propeller occupies about a third of the image HEIGHT. Preserve the existing blade and hub design precisely. Two weathered pale bronze open marine screws with broad rounded blades and domed hubs, visible bolts and oval ports. Do not add rings, grilles or any new parts. Reproduce everything outside the two propellers absolutely unchanged. Exact same camera, tower and lights, fish, flowing ribbon, ice roof, rock and water. One single game background, zero text, no border. The four curved pitched blades of each propeller are completely still and sharp. The red ribbon still streams to the left of the pole with its tiny white whale.
+```
+
+</details>
+
+<details>
+<summary>Current Mill blade clearance in motion</summary>
+
+Output [`art/mill-done.webp`](../glass-sea/art/mill-done.webp).
+
+The running ship propeller edit.
+
+```text
+Use case: precise-object-edit. Edit this SINGLE wide 20:11 underwater film still. A small mechanical correction to the two four-bladed ship propellers on the middle tower. Their tips nearly touch. They need clear water separating them. ONLY reduce the outside diameter of BOTH propellers by about 22 percent and space their centres a little farther apart vertically on the same tower. Move the upper propeller up slightly and lower propeller down slightly. Show a clear dark horizontal gap between the two sets of blades across the exact middle of the scene, about the height of half of one bronze hub, so they could physically rotate freely. Each complete propeller occupies about a third of the image HEIGHT. Preserve the existing blade and hub design precisely. Two weathered pale bronze open marine screws with broad rounded blades and domed hubs, visible bolts and oval ports. Do not add rings, grilles or any new parts. Reproduce everything outside the two propellers absolutely unchanged. Exact same camera, tower and lights, fish, flowing ribbon, ice roof, rock and water. One single game background, zero text, no border. The four curved pitched blades of each propeller are spinning with exactly the same circular motion blur as the reference, the hubs remain crisp. The red ribbon still streams to the right of the pole with its tiny white whale. Preserve the bubble trails and green status lights.
+```
+
+</details>
+
+### Earlier scene prompts
 
 <details>
 <summary>Story cover</summary>
@@ -204,9 +293,9 @@ BOTTOM HALF: SAME CAMERA AND FANS. Now both fans are spinning (circular motion b
 </details>
 
 <details>
-<summary>Kelp Forest</summary>
+<summary>Kelp Forest before the marine fan edit</summary>
 
-Outputs [`art/kelp.webp`](../glass-sea/art/kelp.webp) and [`art/kelp-done.webp`](../glass-sea/art/kelp-done.webp).
+This pair supplied the backgrounds for the marine fans.
 
 Inputs in order — Dive Bell sheet, Kelp Forest layout study, Below the ice.
 
@@ -234,9 +323,9 @@ BOTTOM HALF: EXACTLY the same composition with the rotors SPINNING in circular m
 </details>
 
 <details>
-<summary>Current Mill</summary>
+<summary>Current Mill before the ship propeller edit</summary>
 
-Outputs [`art/mill.webp`](../glass-sea/art/mill.webp) and the starting frame for the ribbon edit.
+This pair supplied the original tower and the starting frame for the ribbon edit.
 
 Inputs in order — Frost Gate sheet, Current Mill layout study.
 
@@ -251,7 +340,7 @@ LOWER PICTURE: identical shot, same turbines in motion with a circular blur on b
 <details>
 <summary>A change in the current</summary>
 
-Output [`art/mill-done.webp`](../glass-sea/art/mill-done.webp).
+This frame supplied the flow direction for the running propellers.
 
 Inputs in order — the lower frame of the revised Current Mill sheet.
 
