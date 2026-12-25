@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090e14">
+  <meta name="description" content="Three point-and-click science fiction adventures. Explore a stranded ship, a lost colony and the ocean under Aster’s ice. Solve the maths behind each rescue.">
+  <title>Meridian · Choose a story</title>
+  <link rel="icon" href="./shared/mark.svg">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./menu.css">
+  <script type="module" src="./menu.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="go" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9c0-4 6-4 6 0 0 2.5-3 2.3-3 5m0 3v.05"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M4 3h12l4 4v14H4zM8 3v6h7V3M8 21v-7h8v7"/></symbol>
+  </svg>
+  <header>
+    <div class="wordmark"><img src="./shared/mark.svg" alt="">Meridian</div>
+    <button id="help-button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#help"/></svg>How to play</button>
+  </header>
+  <main>
+    <h1>Choose a story</h1>
+    <nav aria-label="Stories">
+      <a href="./last-light/" id="ship">
+        <img src="./last-light/cover.webp" alt="The Meridian above a planet at sunrise">
+        <span class="number">Story 01</span>
+        <div class="summary">
+          <h2>The Last Light</h2>
+          <p>Algebra</p>
+          <div class="action"><span>Start story</span><svg aria-hidden="true"><use href="#go"/></svg></div>
+        </div>
+      </a>
+      <a href="./forgotten-colony/" id="colony">
+        <img src="./forgotten-colony/cover.webp" alt="An astronaut overlooking the domes of Aster">
+        <span class="number">Story 02</span>
+        <div class="summary">
+          <h2>The Forgotten Colony</h2>
+          <p>Geometry</p>
+          <div class="action"><span>Start story</span><svg aria-hidden="true"><use href="#go"/></svg></div>
+        </div>
+      </a>
+      <a href="./glass-sea/" id="sea">
+        <img src="./glass-sea/cover.webp" alt="A young whale ascending beneath the ice">
+        <span class="number">Story 03</span>
+        <div class="summary">
+          <h2>The Glass Sea</h2>
+          <p>Simultaneous equations</p>
+          <div class="action"><span>Start story</span><svg aria-hidden="true"><use href="#go"/></svg></div>
+        </div>
+      </a>
+    </nav>
+    <footer><svg aria-hidden="true"><use href="#save"/></svg><span>Each story saves separately on this device.</span></footer>
+    <noscript>Enable JavaScript to play Meridian.</noscript>
+  </main>
+  <dialog aria-labelledby="instructions">
+    <form method="dialog">
+      <h2 id="instructions">How to play</h2>
+      <p>Start with <strong>The Last Light</strong> to meet the crew, or pick any story. You can switch at any time using <strong>Stories</strong>.</p>
+      <p>Choose the gold marker to follow your next objective. Use <strong>Look</strong> to inspect the other objects and your <strong>Kit</strong> to use a tool.</p>
+      <p>Experiment with the controls to solve each puzzle. There’s no penalty for trying again. <strong>Ask Pip</strong> gives you a hint.</p>
+      <p>Use touch, a mouse or <kbd>Tab</kbd> and <kbd>Enter</kbd>. Press <kbd>Esc</kbd> to go back. Each story’s settings control sound, motion and object labels.</p>
+      <p id="offline" role="status">Preparing all three stories for offline play…</p>
+      <button autofocus>Back to stories</button>
+    </form>
+  </dialog>
+</body>
+</html>

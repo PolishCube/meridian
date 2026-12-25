@@ -1,0 +1,127 @@
+.verified{display:flex;align-items:center;color:var(--mint);gap:6px;font-weight:700;margin-bottom:6px}
+pre{border:1px solid #2b4d6e;background:#091a31;color:var(--mint);padding:14px;border-radius:5px;font:600 clamp(15px,4.2vw,19px)/1.8 -apple-system,system-ui,sans-serif;white-space:pre-wrap}
+.example{margin-top:12px;color:var(--gold);font-size:17px}
+.mark.active{box-shadow:none;background:none}
+.mark.active span{border-color:var(--mint)}
+.mark.gold span{min-height:27px}
+.mark span{transform:translateY(22%)}
+.working #scene{aspect-ratio:auto;max-width:none;background:transparent}
+.working .location button{white-space:nowrap}
+.bench{padding:0 var(--pad) 8px;font-variant-numeric:tabular-nums}
+.tabs,.row,.scale,.ops,.dial,.pairs{display:flex;align-items:center;gap:6px}
+.tabs{justify-content:space-between;min-height:32px;margin-bottom:4px}
+.tabs small{color:var(--mint)}
+.tabs button{color:var(--mint);font-size:14px;background:none;border:0;min-height:44px;padding:5px 8px}
+.row{padding:8px 11px;background:#14212d;border:1px solid #335474;gap:12px;font-size:clamp(17px,4.5vw,21px);font-weight:650}
+.tabs+.row{border-radius:5px 12px 0 0}
+.row+.row{border-radius:0 0 12px 12px;border-top:none}
+.row strong{font-size:14px;color:var(--mint);width:22px;text-align:center;border-bottom:2px solid}
+.row+.row strong{color:var(--gold);border-bottom-style:dashed}
+.row output{font-size:15px;font-weight:600;color:var(--dim);margin-left:auto}
+.row .match{color:var(--mint)}
+.x{color:#7cf0ff}.y{color:var(--gold)}
+.ops,.scale{margin-top:7px}
+.ops button{flex:1;font-size:15px;padding:6px 4px}
+.scale span{margin-right:auto;font-size:16px;font-weight:650}
+.scale button{padding:5px;font-size:15px}
+[data-op][aria-pressed=true]{background:#164858;border-color:var(--mint);color:var(--mint)}
+.result{font-size:15px;text-align:center;padding:9px 0 1px;line-height:1.42;color:#e6f6ff}
+#plot{display:block;margin:6px auto 0;max-width:100%;height:clamp(192px,32dvh,315px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.task{font-weight:500;color:var(--text)}
+.pairs{gap:10px;margin:14px 0 0}
+.dial{justify-content:space-between;flex:1;gap:1px;border-radius:5px;background:#09182e}
+.dial strong{font-size:18px;white-space:nowrap;text-align:center}
+.dial button{font-size:23px;padding:0;line-height:1;min-height:46px}
+#feedback{color:var(--mint);margin-top:9px;font-size:14px}
+#feedback.error{color:var(--gold)}
+#feedback:empty{display:none}
+.working .secondary{margin-top:7px}
+@media(max-width:370px){
+  #progress{width:79px;font-size:11px}
+  .bench{padding-inline:10px}
+  .scale span{font-size:14px}.scale{gap:4px}
+  .row{gap:7px}
+  .pairs{gap:5px}
+  .dial strong{font-size:15px}
+  .working #panel{padding-inline:8px}
+}
+@media(max-width:620px) and (max-height:750px){
+  .working .location{padding-bottom:0}
+  .working .tabs{min-height:22px;margin:0}
+  .working .tabs button{min-height:36px}
+  .row{padding-block:5px}
+  .bench{padding-bottom:6px}.result{font-size:14px;padding-top:5px}
+  .scale,.ops{margin-top:4px}
+  .working #panel{padding-block:9px}.pairs{margin-top:7px}
+  .working .primary{min-height:44px}.working .wide{margin-top:6px}
+  #plot{height:clamp(171px,29dvh,213px)}
+}
+@media(min-width:920px),(orientation:landscape) and (min-width:660px) and (max-height:550px){
+  .bench{padding:0}
+  .working #panel{padding:14px}
+  .working #scene{margin:0}
+  .dial strong{font-size:16px}
+  .pairs{gap:6px}
+  .working .world{position:static}
+  .location button{flex-shrink:0}
+}
+@media(orientation:landscape) and (max-height:550px){
+  .working .location{min-height:37px}
+  .row{padding-block:3px;font-size:16px}
+  .tabs{margin:0;min-height:21px}
+  .tabs button{min-height:32px}
+  .scale,.ops{margin-top:4px}
+  .scale button,.ops button{min-height:36px}
+  .result{font-size:13px;padding-top:4px}
+  .working #panel{padding:9px}
+  .task{font-size:13px}
+  .pairs{margin-top:5px}
+  .dial strong{font-size:14px}
+  .working .wide{margin-top:5px;min-height:42px}
+  #plot{height:183px}
+}
+@media(min-width:621px) and (max-width:919px) and (min-height:551px){
+  .working .result,.task{font-size:17px}
+  .row{padding:12px 18px}
+  .scale button{min-width:66px}
+  .dial button{min-width:68px}
+}
+.preview{display:none}
+dialog #plot{height:min(28dvh,280px);cursor:default;touch-action:auto}
+dialog #plot+pre{margin:8px 0;padding:7px 12px}
+.tiles{display:grid;gap:5px;padding:10px 0 4px}
+.tiles div{display:flex;align-items:center;justify-content:center;gap:6px}
+.tiles strong{width:25px;font-size:13px;color:var(--dim)}
+.tiles span,.tiles b{display:grid;place-items:center;width:36px;height:31px;border-radius:7px;font-weight:650}
+.tiles span{background:#153954;border:1px solid currentColor;position:relative}
+.tiles .y{background:#422f26}
+.tiles b{margin-left:10px;width:59px}
+.tiles .cut{color:#aab9c8;background:#112139}
+.tiles .cut:after{content:'';height:2px;width:110%;position:absolute;background:#ff9e86;transform:rotate(-35deg)}
+.tiles:has(span:nth-of-type(3)) div:first-child span.x{margin-right:42px}
+@media(max-height:750px){.tiles{display:none}}
+@media(min-width:621px) and (min-height:730px) {
+  .preview{display:block;overflow:hidden;border-radius:10px;margin-bottom:14px}
+  .preview img{object-fit:cover;height:clamp(152px,22dvh,224px);width:100%}
+  .tiles span,.tiles b{width:62px;height:43px;font-size:20px}
+  .tiles:has(span:nth-of-type(3)) div:first-child span.x{margin-right:68px}
+  .tiles{padding:18px 0}
+  .working .bench{margin-inline:0}
+  #plot{height:clamp(255px,38dvh,410px)}
+}
+@media(min-width:621px) and (max-width:919px) and (min-height:551px){
+  .bench{padding-inline:0}
+  .preview{display:none}
+  @media(min-height:970px){.preview{display:block}.working:has(#plot) .preview{display:none}}
+}
+@media(max-width:620px) and (min-height:751px) {
+  #plot{height:clamp(186px,calc(100dvh - 610px - env(safe-area-inset-top,0px) - var(--bottom)),290px)}
+}
+@media(orientation:landscape) and (max-height:550px) and (min-width:660px){
+  .working .location{min-height:34px}
+  .working .location button{min-height:34px;padding:3px}
+  #plot{height:clamp(148px,calc(100dvh - 229px - var(--bottom)),260px)}
+  .working .tabs{min-height:18px}
+  .working:has(#plot) .row{padding-block:1px}
+  .working .result{line-height:1.25}
+}

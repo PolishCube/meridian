@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090e14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Meridian">
+  <meta name="description" content="Help Tess and Nia plant an orchard on Aster. Explore 11 places and solve 8 puzzles about shapes and space.">
+  <title>Meridian · The Forgotten Colony</title>
+  <link rel="apple-touch-icon" href="../icon-180.png">
+  <link rel="icon" href="../shared/mark.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../shared/game.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="modulepreload" href="./story.js">
+  <script type="module" src="./game.js"></script>
+</head>
+<body class="forgotten-colony">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="map" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M5 2h15v20H5zM9 2v20M3 6h3M3 12h3M3 18h3M12 7h5M12 11h4"/></symbol>
+    <symbol id="kit" viewBox="0 0 24 24"><path d="M3 21V10q0-6 6-6h6q6 0 6 6v11zM9 4V2h6v2M7 21v-7h10v7M7 9h10"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M3 6h3m5 0h10M3 18h10m5 0h3"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="15.5" cy="18" r="2.5"/></symbol>
+    <symbol id="talk" viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v11q0 2-2 2H10l-6 4v-4q-2 0-2-2V5q0-2 2-2ZM7 9h10m-10 4h6"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M3 12l6 6L21 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+  </defs></svg>
+  <div id="opening" hidden>
+    <header><a class="stories" href="../"><svg class="i" aria-hidden="true"><use href="#back"/></svg>Stories</a>
+      <button data-do="sound" aria-label="Mute sound"></button>
+      <button data-do="skip">Skip intro <svg class="i"><use href="#arrow"/></svg></button></header>
+    <div id="screen" aria-hidden="true"></div>
+    <section class="captions">
+      <div id="reel"></div>
+      <div id="line" aria-live="polite"></div>
+      <div class="controls">
+        <button data-do="prev" aria-label="Previous scene"><svg class="i"><use href="#back"/></svg></button>
+        <button data-do="pause"></button>
+        <button class="primary" data-do="advance"></button>
+      </div>
+    </section>
+  </div>
+  <main hidden>
+    <header>
+      <a class="stories" href="../"><svg class="i" aria-hidden="true"><use href="#back"/></svg>Stories</a><div class="brand">The Forgotten Colony</div>
+      <div id="progress"></div>
+      <button data-do="settings" aria-label="Settings"><svg class="i"><use href="#settings"/></svg></button>
+    </header>
+    <div id="adventure">
+      <section class="world">
+        <div class="location"><span id="deck"></span><h1 id="room"></h1><button data-do="objects"><svg class="i"><use href="#search"/></svg> Look</button></div>
+        <div id="scene"><div id="markers"></div></div>
+        <div id="radio" aria-live="polite"></div>
+      </section>
+      <section id="panel"></section>
+    </div>
+    <nav aria-label="Game tools">
+      <button data-do="map"><svg class="i"><use href="#map"/></svg>Map</button>
+      <button data-do="kit"><svg class="i"><use href="#kit"/></svg>Kit <span id="count"></span></button>
+      <button data-do="notes"><svg class="i"><use href="#book"/></svg>Notebook</button>
+      <button data-do="hint"><svg class="i" aria-hidden="true"><use href="#talk"/></svg>Ask Pip</button>
+    </nav>
+    <div id="warning" role="alert" hidden>We can’t save your progress. Keep this game open to keep playing.</div>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheetHead"><h2 id="sheetTitle" tabindex="-1"></h2><button data-do="close" aria-label="Close"><svg class="i"><use href="#close"/></svg></button></div><div id="content"></div></dialog>
+  <noscript>Enable JavaScript to play The Forgotten Colony.</noscript>
+</body>
+</html>

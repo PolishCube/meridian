@@ -1,0 +1,13 @@
+{
+  "name": "meridian-adventures",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.cjs",
+    "release": "node tools/release.cjs",
+    "test": "node tools/release.cjs --check && node tests/menu.cjs && node tests/phone.cjs && node tests/colony.cjs && node tests/sea.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

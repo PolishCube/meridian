@@ -1,0 +1,57 @@
+.captain{display:flex;align-items:flex-start;gap:12px;background:#1c2b36;border:1px solid var(--edge);padding:12px;border-radius:6px}
+.captain img{width:clamp(48px,14vw,66px);flex:none}
+.captain b{color:var(--gold)}
+.captain small{float:right;line-height:23px}
+.captain p{margin-top:4px;color:var(--text)}
+.calculation{white-space:nowrap;color:var(--mint)}
+.review .diagram{grid-template-columns:repeat(2,minmax(0,1fr));position:relative;gap:22px}
+.review .diagram::after{content:"=";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:20px;color:var(--mint);font-weight:bold}
+.review .diagram>div{display:flex;flex-direction:column}
+.review .group{display:flex;align-items:center;justify-content:center;flex-direction:column;flex:1;margin-top:6px;padding:5px}
+.review .tiles{min-height:26px;align-content:center;margin:3px 0 0}
+.review .tiles b{background:#1c444e;color:var(--mint);border:1px solid var(--mint)}
+.review .tiles i{background:var(--gold);width:10px;height:10px}
+.review .tiles:has(i:nth-child(8)){max-width:76px}
+.review .tiles:has(i:nth-child(12)){max-width:60px}
+.review .diagram>div:has(.group+.group) .group{flex-direction:row;justify-content:space-around;gap:3px}
+.review .diagram>div:has(.group+.group) .tiles{margin:0}
+dialog:has(.captain) .controls{margin-top:14px}
+.review .controls button{padding-inline:12px}
+/* Keep the flight record controls in reach at larger text sizes, too. */
+dialog:has(.captain) #content > .controls{
+  position:sticky;bottom:calc(-22px - var(--bottom));background:#121e28;
+  padding-block:10px calc(14px + var(--bottom));margin-bottom:calc(-22px - var(--bottom));
+  border-top:1px solid var(--edge)
+}
+@media(max-height:850px){
+  .ending img{max-height:19dvh;object-fit:cover;object-position:50% 37%;margin-bottom:6px}
+  .ending p{margin-block:8px}
+}
+@media(max-height:750px){
+  dialog:has(.captain){max-height:calc(100dvh - env(safe-area-inset-top,0px) - 8px)}
+  dialog:has(.captain) .sheetHead{padding-block:6px}
+  #content:has(.captain){padding-block:12px calc(14px + var(--bottom))}
+  dialog:has(.captain) #content > .controls{bottom:calc(-14px - var(--bottom));margin-bottom:calc(-14px - var(--bottom))}
+  .ending img{max-height:16dvh}
+}
+@media(max-height:620px){
+  dialog:has(.captain) .controls{position:sticky;bottom:calc(-14px - var(--bottom));background:#121e28;padding-block:8px calc(10px + var(--bottom));margin-bottom:calc(-14px - var(--bottom));border-top:1px solid var(--edge)}
+}
+@media(max-width:420px){
+  .captain{display:block}
+  .captain img{float:left;margin:0 12px 5px 0}
+  .review .diagram{margin:8px 0 12px}
+  .review .diagram>div{padding:7px 5px}
+  .review .diagram strong{font-size:13px}
+  .review .equation{margin:10px 0}
+  .review .controls .primary{font-size:15px}
+}
+.equation{text-align:center;margin:12px 0;font-size:26px}
+.diagram{display:grid;grid-template-columns:1fr 1fr;gap:9px;text-align:center;margin:12px 0 16px}
+.diagram>div{padding:10px 7px;background:#09172b;border-radius:11px}
+.diagram strong{font-size:14px}
+.group{margin-top:8px;background:#172f48;padding:7px;border-radius:6px;font-size:13px}
+.tiles{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tiles b{background:var(--gold);color:#2b1e0d;font-size:17px;width:26px;border-radius:4px}
+.tiles i{width:12px;height:12px;background:var(--mint);border-radius:50%}
+.diagram+p{margin-bottom:10px}

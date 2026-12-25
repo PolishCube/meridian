@@ -1,0 +1,54 @@
+#scene:has(#drawing){aspect-ratio:auto;background:transparent;max-width:none}
+#drawing{background:#0c1e36;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.plan{display:block;width:100%;height:auto;aspect-ratio:800/440;background:#0c1e36;pointer-events:none}
+#content .plan{border-radius:12px;margin:10px 0 15px}
+#tools,#tools span{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+#tools{padding:8px 2px;font-size:12px}
+#tools button{padding:7px 10px;font-size:14px}
+#tools span button{font-size:18px;padding:4px}
+#solve label{margin:0 0 10px}
+#solve .primary{margin-top:10px}
+#panel .secondary{margin-top:8px}
+.working .location button{white-space:nowrap}
+@media(max-width:370px){
+  #tools{gap:3px}#tools button{padding:5px 6px}
+  #tools span{gap:3px}
+  #progress{width:74px;font-size:11px}
+}
+@media (orientation:landscape) and (max-height:550px){
+  #drawing{width:min(100%,(100dvh - 202px)*1.818);margin:auto}
+  #tools{padding:3px}
+  .working .location{min-height:44px}
+  .working #drawing{width:min(100%,(100dvh - 208px)*1.818)}
+}
+
+@media(max-width:620px) and (max-height:735px){
+  #panel:not(:has(.leadHead button)):has(.guide)>p:not(.guide){display:none}
+  #panel .leadHead:has(button){margin-bottom:3px}
+  #panel .leadHead:has(button) .eyebrow{display:none}
+  #panel .leadHead:has(button) h2{font-size:18px}
+  #radio:has(+ *){margin-bottom:7px}
+  #panel:not(:has(.guide)) .leadHead:has(button){margin-top:-6px}
+}
+@media(max-width:620px) and (max-height:690px){
+  #radio{margin-block:7px;font-size:13px}
+  #panel .leadHead:has(button){margin-top:-5px}
+}
+@media(max-width:430px){
+  #tools:has([data-tool="h+"]) span{display:grid;grid-template-columns:repeat(2,44px);gap:2px}
+  #tools:has([data-tool="h+"]) b{grid-row:1;grid-column:1/-1;text-align:center}
+  #tools:has([data-tool="h+"]) {align-items:end}
+}
+
+/* Make room for three lines of dialogue when Safari's bars are visible. */
+@media (min-width:920px) and (min-height:551px) and (max-height:820px) and (orientation:landscape){
+  main header{padding-block:8px}
+  #adventure{margin-block:12px 6px}
+  .location{padding-bottom:4px}
+  #radio{margin:10px 0 0}
+  nav{padding-block:5px calc(5px + var(--bottom))}
+  #scene:not(:has(#drawing)),#drawing{
+    max-width:calc((100dvh - 295px - var(--bottom) - env(safe-area-inset-top,0px)) * 800 / 440);
+    margin-inline:auto
+  }
+}

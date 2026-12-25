@@ -1,0 +1,44 @@
+# Meridian
+
+[Play Meridian](https://polishcube.github.io/meridian/) · [The Last Light](https://polishcube.github.io/meridian/last-light/) · [The Forgotten Colony](https://polishcube.github.io/meridian/forgotten-colony/) · [The Glass Sea](https://polishcube.github.io/meridian/glass-sea/)
+
+A light blinks outside a stranded ship. A school bell rings on a moon that should be empty. A whale calls through the ice. Join the crew of the Meridian in three point-and-click maths adventures.
+
+| The Last Light | The Forgotten Colony | The Glass Sea |
+| --- | --- | --- |
+| [![The Meridian above a planet at sunrise](last-light/cover.webp)](https://polishcube.github.io/meridian/last-light/) | [![Aster’s colony at sunset](forgotten-colony/cover.webp)](https://polishcube.github.io/meridian/forgotten-colony/) | [![A glass whale under the ice](glass-sea/cover.webp)](https://polishcube.github.io/meridian/glass-sea/) |
+| Repair six ship systems with algebra. Explore nine rooms and follow a signal to its source. | Restore eight sites with geometry. Explore eleven locations and bring an orchard back into sunlight. | Solve eight pairs of simultaneous equations. Navigate ten sites and reunite a calf with her mother. |
+
+## Playing and saving
+
+Start anywhere. Use the gold marker to follow your next objective, **Look** to inspect objects, **Kit** to use tools and **Ask Pip** to get a hint. **Stories** returns to the menu during the introduction or play. The menu shows how many puzzles you’ve solved in each story. Use the map or **Settings** to reset just the current story.
+
+The game saves progress in this browser on this device. The three individual PolishCube web games and this collection use the same save keys. In a browser profile sharing the same site storage, changes here also apply to the original game, including resets. Other browsers, installed apps with separate storage and the Windows editions have independent saves.
+
+Open the collection online once. Check **How to play** to see when the stories are ready offline. Install from your browser or use **Share → Add to Home Screen** in Safari. Each story has its own sound, motion and object name settings.
+
+## Running locally
+
+With Node.js 24, run `node tools/serve.cjs` in the repository root. Visit [the local collection](http://127.0.0.1:8080/meridian/). The game uses ES modules and a service worker, so open it through the local server.
+
+## Project structure
+
+- `index.html`, `menu.css` and `menu.js` provide story selection and progress.
+- `last-light/`, `forgotten-colony/` and `glass-sea/` contain each story’s missions, scenes, sound effects and puzzles.
+- `shared/` contains the film player, scene rendering, portraits, equipment, interface styles and offline controls.
+- `sw.js` caches all three games, including audio byte ranges. Its cache names are scoped to this collection.
+- [Artwork notes](docs/artwork.md) list the image prompts and the exported frames.
+
+The collection brings together [The Last Light](https://github.com/PolishCube/meridian-the-last-light/tree/bda39662ce560127b0800d1ed4b8cba2db09a41f), [The Forgotten Colony](https://github.com/PolishCube/meridian-the-forgotten-colony/tree/892fb4fb6a705d518a778bea0d7a68a39ccbdd60) and [The Glass Sea](https://github.com/PolishCube/meridian-the-glass-sea/tree/93f119d3ab58f12bbe33d306eaaabc00fa7d6e2e). All game files are included here. The original repositories retain their history.
+
+## Testing and publishing
+
+For a local playthrough, install Playwright and WebKit, then run the checks. Each test starts its own local server and disposable browser profile. Add `--chrome` to any individual check to use an installed Chrome browser. Screenshots go to `tests/bin/`.
+
+```sh
+npm install
+npx playwright install webkit
+npm test
+```
+
+GitHub Pages publishes the root of `main`. After editing game files run `node tools/release.cjs` and commit the updated `assets.js` with the change. Run `node tools/release.cjs --check` to check the asset list and revision. A replacement offline cache activates after the complete release downloads.
