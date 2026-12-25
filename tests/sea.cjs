@@ -41,7 +41,12 @@ async function play(url) {
   const op=a=>click(`[data-op="${a}"]`);
   const dial=a=>click(`[data-dial="${a}"]`);
   const spot=a=>click(`.mark[data-id="${a}"]`);
-  const backdrop=name=>page.locator(`#scene .background[src="./art/${name}.webp"]`).waitFor();
+  const backdrop=async name=>{
+    await page.locator(`#scene .background[src="./art/${name}.webp"]`).waitFor();
+    if(['pier','gate','reef'].includes(name.split('-')[0])){
+      assert.equal(await page.locator('.wildlife img').count(),0,'Wildlife already painted into '+name);
+    }
+  };
   const shot=async name=>{
     await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
     const over=await page.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,document.querySelector('#adventure').scrollWidth-document.querySelector('#adventure').clientWidth]);
@@ -100,7 +105,6 @@ async function play(url) {
     await checkRoom('Moon Pier');await backdrop('pier');await shot('pier');
     const water=page.locator('#scene .wildlife canvas');
     assert(await water.isVisible());
-    assert.equal(await page.locator('.wildlife img').count(),0,'Puffin is already on the rail');
     assert.equal(await water.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
     assert(await water.evaluate(el=>el.getContext('2d').getImageData(0,0,el.width,el.height).data.some(Boolean)));
     const firstFrame=await water.evaluate(el=>el.toDataURL());
@@ -155,7 +159,7 @@ async function play(url) {
     await resize(ipad?1180:844,ipad?820:390);await shot('scale-wide');
     await standard();await solve(4);await shot('key');
     await next(2);await backdrop('gate-empty');await next();await backdrop('chart');await shot('nia');
-    await next();await backdrop('chart-done');await shot('chart');await next();
+    await next();await backdrop('chart-done');await shot('chart');await next();await backdrop('reef');
     await spot('lumen');await tap('away');await spot('calf');await flash(hello);
     assert.equal((await whale()).reef,0);await tap('close');await next();
     await op('a2');await op('sum');await solve(5);
@@ -186,7 +190,6 @@ async function play(url) {
     assert.equal((await whale()).goodbye,true);await tap('close');
     await tap('map');await shot('all');await tap('close');
     await travel('gate');await backdrop('gate-empty');
-    assert.equal(await page.locator('.wildlife img').count(),0,'Crab is already on the pipe');
     await travel('kelp');await backdrop('kelp-done');
     await page.locator('.wildlife img[src="./art/octopus.webp"]').evaluate(img=>img.decode());
     await travel('bell');await backdrop('bell-empty');

@@ -60,9 +60,7 @@ Aster’s fictional sea brings together animals from different oceans. Each link
 
 Look at the snowy rail in the Moon Pier frames above. When the lamps light up, the puffin leans over the water and casts a shadow across the snow. At Frost Gate the crab grips the pipe behind the clamp. Once the gate opens, it moves towards the bubbles and raises a claw.
 
-| Kelp Forest | Mirror Reef |
-| --- | --- |
-| ![Octopus](../glass-sea/art/octopus.webp) | ![Sea star, anemones, urchin and sea fan](../glass-sea/art/anemones.webp) |
+At Mirror Reef, a sea fan and two anemones grow along the rocky slope to the left of the mirror. A purple urchin peeks out between the crystals. Follow the light after the mirrors turn to see it catch the ridges of a sea star on the next rock.
 
 ### Equipment cases
 
@@ -115,9 +113,26 @@ Upper frame: crouched low hugging the clamp at 36 percent of the frame width, fr
 </details>
 
 <details>
-<summary>Original wildlife sheet for the octopus and reef colony</summary>
+<summary>Sea star and corals at Mirror Reef</summary>
 
-The four lighting references were Moon Pier after the repair, the frozen gate, Kelp Forest after the repair and Mirror Reef after the repair. ChatGPT’s built-in image tool generated a transparent sheet. The game still uses the bottom two illustrations, [`art/octopus.webp`](../glass-sea/art/octopus.webp) and [`art/anemones.webp`](../glass-sea/art/anemones.webp).
+ChatGPT’s built-in image tool edited paired views of the lower left of Mirror Reef. The anatomy references show an [ochre sea star](https://commons.wikimedia.org/wiki/File:Orange_Starfish_at_Olympic_National_Park.jpg), a [red sea fan](https://commons.wikimedia.org/wiki/File:Paramuricea_clavata_%282007%29.jpg), a [strawberry anemone](https://commons.wikimedia.org/wiki/File:Strawberry_anemone_New_England_Aquarium.jpg) and a [purple sea urchin](https://commons.wikimedia.org/wiki/File:Strongylocentrotus_purpuratus_%283108600644%29.jpg). Sharp blended the two areas of new rock detail into each frame, keeping the original mirror glass and the calf’s reflections.
+
+The finished paintings are [`reef.webp`](../glass-sea/art/reef.webp) and [`reef-done.webp`](../glass-sea/art/reef-done.webp).
+
+```text
+Precise local illustration edit for a polar underwater game. Image 1 is the SQUARE edit target. Keep its two wide panels stacked vertically, with their hard cut exactly halfway down. These are two moments of the same seabed, camera locked, with different mirror angles, reflections and light. Images 2 through 5 are anatomy references only, in order: ochre sea star, red fan coral, anemone and purple urchin. Do not copy their poses, backgrounds, fish or daylight. Work directly into the surfaces of the dark blue rocks and crevices of image 1 in the same cinematic, softly textured painted style.
+In BOTH frames add a few small, separated patches of native sea life in the same physical locations. Leave most of the rock bare. Keep the metal foot and its bolts legible and the mirror glass completely clear.
+1. At the FAR LEFT of each panel, on the existing sloping dark reef between the rear and foreground quartz, grow a graceful open branching gorgonian sea fan of muted deep raspberry and old rose, fine irregular branches with water visible between them, gently swept to the right. Keep it to the left of the mirror post. Its base disappears into a rock fissure behind a foreground crystal. A smaller sprig emerges higher up the slope. At a different height near the foot of this slope a few small, soft, translucent lilac anemones with wispy tips curl in the same current. A little shadowy purple sea urchin partly hidden between two nearer crystals. Different sizes, staggered natural positions, specks of encrusting life. Allow the near crystals to overlap the animals.
+2. Well away from that growth, at about 64% across each panel, ONE clearly readable burnt orange ochre sea star clings to the sloping upper surface of a LOW dark blue rock just to the RIGHT of the circular metal base in the foreground. Its centre is about 82% of the way down its panel and its full span about 19% of PANEL WIDTH, all five arms visible, entirely within the frame. View it obliquely from the low camera. The star conforms to the stone and is foreshortened in perspective. Five chunky irregular tapered arms with pale dotted ridges. One gently curls down the near edge of the rock. Tiny dark contact shadows under the arms. Avoid an upright or symmetrical star emblem. The rock merges into the existing rugged bottom edge. Leave a stretch of clear water above and to its right.
+Everything shares the existing depth, soft underwater contrast, midnight indigo shadows and cyan refracted light on upper surfaces. Broken glints of refracted gold and cool blue from the water continue across stone and animals. In the second panel the stronger beam from upper right picks out a few more gold glints on the same star and anemone tips. Delicate colours subordinate to the light in the crystals. No sticker edges or aura. No isolated bouquet, stack, display rock, new platform or large new boulders. Leave the layout, crystals, mirrors, pivot mechanisms, reflections of the whales above, reflections of the ice below and caustics in the open water as they are in the input. No extra animals, text, borders, divider lines or camera changes.
+```
+
+</details>
+
+<details>
+<summary>Original wildlife sheet for the Kelp Forest octopus</summary>
+
+The four lighting references were Moon Pier after the repair, the frozen gate, Kelp Forest after the repair and Mirror Reef after the repair. ChatGPT’s built-in image tool generated a transparent sheet. The game still uses the [octopus](../glass-sea/art/octopus.webp) from the lower left corner.
 
 ```text
 Create a SQUARE transparent video game sprite sheet, an exact even 2 by 2 grid of FOUR separate individual cutouts for a polar ocean adventure. The four images provided are lighting, style and palette references ONLY. Paint four completely new animals. Output contains ONLY these four isolated assets floating on transparency with beautiful, crisp alpha edges. NO backgrounds, no water, no shadows in empty space, no grid lines, no letters, no numbers. Leave a wide entirely transparent gutter at the middle vertically and horizontally. Keep all parts of each sprite comfortably inside its own quadrant. All four should be large and occupy similar width in their cell. No component touches another. Do not replicate the scenes in the references.

@@ -14,11 +14,10 @@ const water = {
   crossing:'M0 0H600V330H398L305 277L159 288L0 227Z'
 };
 
-// Bottom centre and width of the two foreground reef illustrations.
-// The puffin and crab are painted directly into each room's lighting.
+// Bottom centre and width for wildlife drawn in front of the water.
+// Moon Pier, Frost Gate and Mirror Reef include their residents in the paintings.
 const perches = {
-  kelp:['octopus',64,330,99],
-  reef:['anemones',150,334,108]
+  kelp:['octopus',64,330,99]
 };
 
 const {sin,cos,PI}=Math;
