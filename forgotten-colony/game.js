@@ -317,7 +317,7 @@ function settings() {
     <p id="soundStatus" role="status"></p>
     ${button('motion',state.motion?'Pause motion':'Turn on motion','wide')}
     ${button('labels',state.labels?'Hide object names':'Show object names','wide')}
-    ${button('update','Check for updates','wide')}
+    ${button('update','Refresh game files','wide')}
     <article><strong>Play on iPhone or iPad</strong><p>In Safari, tap Share and choose Add to Home Screen. Tap View More if needed. Turn on Open as Web App and tap Add.</p>
     <p>Open the game once while online. You can then play offline. This browser or app saves your progress.</p></article>`);
   soundControls();

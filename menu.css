@@ -138,6 +138,18 @@ dialog p { margin: 14px 0 }
 #offline { color: #abd9d8; font-size: 14px }
 dialog button { width: 100%; background: var(--gold); color: #16120e; font-size: 16px; margin-top: 25px; font-weight: 600 }
 dialog button:hover { color: #16120e; background: #ffe0b3 }
+#game-update {
+  position: fixed; z-index: 50; top: max(12px, env(safe-area-inset-top));
+  left: 50%; transform: translateX(-50%); width: max-content; max-width: 94vw;
+  display: flex; gap: 12px; align-items: center; padding: 5px 8px 5px 16px;
+  color: #fcf8f0; background: #111e29; border: 2px solid #edcb94; border-radius: 15px;
+  box-shadow: 0 4px 18px #0005; font-size: 16px; line-height: 1.35;
+}
+#game-update button {
+  min-height: 44px; padding: 0 12px; font-size: 16px; font-weight: 700;
+  color: #edcb94; background: transparent; border: 0; text-decoration: underline;
+}
+#refresh-game { color: var(--gold); background: transparent; border-color: var(--edge); margin-top: 0; }
 kbd { color: var(--gold); font: inherit }
 @media(max-width: 900px) and (min-width: 721px) {
   main { width: 95% }

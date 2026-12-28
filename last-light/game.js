@@ -343,7 +343,7 @@ function settings() {
     ${button('motion',state.motion?'Pause motion':'Turn on motion','wide')}
     ${button('labels',state.labels?'Hide object names':'Show object names','wide')}
     <article><strong>Need a hint?</strong><p>Choose Ask Pip for a clue. Choose Show me the steps to see the puzzle in pictures.</p>
-    ${button('update','Check for updates','wide')}</article>
+    ${button('update','Refresh game files','wide')}</article>
     <article><strong>Play on your iPhone or iPad</strong><p>In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add.</p>
     <p>This browser or app saves your progress on this device.</p></article>`);
   soundControls();

@@ -31,6 +31,12 @@ The game saves progress in this browser on this device. The three individual Pol
 
 Open the collection online once. Check **How to play** to see when the stories are ready offline. Install from your browser or use **Share → Add to Home Screen** in Safari. Each story has its own sound, motion and object name settings.
 
+## Updating the game
+
+Open the game online. It checks for updates at launch, when you return or reconnect, and every 15 minutes while visible. A notice appears before the game reloads. You can finish your puzzle or choose **Later**. If progress could not be saved, the game stays open.
+
+If you still see an older version, choose **How to play → Refresh game files** on the menu or **Settings → Refresh game files** inside a story. For older installations without this button, open the [update page](https://polishcube.github.io/meridian/update.html) in the same browser. A refresh keeps your progress and settings in all three stories. Leave the browser’s site data intact. A failed download leaves the previous offline copy available.
+
 ## Running locally
 
 With Node.js 24, run `node tools/serve.cjs` in the repository root. Visit [the local collection](http://127.0.0.1:8080/meridian/). The game uses ES modules and a service worker, so open it through the local server.
@@ -56,5 +62,7 @@ npm test
 ```
 
 With Chrome installed, run `node tests/recordings.cjs` to decode the offline recordings and test playback, interruptions and replay.
+
+Run `node tests/updates.cjs` with Chrome or add `--webkit` to simulate an update during play, a failed download, a manual refresh and a storage failure in a temporary browser profile.
 
 GitHub Pages publishes the root of `main`. After editing game files run `node tools/release.cjs` and commit the updated `assets.js` with the change. Run `node tools/release.cjs --check` to check the asset list and revision. A replacement offline cache activates after the complete release downloads.

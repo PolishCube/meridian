@@ -303,7 +303,7 @@ function settings(){
     `<div class="soundControls">${button('sound','','')}${button('test-sound',icon('play')+' Test sound','')}</div>
     <p id="soundStatus" role="status"></p>`+
     button('motion',state.motion?'Pause motion':'Turn on motion')+button('labels',state.labels?'Hide object names':'Show object names')+
-    button('update','Check for updates')+
+    button('update','Refresh game files')+
     '<article><strong>Play on iPhone or iPad</strong><p>In Safari, tap Share, then Add to Home Screen. Open the game once while online. You can then play offline. This browser or app saves your progress.</p></article>');
   soundControls();
 }

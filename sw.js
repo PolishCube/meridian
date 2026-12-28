@@ -3,16 +3,25 @@ importScripts('./assets.js');
 // three standalone games. Retire only this installation's earlier caches.
 const prefix = 'meridian-collection:' + self.registration.scope + ':';
 const version = prefix + revision;
+// addAll replaces the listed files in one batch. A failed request leaves
+// the previous offline game intact, including during a manual refresh.
+async function downloadGame() {
+  const cache = await caches.open(version);
+  await cache.addAll(shell.map(file =>
+    new Request(new URL(file, self.registration.scope), {cache:'reload'})));
+}
+
 self.addEventListener('install', event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(version);
-    await cache.addAll(shell.map(path => {
-      const url = new URL(path,self.registration.scope);
-      return new Request(url,{cache:'reload'});
-    }));
-    // Only replace the previous offline copy once the entire release is ready.
-    await self.skipWaiting();
-  })());
+  event.waitUntil(downloadGame().then(() => self.skipWaiting()));
+});
+
+self.addEventListener('message', event => {
+  const port = event.ports[0];
+  if (event.data !== 'refresh-game' || !port || !event.source?.url?.startsWith(self.registration.scope)) return;
+  event.waitUntil(downloadGame().then(
+    () => port.postMessage('refreshed'),
+    () => port.postMessage('failed')
+  ));
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -49,6 +58,14 @@ self.addEventListener('fetch', event => {
     if (!hit) return fetch(request);
     const range = request.headers.get('Range');
     if (range && /\.(wav|mp3)$/.test(new URL(request.url).pathname)) return audioRange(hit,range);
-    return hit;
+    // Cache Storage owns the offline copy. Prevent a second copy in the
+    // browser's memory cache from outliving a same-version repair.
+    const headers = new Headers(hit.headers);
+    headers.set('Cache-Control', 'no-store');
+    if (headers.has('Content-Encoding')) {
+      headers.delete('Content-Encoding');
+      headers.delete('Content-Length');
+    }
+    return new Response(hit.body, {headers});
   })());
 });
