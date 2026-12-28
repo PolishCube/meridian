@@ -11,7 +11,7 @@ export const saveKey = 'meridian.forgotten-colony.v1';
 export function fresh() {
   return {
     room: rooms[0].id, solved: [], seen: [], found: [], used: [], visited: [rooms[0].id],
-    plans: {}, drafts: {}, hints: {}, intro: false, labels: true, muted: false, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches
+    plans: {}, drafts: {}, hints: {}, intro: false, labels: true, muted:false, narration:true, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches
   };
 }
 export function load() {

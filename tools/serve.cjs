@@ -29,6 +29,11 @@ module.exports = () => http.createServer((req, res) => {
 if (require.main === module) {
   const server = module.exports();
   server.listen(8080, '127.0.0.1', () => {
-    console.log('Open http://127.0.0.1:8080/meridian/');
+    const url = 'http://127.0.0.1:8080/meridian/';
+    console.log('Open ' + url);
+    if (process.platform === 'win32' && process.argv.includes('--open')) {
+      require('node:child_process').execFile('rundll32.exe', ['url.dll,FileProtocolHandler', url],
+        {windowsHide:true}, error => { if (error) console.log('Open the link above in your browser.'); });
+    }
   });
 }

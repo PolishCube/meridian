@@ -6,7 +6,7 @@ export const part = id => items.find(i=>i.id===id);
 export const source = r => items.find(i=>i.from===r.id);
 export const clamp = v => Number.isInteger(v) ? Math.max(0,Math.min(10,v)) : 0;
 export function fresh(){
-  return {here:'pier', done:[], seen:[], found:[], used:[], drafts:{}, whale:{}, intro:false, labels:true, muted:false,
+  return {here:'pier', done:[], seen:[], found:[], used:[], drafts:{}, whale:{}, intro:false, labels:true, muted:false, narration:true,
     motion:!matchMedia('(prefers-reduced-motion: reduce)').matches};
 }
 export function load(){
@@ -14,7 +14,7 @@ export function load(){
   try {
     const data=JSON.parse(localStorage.getItem(key));
     if (!data || !['done','seen','found','used'].every(k=>Array.isArray(data[k]))) return s;
-    for (const k of ['intro','motion','labels','muted']) if (typeof data[k]==='boolean') s[k]=data[k];
+    for (const k of ['intro','motion','labels','muted','narration']) if (typeof data[k]==='boolean') s[k]=data[k];
     for (const i of items) {
       if (data.found.includes(i.id)) s.found.push(i.id);
       if (s.found.includes(i.id) && data.used.includes(i.id)) s.used.push(i.id);

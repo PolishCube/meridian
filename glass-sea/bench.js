@@ -124,7 +124,7 @@ export function controls(r) {
     <button data-do="submit" class="wide primary">${r.action} <svg class="i"><use href="#arrow"/></svg></button>
     <button data-do="steps" class="wide secondary">Show me the steps</button>`;
 }
-export function mount(r,d,save) {
+export function mount(r,d,save,read) {
   const get=sel=>document.querySelector(sel);
   const host=get('#scene');
   function update(){
@@ -170,6 +170,7 @@ export function mount(r,d,save) {
     else if(/^[ab][123]$/.test(id)) {d[id[0]]=Number(id[1]);d.op='';}
     else d.op=id;
     draw();
+    read(d.graph ? get('#plot').getAttribute('aria-label') : get('.result').innerText);
     if(e.detail===0) get('[data-op="'+id+'"]')?.focus();
   };
   get('.pairs').onclick=e=>{

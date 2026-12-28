@@ -12,7 +12,7 @@ export const saveKey = 'meridian.the-last-light.v1';
 export function fresh() {
   return {
     room: rooms[0].id, solved: [], seen: [], found: [], used: [], visited: [rooms[0].id],
-    drafts: {}, hints: {}, intro: false, labels: true, muted: false, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches
+    drafts: {}, hints: {}, intro: false, labels: true, muted:false, narration:true, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches
   };
 }
 export function load() {

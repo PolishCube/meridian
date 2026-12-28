@@ -13,6 +13,14 @@ A light blinks outside a stranded ship. A school bell rings on a moon that shoul
 
 Start anywhere. Use the gold marker to follow your next objective, **Look** to inspect objects, **Kit** to use tools and **Ask Pip** to get a hint. **Stories** returns to the menu during the introduction or play. The menu shows how many puzzles you’ve solved in each story. Use the map or **Settings** to reset just the current story.
 
+### Listen to a story
+
+Each story uses your device’s English voices for the opening, important messages, clues, puzzle questions, feedback and hints. Choose **Listen** to hear the current message or **Stop** to interrupt it. If the first line is silent, tap **Listen** to start. For offline narration, install an English voice on your device.
+
+Turn off **Read aloud automatically** in **Settings** to listen on demand. **Mute sound** silences voices and effects together. Each story remembers these choices when you reset progress.
+
+### Solving puzzles
+
 In **The Last Light**, inspect a clue or a device to see the quantities in the puzzle. Each question mark stands for the same missing number. Type a number or tap **+** and **−** to try it in the diagram. You can change your answer before operating the device. **Show me the steps** explains the calculation.
 
 In **The Glass Sea**, light Moon Pier and tap the calf or choose **Look → Calf**. Teach her a two-flash greeting, play at the window and decide what to do with her gift. The [encounters](docs/glass-sea.md#meeting-the-calf) are optional. The Notebook keeps your memories.
@@ -29,7 +37,7 @@ With Node.js 24, run `node tools/serve.cjs` in the repository root. Visit [the l
 
 - `index.html`, `menu.css` and `menu.js` provide story selection and progress.
 - `last-light/`, `forgotten-colony/` and `glass-sea/` contain each story’s missions, scenes, sound effects and puzzles.
-- `shared/` contains the film player, scene rendering, portraits, equipment, interface styles and offline controls.
+- `shared/` contains the film player, scene rendering, portraits, equipment, interface styles, read-aloud controls and offline support.
 - `sw.js` caches all three games, including audio byte ranges. Its cache names are scoped to this collection.
 - [Artwork notes](docs/artwork.md) list the image prompts and the exported frames.
 

@@ -1,3 +1,4 @@
+import { reader } from '../shared/reader.js';
 import {startAudio, setMuted, cue} from '../shared/audio.js';
 import {blank, mount, example} from './blueprint.js';
 import story from './story.js';
@@ -109,6 +110,19 @@ function render() {
     $('#answer').value = state.drafts[r.id] || '';
     preview();
   }
+  if (next.action === 'answer') {
+    reader.room(r.puzzle.question);
+  } else if (next.action === 'take') {
+    reader.room(text, next.label);
+  } else if (held) {
+    reader.room(message, text);
+  } else if (selected?.kind === 'device' && game.done()) {
+    reader.room('Correct. ' + r.puzzle.solution + '.', message, next.guide);
+  } else if (['detail','exit','device'].includes(selected?.kind) || (selected && game.locked(selected))) {
+    reader.room(text, next.guide);
+  } else {
+    reader.room(message, next.guide);
+  }
   // Keep the suggested action above the tool bar on short screens.
   const viewport = $('#adventure');
   viewport.scrollTop = 0;
@@ -147,6 +161,7 @@ function submit() {
     cue('retry');
     $('#reading').className = 'error';
     $('#reading').textContent = error;
+    reader.feedback($('#reading').textContent);
     input?.select();
     return;
   }
@@ -218,11 +233,12 @@ function follow() {
   render();
 }
 
-function modal(title,html) {
+function modal(title,html,...lines) {
   $('#sheetTitle').textContent = title;
   $('#content').innerHTML = html;
   if (!sheet.open) sheet.showModal();
   $('#content').scrollTop = 0;
+  reader.dialog(...lines);
 }
 function map() {
   const route = ['landing','tram','relay','greenhouse','habitat','solar','lift','research','depot','reservoir','dome'];
@@ -246,7 +262,7 @@ function notes() {
   }
   if (game.complete) entries.push(['First light',story.finale]);
   modal('Notebook',`${button('replay',icon('play')+' Replay opening','wide')}<article><small>Next step</small><p>${lead().guide || lead().label}</p></article>
-    ${entries.reverse().map(([name,text])=>`<article><strong>${name}</strong><p>${text}</p></article>`).join('')}`);
+    ${entries.reverse().map(([name,text])=>`<article><strong>${name}</strong><p>${text}</p></article>`).join('')}`, lead().guide || lead().label);
 }
 function objects() {
   modal(game.room.title,game.room.hotspots.map(s=>button('spot',
@@ -259,7 +275,7 @@ function steps(index) {
   modal('Pip’s sketchbook',`<small>${r.puzzle.name} · Step ${index+1} of ${frames.length}</small>
     <p>${r.puzzle.question}</p>${example(r.id,index)}
     <p>${frames[index]}</p>
-    <div class="controls">${index ? button('earlier','Back') : ''}${index<frames.length-1 ? button('later','Next step '+icon('arrow'),'primary') : button('close','Back to work','primary')}</div>`);
+    <div class="controls">${index ? button('earlier','Back') : ''}${index<frames.length-1 ? button('later','Next step '+icon('arrow'),'primary') : button('close','Back to work','primary')}</div>`, frames[index]);
 }
 function hint() {
   const hints = game.room.puzzle?.hints;
@@ -270,9 +286,10 @@ function hint() {
   const text = solving ? hints[n] : lead().guide || lead().label;
   persist();
   modal('Pip’s hint',`<div class="tip">${art('pip')}<p>${text}</p></div>
-    ${solving ? button('steps','Show me the steps','wide') : ''}${solving && n+1<hints.length ? button('hint','Next hint','primary wide') : button('close','Back to room','primary wide')}`);
+    ${solving ? button('steps','Show me the steps','wide') : ''}${solving && n+1<hints.length ? button('hint','Next hint','primary wide') : button('close','Back to room','primary wide')}`, {text, speaker:'Pip'});
 }
 function soundControls() {
+  reader.settings(state, persist);
   const label = state.muted ? 'Unmute sound' : 'Mute sound';
   const symbol = icon(state.muted ? 'mute' : 'volume');
   const opening = $('#opening [data-do=sound]');
@@ -306,7 +323,7 @@ function settings() {
   soundControls();
 }
 function finale() {
-  modal('Aster’s first morning',`<div class="ending">${still('orchard')}<small>The school orchard</small><p>${story.finale}</p>${button('close','Explore Aster','primary wide')}</div>`);
+  modal('Aster’s first morning',`<div class="ending">${still('orchard')}<small>The school orchard</small><p>${story.finale}</p>${button('close','Explore Aster','primary wide')}</div>`, story.finale);
 }
 function start() {
   setMuted(state.muted);
@@ -381,7 +398,7 @@ document.addEventListener('click',event => {
       return $('#content [data-do=close]').focus({preventScroll:true});
     case 'reset':
       sheet.close();
-      game = new Mission({...fresh(),motion:state.motion,labels:state.labels,muted:state.muted});
+      game = new Mission({...fresh(),motion:state.motion,labels:state.labels,muted:state.muted,narration:state.narration});
       state = game.state;
       return start();
   }

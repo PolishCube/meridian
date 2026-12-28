@@ -1,3 +1,4 @@
+import { reader } from '../shared/reader.js';
 import {story, Mission, rooms, systems, roomBy, itemBy, clues, device, load, saveKey, add, fresh, matches, reading, trialNumber} from './mission.js';
 import {roomGauges, numberDisplay} from './instruments.js';
 import { startFilm, filmAction } from './film.js';
@@ -106,6 +107,19 @@ function render() {
     $('#answer').value = state.drafts[r.id] || '';
     preview();
   }
+  if (next.action === 'answer') {
+    reader.room(text, r.puzzle.question);
+  } else if (next.action === 'take') {
+    reader.room(text, next.label);
+  } else if (held) {
+    reader.room(message, text);
+  } else if (selected?.kind === 'device' && game.done()) {
+    reader.room('Correct. ' + r.puzzle.solution + '.', message, next.guide);
+  } else if (['detail','exit','device'].includes(selected?.kind) || (selected && game.locked(selected))) {
+    reader.room(text, next.guide);
+  } else {
+    reader.room(message, next.guide);
+  }
   // Keep the suggested action above the tool bar on short screens.
   const viewport = $('#adventure');
   if ((!selected && !held) || (game.done() && selected?.kind === 'device')) viewport.scrollTop = 0;
@@ -160,6 +174,7 @@ function submit() {
     $('#reading').className = 'error';
     $('#reading').textContent = !input.value.trim() ? 'Type a number or tap + to start.' :
       'Try again. ' + $('#reading').textContent;
+    reader.feedback($('#reading').textContent);
     input.select();
     return;
   }
@@ -233,11 +248,12 @@ function follow() {
   render();
 }
 
-function modal(title,html) {
+function modal(title,html,...lines) {
   $('#sheetTitle').textContent = title;
   $('#content').innerHTML = html;
   if (!sheet.open) sheet.showModal();
   $('#content').scrollTop = 0;
+  reader.dialog(...lines);
 }
 function map() {
   modal('Deck map', `<div class="controls"><p>Choose an open room.</p>${button('restart','Reset progress','danger')}</div>
@@ -260,7 +276,7 @@ function notes() {
   }
   if (game.complete) entries.push(['The flight record',story.finale]);
   modal('Notebook',`${button('replay',icon('play')+' Replay opening','wide')}<article><small>Next step</small><p>${lead().guide || lead().label}</p></article>
-    ${entries.reverse().map(([name,text])=>`<article><strong>${name}</strong><p>${text}</p></article>`).join('')}`);
+    ${entries.reverse().map(([name,text])=>`<article><strong>${name}</strong><p>${text}</p></article>`).join('')}`, lead().guide || lead().label);
 }
 function objects() {
   modal(game.room.title,game.room.hotspots.map(s=>button('spot',
@@ -283,7 +299,7 @@ function steps(index) {
   modal('Pip’s sketchbook',`<small>Step ${index+1} of ${frames.length}</small><h2 class="equation">${frame.equation}</h2>
     ${diagram(frame)}
     <p>${frame.caption}</p><p>Each dot counts as 1. Each x stands for the same missing number.</p>
-    <div class="controls">${index ? button('earlier','Back') : ''}${index<frames.length-1 ? button('later','Next step '+icon('arrow'),'primary') : button('close','Back to room','primary')}</div>`);
+    <div class="controls">${index ? button('earlier','Back') : ''}${index<frames.length-1 ? button('later','Next step '+icon('arrow'),'primary') : button('close','Back to room','primary')}</div>`, frame.equation, frame.caption);
 }
 function hint() {
   cue('inspect');
@@ -295,9 +311,10 @@ function hint() {
   const text = solving ? hints[n] : lead().guide || lead().label;
   persist();
   modal('Pip’s hint',`<div class="tip">${art('pip')}<p>${text}</p></div>
-    ${solving ? button('steps','Show me the steps','wide') : ''}${solving && n+1<hints.length ? button('hint','Next hint','primary wide') : button('close','Back to room','primary wide')}`);
+    ${solving ? button('steps','Show me the steps','wide') : ''}${solving && n+1<hints.length ? button('hint','Next hint','primary wide') : button('close','Back to room','primary wide')}`, {text, speaker:'Pip'});
 }
 function soundControls() {
+  reader.settings(state, persist);
   const label = state.muted ? 'Unmute sound' : 'Mute sound';
   const symbol = icon(state.muted ? 'mute' : 'volume');
   const opening = $('#opening [data-do=sound]');
@@ -343,7 +360,8 @@ function finale(index = -1) {
     modal('Lumen is home',`<div class="ending">${still('rescue')}<small>Everyone is safe</small>
       ${story.finale.split('\n\n').map(line => `<p>${line}</p>`).join('')}</div>
       ${captain(story.reviewIntro)}
-      <div class="controls">${button('review','See how you used algebra '+icon('arrow'),'primary',0)}</div>`);
+      <div class="controls">${button('review','See how you used algebra '+icon('arrow'),'primary',0)}</div>`,
+      story.finale, {text:story.reviewIntro, speaker:'Captain Vega'});
   } else {
     const {puzzle,frame} = review[index];
     const equation = frame === puzzle.workbench.at(-1) ? puzzle.solution : frame.equation;
@@ -354,7 +372,8 @@ function finale(index = -1) {
       ${captain(frame.review.dialogue)}
       <h2 class="equation">${equation}</h2>${diagram(frame)}
       <p>${maths(frame.review.explanation)}</p>
-      <div class="controls">${button('review','Back','',index-1)}${next}</div></div>`);
+      <div class="controls">${button('review','Back','',index-1)}${next}</div></div>`,
+      {text:frame.review.dialogue, speaker:'Captain Vega'}, frame.review.explanation);
   }
   $('#sheetTitle').focus({preventScroll:true});
 }
@@ -433,7 +452,7 @@ document.addEventListener('click',event => {
       return $('#content [data-do=close]').focus({preventScroll:true});
     case 'reset':
       sheet.close();
-      game = new Mission({...fresh(),motion:state.motion,labels:state.labels,muted:state.muted});
+      game = new Mission({...fresh(),motion:state.motion,labels:state.labels,muted:state.muted,narration:state.narration});
       state = game.state;
       return start();
   }

@@ -1,8 +1,9 @@
+import { reader } from '../shared/reader.js';
 import {startAudio, setMuted, cue} from '../shared/audio.js';
 import { rooms, ending } from './story.js';
 import { key, load, fresh, route, systemList, room, part, source } from './mission.js';
 import { startFilm, filmAction } from './film.js';
-import { visitCalf, memories, farewell, radioLine } from './calf.js';
+import { visitCalf, memories, farewell, lastWave, radioLine } from './calf.js';
 import { wildlife } from './wildlife.js';
 import { $, icon, art, still, thumbnail, showRoom } from '../shared/stage.js';
 import { checkForUpdate } from '../shared/offline.js';
@@ -96,7 +97,8 @@ function render(){
   $('[data-do=objects]').innerHTML=working?icon('back')+' Site':icon('search')+' Look';
   if (working) {
     $('#panel').innerHTML='<div class="preview">'+thumbnail(r,stage(g,r))+'</div>'+controls(r);
-    mount(r,plan(),save);
+    mount(r,plan(),save,reader.feedback);
+    reader.room(r.task, 'Row A. ' + equation(r,0) + '. Row B. ' + equation(r,1) + '.');
   } else {
     showRoom(r,stage(g,r),places(g).map(s=>marker(s,n)).join(''));
     const item=source(r),done=g.done(r);
@@ -119,6 +121,11 @@ function render(){
     if (selected==='lumen') {kind='Scout report';title='Lumen';}
     if (selected==='station'&&!done) {kind=r.friend?'Crew':'Equipment';title=r.friend||r.device;}
     if (held) {kind='In hand';title=part(held).name;text=part(held).detail;}
+    if (held || selected==='clue' || selected==='case') reader.room(notice, text);
+    else if (done && r.rows && !selected) {
+      const [x,y] = answer(r);
+      reader.room('Both rows match. x = ' + x + ', and y = ' + y + '.', {text:line,speaker}, text);
+    } else reader.room({text:line,speaker}, text);
     const solved=done&&r.rows&&!selected&&!held;
     const bypass=selected==='clue'||held;
     $('#panel').innerHTML=`<div class="leadHead"><div><small class="eyebrow">${kind}</small><h2>${title}</h2></div>
@@ -205,15 +212,16 @@ function submit(){
   const r=current(),d=plan(),error=report(r,d);
   if(error) {
     cue('retry');
-    $('#feedback').className='error';$('#feedback').textContent=error;return;
+    $('#feedback').className='error';$('#feedback').textContent=error;
+    reader.feedback(error);return;
   }
   cue('restored');
   const review=!!practice;
   add(state.done,r.id);clear();render();
-  if(review) return modal('Both readings match',`<pre>${proof(r,d)}</pre>${button('close','Back to site','wide primary')}`);
+  if(review) return modal('Both readings match',`<pre>${proof(r,d)}</pre>${button('close','Back to site','wide primary')}`, 'Both readings match.', proof(r,d));
   if(route(state).complete) finale();
 }
-function modal(title,html){
+function modal(title,html,...lines){
   $('#sheetTitle').textContent=title;$('#content').innerHTML=html;
   const prompt=$('#content .visit p, #content .ending p');
   if(prompt) {
@@ -222,6 +230,7 @@ function modal(title,html){
   } else $('#sheetTitle').removeAttribute('aria-describedby');
   if(!sheet.open) sheet.showModal();
   $('#content').scrollTop=0;
+  reader.dialog(...lines);
 }
 function map(){
   const g=route(state);
@@ -247,7 +256,8 @@ function notebook(){
       entries.push(`<article><small>${r.title}</small><p>${r.result}</p>${r.rows?`<pre>x = ${x}    y = ${y}\n${proof(r,{x,y})}</pre>`:''}</article>`);
     }
   }
-  modal('Notebook',button('replay',icon('play')+' Replay opening')+`<article><small>Next step</small><p>${working?g.here.task:g.next(selected,held).guide}</p></article>`+memories(state.whale)+entries.reverse().join(''));
+  modal('Notebook',button('replay',icon('play')+' Replay opening')+`<article><small>Next step</small><p>${working?g.here.task:g.next(selected,held).guide}</p></article>`+memories(state.whale)+entries.reverse().join(''),
+    working ? g.here.task : g.next(selected,held).guide);
 }
 function steps(i) {
   const r=current();
@@ -255,16 +265,18 @@ function steps(i) {
   const [x,y]=answer(r);
   const [math,text]=r.hints[i]||[proof(r,{x,y}),`Try x = ${x} and y = ${y} in both rows. Both sides of each equation now match.`];
   modal('Pip’s sketchbook',`<small>${r.title} · Step ${i+1} of 4</small><p class="example">${equation(r,0)} &nbsp; &nbsp; ${equation(r,1)}</p><pre>${math}</pre><p>${text}</p>
-    <div class="controls">${i?button('earlier','Back',''):''}${i===3?button('close','Try it','primary'):button('later',i===2?'Check both':'Next step'+icon('arrow'),'primary')}</div>`);
+    <div class="controls">${i?button('earlier','Back',''):''}${i===3?button('close','Try it','primary'):button('later',i===2?'Check both':'Next step'+icon('arrow'),'primary')}</div>`,
+    {text, speaker:'Pip'}, math);
 }
 function hint(){
   const g=route(state),d=working?plan():null;
   const text=d?g.here.hints[Math.min(2,d.hint)][1]:g.next(selected,held).guide;
   if(d) {d.hint=Math.min(3,d.hint+1);save();}
   modal('Ask Pip',`<div class="tip">${art('pip')}<p>${text}</p></div>`+
-    (d?button('steps','Show me the steps'):'')+(d&&d.hint<3?button('hint','Next hint','wide primary'):button('close','Back to work','wide primary')));
+    (d?button('steps','Show me the steps'):'')+(d&&d.hint<3?button('hint','Next hint','wide primary'):button('close','Back to work','wide primary')), {text,speaker:'Pip'});
 }
 function soundControls() {
+  reader.settings(state, save);
   const label = state.muted ? 'Unmute sound' : 'Mute sound';
   const symbol = icon(state.muted ? 'mute' : 'volume');
   const opening = $('#opening [data-do=sound]');
@@ -303,13 +315,15 @@ function chart(index){
   ][index];
   modal('Nia’s chart',`<small>${index+1} of 3 · ${title}</small>${graph(room('crossing'),{x,y})}
     <pre>${math}</pre><p>${explain}</p><div class="controls">${index?button('chart','Back','',index-1):''}
-    ${index===2?button('close','Explore the sea','primary'):button('chart','Next'+icon('arrow'),'primary',index+1)}</div>`);
+    ${index===2?button('close','Explore the sea','primary'):button('chart','Next'+icon('arrow'),'primary',index+1)}</div>`,
+    {text:explain,speaker:'Nia'});
 }
 function finale(goodbye=false){
   const whale=state.whale;
   const scene=goodbye ? farewell(whale) : still('reunion')+'<small>Nia · Moon Pier</small><p>'+ending(whale)+'</p>'+
     button('goodbye',icon('call')+' Say goodbye','wide farewell');
-  modal('Home together',`<div class="ending">${scene}${button('chart','See how the equations worked','wide primary',0)}${button('close','Explore the sea')}</div>`);
+  modal('Home together',`<div class="ending">${scene}${button('chart','See how the equations worked','wide primary',0)}${button('close','Explore the sea')}</div>`,
+    {text:goodbye ? lastWave(whale) : ending(whale),speaker:'Nia'});
   if(goodbye) {
     whale.goodbye=true;
     save();
@@ -374,7 +388,7 @@ document.addEventListener('click',e=>{
       modal('Reset progress?','<p>This will erase your progress in <strong>The Glass Sea</strong> on this device. You can’t undo this. Your settings and other saves stay the same.</p>'+
         button('close','Keep my progress','wide primary')+button('reset','Reset and restart','wide danger'));
       return $('#content [data-do=close]').focus({preventScroll:true});
-    case 'reset':sheet.close();state={...fresh(),motion:state.motion,labels:state.labels,muted:state.muted};save();return start();
+    case 'reset':sheet.close();state={...fresh(),motion:state.motion,labels:state.labels,muted:state.muted,narration:state.narration};save();return start();
     case 'close':return sheet.close();
   }
 });

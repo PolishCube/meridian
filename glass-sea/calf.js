@@ -1,3 +1,4 @@
+import { reader } from '../shared/reader.js';
 import { $, icon } from '../shared/stage.js';
 import { cue } from '../shared/audio.js';
 import { encounters } from './story.js';
@@ -45,9 +46,9 @@ function signal(label,pair){
 
 export function visitCalf(id,whale,modal,save){
   const scene=encounters[id];
-  function show(title,image,text,actions,pair=''){
+  function show(title,image,text,actions,pair='',instruction=''){
     modal(title,`<div class="visit">${picture(image,pair)}
-      <div class="exchange"><p>${text}</p>${actions}</div></div>`);
+      <div class="exchange"><p>${text}</p>${actions}</div></div>`, text, instruction);
     $('#sheetTitle').focus({preventScroll:true});
     if(pair) cue('call-'+pair);
   }
@@ -67,7 +68,8 @@ export function visitCalf(id,whale,modal,save){
       '<div class="myLight" role="status">'+signal('Your lamp','')+'</div>'+
       '<div class="responses"><button data-beat="s"><i class="beat s"></i>Short flash</button>'+
       '<button data-beat="l"><i class="beat l"></i>Long flash</button></div>';
-    show(first?'A hello of your own':scene.title,first && id!=='kelp'?'calf':scene.image,prompt,controls);
+    show(first?'A hello of your own':scene.title,first && id!=='kelp'?'calf':scene.image,prompt,controls,'',
+      first ? 'Choose a short or long flash.' : 'Send ' + describe(target) + '.');
     let pair='';
     for(const button of document.querySelectorAll('#content [data-beat]')){
       button.onclick=()=>{
@@ -91,6 +93,7 @@ export function visitCalf(id,whale,modal,save){
         }else{
           cue('inspect');
           $('.myLight').innerHTML='<p>Try again. Send '+describe(target)+'.</p>';
+          reader.feedback($('.myLight p').textContent);
           pair='';
         }
       };
@@ -100,7 +103,8 @@ export function visitCalf(id,whale,modal,save){
     if(!whale.hello) return flash();
     if(scene.pattern) return flash(scene.pattern==='hello'?whale.hello:scene.pattern);
     const options=scene.choices.map(([label],i)=>`<button data-choice="${i}">${label}</button>`).join('');
-    show(scene.title,scene.image,scene.prompt,signal('Our hello',whale.hello)+`<div class="responses">${options}</div>`);
+    show(scene.title,scene.image,scene.prompt,signal('Our hello',whale.hello)+`<div class="responses">${options}</div>`,'',
+      scene.choices.map(([label])=>label).join(', or ')+'?');
     for(const button of document.querySelectorAll('#content [data-choice]')){
       button.onclick=()=>answer(Number(button.dataset.choice));
     }
@@ -108,7 +112,7 @@ export function visitCalf(id,whale,modal,save){
   play();
 }
 
-function lastWave(whale){
+export function lastWave(whale){
   return whale.hello
     ? 'She lifts a fin and the stars on her cheek flash, '+describe(whale.hello)+'. She remembered your hello. You flash it back and she dives after her mum.'
     : 'She lifts a fin. One short flash and one long one. You send her family’s call back to her, and she dives after her mum.';

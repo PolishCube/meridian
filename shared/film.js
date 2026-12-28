@@ -1,3 +1,4 @@
+import { reader } from './reader.js';
 import { $, icon, art, still } from './stage.js';
 
 export function createFilm(shots, title, lastAction, duration = 7400) {
@@ -32,6 +33,7 @@ export function createFilm(shots, title, lastAction, duration = 7400) {
     screen.innerHTML = still(backdrop) + (index === 0
       ? `<div class="titles"><span>Meridian</span><strong>${title}</strong></div>` : '');
     $('#line').innerHTML = art(who.toLowerCase()) + `<div><b>${who}</b><small>${place}</small><p>${line}</p></div>`;
+    reader.scene(who,line);
     $('#reel').innerHTML = shots.map((_, n) => `<span class="${n === index ? 'now' : n < index ? 'past' : ''}"></span>`).join('');
     $('[data-do=prev]').disabled = !index;
     $('[data-do=advance]').innerHTML = (index === shots.length - 1 ? lastAction : 'Next') + icon('arrow');
@@ -43,8 +45,8 @@ export function createFilm(shots, title, lastAction, duration = 7400) {
   function tick(now) {
     elapsed += Math.min(100, Math.max(0, now - last));
     last = now;
-    if (elapsed >= duration) return show(index + 1);
-    host.style.setProperty('--elapsed', elapsed / duration * 100 + '%');
+    if (elapsed >= duration && !reader.speaking) return show(index + 1);
+    host.style.setProperty('--elapsed', Math.min(100, elapsed / duration * 100) + '%');
     frame = requestAnimationFrame(tick);
   }
 
@@ -62,7 +64,7 @@ export function createFilm(shots, title, lastAction, duration = 7400) {
     if (action === 'prev') show(index - 1);
     if (action === 'advance') show(index + 1);
     if (action === 'skip') show(shots.length);
-    if (action === 'pause') { paused = !paused; sync(); }
+    if (action === 'pause') { paused = !paused; reader.pause(paused); sync(); }
   }
   document.addEventListener('visibilitychange', () => { if (!host.hidden) sync(); });
   return { startFilm, filmAction };
