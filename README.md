@@ -15,7 +15,7 @@ Start anywhere. Use the gold marker to follow your next objective, **Look** to i
 
 ### Listen to a story
 
-Each story uses your device’s English voices for the opening, important messages, clues, puzzle questions, feedback and hints. Choose **Listen** to hear the current message or **Stop** to interrupt it. If the first line is silent, tap **Listen** to start. For offline narration, install an English voice on your device.
+Pip and Mike have recorded lines, and all 22 main puzzle prompts have recordings. The game uses English voices available through your browser for the other dialogue, hints and feedback. Choose **Listen** to hear the current message or **Stop** to interrupt it. If the first line is silent, tap **Listen** to start. The recordings are included in the offline game. Install an English voice on your device to hear the remaining text offline.
 
 Turn off **Read aloud automatically** in **Settings** to listen on demand. **Mute sound** silences voices and effects together. Each story remembers these choices when you reset progress.
 
@@ -52,5 +52,7 @@ npm install
 npx playwright install webkit
 npm test
 ```
+
+With Chrome installed, run `node tests/recordings.cjs` to decode the offline recordings and test playback, interruptions and replay.
 
 GitHub Pages publishes the root of `main`. After editing game files run `node tools/release.cjs` and commit the updated `assets.js` with the change. Run `node tools/release.cjs --check` to check the asset list and revision. A replacement offline cache activates after the complete release downloads.

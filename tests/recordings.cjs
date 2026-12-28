@@ -1,0 +1,80 @@
+// Check real media playback and offline decoding without relying on OS voices.
+const assert = require('node:assert/strict');
+const {chromium} = require('playwright');
+const server = require('../tools/serve.cjs')();
+
+async function check(browser, base) {
+  const context = await browser.newContext({reducedMotion:'reduce'});
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e=>errors.push(e.message));
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    window.clips = [];
+    HTMLMediaElement.prototype.play = function() {
+      if (this.src.includes('/voices/')) {
+        window.player = this;
+        this.addEventListener('playing', () => {
+          window.clips.push(this.src.split('/').pop());
+        }, {once:true});
+      }
+      return play.call(this);
+    };
+  });
+  await page.goto(base+'last-light/');
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller, null, {timeout:90000});
+  await context.setOffline(true);
+  const count = await page.evaluate(async () => {
+    const {recordings} = await import('../shared/recordings.js');
+    const {default:light} = await import('../last-light/story.js');
+    const {default:colony} = await import('../forgotten-colony/story.js');
+    const {rooms} = await import('../glass-sea/story.js');
+    const tasks = [...light.rooms,...colony.rooms,...rooms]
+      .map(r=>r.puzzle?.question || r.task).filter(Boolean);
+    if (tasks.length !== 22) throw Error('Unexpected number of puzzles');
+    for (const text of tasks) if (!recordings.has(text)) throw Error('No recording for '+text);
+    const decoder = new OfflineAudioContext(1,1,24000);
+    for (const id of recordings.values()) {
+      const response = await fetch('../shared/voices/'+id+'.wav');
+      const clip = await decoder.decodeAudioData(await response.arrayBuffer());
+      if (clip.duration < 1 || clip.duration > 14 || !clip.getChannelData(0).some(x=>Math.abs(x)>0.1))
+        throw Error('Check duration and volume of '+id);
+    }
+    return recordings.size;
+  });
+  console.log(count, 'voice clips decoded offline, including all 22 puzzle prompts');
+  const action = name => page.click('[data-do="'+name+'"]:visible');
+  const playing = file => page.waitForFunction(name => window.clips.at(-1) === name+'.wav'
+    && !window.player.paused && window.player.currentTime>0, file);
+  await page.reload();
+  if (await page.innerText('#opening .listen') === 'Stop') await page.click('#opening .listen');
+  await page.click('#opening .listen');
+  await playing('light-flight');
+  await action('advance');
+  await playing('light-stuck');
+  await action('sound');
+  assert(await page.evaluate(()=>window.player.paused));
+  await action('sound');
+  await playing('light-stuck');
+  await action('skip');
+  await playing('light-pip');
+  await playing('light-tool');
+  await page.click('main .listen');
+  assert(await page.evaluate(()=>window.player.paused));
+  await page.goto(base+'forgotten-colony/');
+  await playing('colony-flight');
+  await action('skip');
+  await playing('colony-pip');
+  await page.goto(base+'glass-sea/');
+  for (let i=0;i<3;i++) await action('advance');
+  await playing('sea-rows');
+  assert.deepEqual(errors,[]);
+  console.log('All three stories played offline. Replay, interrupt, mute and queued clips passed.');
+}
+
+(async () => {
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const browser = await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required']});
+  try { await check(browser,'http://127.0.0.1:'+server.address().port+'/meridian/'); }
+  finally { await browser.close(); }
+})().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

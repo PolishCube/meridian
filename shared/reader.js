@@ -1,3 +1,5 @@
+import { recordings } from './recordings.js';
+
 // Keep the spoken version separate from the notation in the diagrams.
 export function spokenText(text) {
   const operators = {'+':'plus', '−':'minus', '×':'times', '÷':'divided by',
@@ -21,28 +23,36 @@ export function spokenText(text) {
 const $ = selector => document.querySelector(selector);
 const opening = $('#opening'), main = $('main'), sheet = $('#sheet');
 const synth = window.speechSynthesis;
-const supported = !!(synth?.speak && window.SpeechSynthesisUtterance);
+const canSpeak = !!(synth?.speak && window.SpeechSynthesisUtterance);
+// Reuse the same media element so one tap can unlock the whole scene on iOS.
+const player = window.Audio && new Audio();
+const supported = canSpeak || !!player;
 let auto = true, muted = false, active, timer;
+let localOnly = false;
 const pages = new Map();
 const view = () => sheet.open ? sheet : opening.hidden ? main : opening;
 
-// Some browsers populate the list only after the first request. Prefer
-// installed English voices so narration can also work without a network.
-function voices() {
-  const score = v => (/^en[-_]AU$/i.test(v.lang) ? 2 : 0) + (v.default ? 1 : 0);
-  const english = (synth.getVoices?.() || []).filter(v => /^en($|[-_])/i.test(v.lang));
-  const installed = english.filter(v => v.localService);
-  return (installed.length ? installed : english).sort((a,b) => score(b) - score(a));
-}
-
-// Keep the same character voices between scenes when several are installed.
-function chooseVoice(cast, speaker) {
-  const preferred = {
-    Mike:/David|Daniel|Mark/, Rae:/Catherine|Karen|Samantha/,
-    Nia:/Catherine|Karen|Samantha/, Tess:/Zira|Serena|Moira/
-  }[speaker];
-  const role = {Mike:1, Tess:1, Lumen:1, Rae:2, Nia:2, 'Captain Vega':2}[speaker] || 0;
-  return (preferred && cast.find(v=>preferred.test(v.name))) || cast[role] || cast[0];
+// Recheck on each line. The list often fills in during the opening recording.
+function chooseVoice(speaker) {
+  const offline = localOnly || !navigator.onLine;
+  const cast = (synth.getVoices?.() || []).filter(v =>
+    /^en($|[-_])/i.test(v.lang) && (!offline || v.localService));
+  const quality = v => (/Natural|Neural|Premium|Enhanced|Google UK English Male/i.test(v.name) ? 12 : 0)
+    + (v.localService ? 5 : 0) + (/^en[-_]AU$/i.test(v.lang) ? 2 : 0) + (v.default ? 1 : 0);
+  cast.sort((a,b) => quality(b) - quality(a));
+  const local = cast.filter(v => v.localService);
+  const installed = local.length ? local : cast;
+  const match = (list, pattern) => list.find(v => pattern.test(v.name));
+  if (['Rae','Nia','Tess','Captain Vega','Lumen'].includes(speaker)) {
+    const preferred = speaker === 'Tess' ? /Zira|Serena|Moira/i : /Catherine|Karen|Samantha/i;
+    return match(installed, preferred) || installed[0];
+  }
+  const male = /\b(Male|Lee|Daniel|Oliver|Alex|Tom|Aaron|Evan|Nathan|Jamie|Ryan|Guy|Andrew|Brian|Christopher|William|Mitchell|Eric|Steffan)\b/i;
+  const natural = cast.filter(v => quality(v) >= 12 && male.test(v.name));
+  if (natural.length) return natural[speaker === 'Mike' ? 1 : 0] || natural[0];
+  // Use a separate guide for instructions when only basic desktop voices exist.
+  const fallback = speaker === 'Mike' ? /Mark/i : speaker === 'Pip' ? /James/i : /Catherine|Karen|Samantha/i;
+  return match(installed, male) || match(installed, fallback) || installed[0];
 }
 
 function pageError() {
@@ -66,7 +76,7 @@ function listenButton(before) {
 }
 const buttons = new Map();
 if (supported) {
-  voices();
+  if (canSpeak) synth.getVoices?.();
   buttons.set(opening, listenButton($('#opening [data-do=sound]')));
   buttons.set(main, listenButton($('[data-do=settings]')));
   buttons.set(sheet, listenButton($('.sheetHead [data-do=close]')));
@@ -75,7 +85,7 @@ if (supported) {
 function refresh() {
   for (const [page, button] of buttons) {
     const playing = active?.page === page;
-    button.hidden = !pages.get(page)?.length;
+    button.hidden = !pages.get(page)?.some(part => canSpeak || recordings.has(part.text ?? part));
     button.disabled = muted;
     button.classList.toggle('speaking', playing);
     button.querySelector('span').textContent = playing ? 'Stop' : 'Listen';
@@ -86,8 +96,10 @@ function refresh() {
 function stop() {
   clearTimeout(timer);
   if (active) {
+    const previous = active;
     active = null; // Ignore late end/error events from a cancelled line.
-    synth.cancel();
+    if (previous.line) synth.cancel();
+    else player.pause();
   }
   refresh();
 }
@@ -95,10 +107,16 @@ function stop() {
 function play(page, parts = pages.get(page)) {
   stop();
   if (!supported || muted || document.hidden || page !== view() || !parts?.length) return;
-  const cast = voices();
   const queue = [];
   for (const part of parts) {
     const {text, speaker} = typeof part === 'string' ? {text:part} : part;
+    // Exact matches only. A revised clue must never play an obsolete recording.
+    const clip = player && recordings.get(text);
+    if (clip) {
+      queue.push({clip, words:spokenText(text), speaker});
+      continue;
+    }
+    if (!canSpeak) continue;
     // Split longer passages at sentence boundaries, keeping short lines together.
     let chunk = '';
     for (const sentence of text.replace(/([^.!?”])\n+/g,'$1. ').replace(/([.!?][”"]?)\s+/g,'$1\n').split('\n')) {
@@ -114,25 +132,60 @@ function play(page, parts = pages.get(page)) {
   function next() {
     clearTimeout(timer);
     if (!queue.length) { active = null; refresh(); return; }
-    const {words, speaker} = queue.shift();
+    const item = queue.shift();
+    if (!item.clip) return speak(item);
+    const take = {page};
+    active = take;
+    const fallback = () => {
+      if (active !== take) return;
+      clearTimeout(timer);
+      player.pause();
+      if (canSpeak) speak(item);
+      else next();
+    };
+    player.onended = () => { if (active === take && player.ended) next(); };
+    player.onerror = fallback;
+    player.onplaying = () => {
+      if (active !== take) return;
+      clearTimeout(timer);
+      timer = setTimeout(stop, 16000);
+    };
+    timer = setTimeout(fallback, 3500);
+    refresh();
+    try {
+      player.src = new URL('./voices/' + item.clip + '.wav', import.meta.url).href;
+      player.play().catch(fallback);
+    } catch { fallback(); }
+  }
+  function speak(item) {
+    const {words, speaker} = item;
     const line = new SpeechSynthesisUtterance(words);
-    const voice = chooseVoice(cast,speaker);
+    const voice = chooseVoice(speaker);
     if (voice) line.voice = voice;
     line.lang = voice?.lang || 'en-AU';
-    line.rate = 0.92;
-    line.pitch = {Pip:1.06, Mike:0.94, Nia:1.04, Tess:0.97, Lumen:1.1}[speaker] || 1;
+    line.rate = 0.98;
+    line.pitch = 1;
     active = {page, line};
+    let started = false;
+    function failed(event) {
+      if (active?.line !== line) return;
+      if (started || !voice || voice.localService || localOnly || event?.error === 'not-allowed') return stop();
+      localOnly = true;
+      stop();
+      speak(item);
+    }
     line.onend = () => { if (active?.line === line) next(); };
-    line.onerror = () => { if (active?.line === line) stop(); };
+    line.onerror = failed;
     // A blocked or stalled speech engine must never hold the film indefinitely.
-    timer = setTimeout(stop, 4000);
+    timer = setTimeout(failed, 4000);
     line.onstart = () => {
       if (active?.line !== line) return;
+      started = true;
       clearTimeout(timer);
       timer = setTimeout(stop, 6000 + words.length * 130);
     };
     refresh();
-    try { synth.speak(line); } catch { stop(); }
+    try { synth.speak(line); } catch { failed(); }
   }
   next();
 }
@@ -183,6 +236,7 @@ sheet.addEventListener('close', () => {
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 window.addEventListener('pagehide', stop);
+window.addEventListener('online', () => { localOnly = false; });
 
 export const reader = {
   settings,

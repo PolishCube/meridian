@@ -6,6 +6,12 @@ const server = require('../tools/serve.cjs')();
 function fakeSpeech() {
   const utterances = [];
   let current;
+  // Exercise the live speech fallback, even for lines with recordings.
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function() {
+    if (this.src.includes('/voices/')) throw Error('Recording unavailable');
+    return play.call(this);
+  };
   window.spoken = [];
   window.finishSpeech = () => {
     while (current) {
@@ -29,7 +35,7 @@ function fakeSpeech() {
       current = line;
       utterances.push(line);
       window.spoken.push(line.text);
-      if (line.voice?.name !== 'Local' || line.rate > 1) window.badVoice = true;
+      if (line.voice?.name !== 'Local' || line.rate > 1 || line.pitch !== 1) window.badVoice = true;
       line.onstart();
     },
     cancel() { current = null; }
@@ -109,9 +115,32 @@ async function check(browser, base) {
     return ['1 m, 24 m², 36 m³', '10 × 3.14 ≈ 31.4', '2x − y = 4', 'I’m Pip!'].map(spokenText);
   });
   assert.deepEqual(maths,['1 metre, 24 square metres, 36 cubic metres','10 times 3.14 is about 31.4','2 times ex minus why equals 4','I’m Pip!']);
+  const attempts = await page.evaluate(async () => {
+    const {reader} = await import('../shared/reader.js');
+    const voices = [
+      {lang:'en-US',name:'Microsoft David',localService:true,default:true},
+      {lang:'en-GB',name:'Ryan Online (Natural)',localService:false},
+      {lang:'en-AU',name:'Lee (Enhanced)',localService:true}
+    ];
+    const names = [];
+    speechSynthesis.getVoices = () => voices;
+    speechSynthesis.speak = line => {
+      names.push(line.voice.name);
+      if (!line.voice.localService) return line.onerror({error:'network'});
+      line.onstart();
+      line.onend();
+    };
+    reader.room({speaker:'Pip',text:'Try the dial.'});
+    voices.pop();
+    reader.room({speaker:'Mike',text:'Can you hear me?'}, 'Look up.');
+    return names;
+  });
+  assert.deepEqual(attempts,['Lee (Enhanced)','Ryan Online (Natural)','Microsoft David','Microsoft David']);
   assert.deepEqual(errors,[]);
   const unsupported = await browser.newPage({reducedMotion:'reduce'});
-  await unsupported.addInitScript(()=>Object.defineProperty(window,'speechSynthesis',{value:undefined}));
+  await unsupported.addInitScript(()=> {
+    for (const key of ['speechSynthesis','Audio']) Object.defineProperty(window,key,{value:undefined});
+  });
   await unsupported.goto(base+'last-light/');
   await unsupported.click('[data-do=skip]');
   await unsupported.click('[data-do=settings]');
