@@ -11,7 +11,7 @@ function addDirectory(path) {
     const name = path + entry.name;
     if (entry.isDirectory()) {
       if (path || ['shared','last-light','forgotten-colony','glass-sea'].includes(entry.name)) addDirectory(name+'/');
-    } else if (/\.(js|html|css|webmanifest|svg|png|wav|webp)$/.test(name) && name !== 'assets.js') {
+    } else if (/\.(js|html|css|webmanifest|svg|png|wav|mp3|webp)$/.test(name) && name !== 'assets.js') {
       files.push(name);
       if (name !== 'sw.js') shell.push('./' + name);
       if (entry.name === 'index.html') shell.push('./' + path);

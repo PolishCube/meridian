@@ -23,7 +23,7 @@ self.addEventListener('activate', event => {
   })());
 });
 // Safari can probe a sound with bytes=0-1 before it asks for the rest.
-// Serve the requested bytes from the complete WAV we saved at install time.
+// Serve the requested bytes from the complete audio file saved at install time.
 async function audioRange(response, range) {
   const match = /^bytes=(\d*)-(\d*)$/i.exec(range);
   if (!match || (!match[1] && !match[2])) return response;
@@ -48,7 +48,7 @@ self.addEventListener('fetch', event => {
     const hit = await cache.match(request, {ignoreSearch:true});
     if (!hit) return fetch(request);
     const range = request.headers.get('Range');
-    if (range && new URL(request.url).pathname.endsWith('.wav')) return audioRange(hit,range);
+    if (range && /\.(wav|mp3)$/.test(new URL(request.url).pathname)) return audioRange(hit,range);
     return hit;
   })());
 });

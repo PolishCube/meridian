@@ -15,7 +15,9 @@ Start anywhere. Use the gold marker to follow your next objective, **Look** to i
 
 ### Listen to a story
 
-Pip and Mike have recorded lines, and all 22 main puzzle prompts have recordings. The game uses English voices available through your browser for the other dialogue, hints and feedback. Choose **Listen** to hear the current message or **Stop** to interrupt it. If the first line is silent, tap **Listen** to start. The recordings are included in the offline game. Install an English voice on your device to hear the remaining text offline.
+Pip, Mike, Rae, Nia, Tess, Lumen and Captain Vega have recorded dialogue. Recordings also cover all 22 main puzzle prompts, the endings and many directions. Choose **Listen** to hear the current message or **Stop** to interrupt it. If the first line is silent, tap **Listen** to start.
+
+The recordings are included in the offline game. Your browser reads the remaining text, such as feedback that changes with your answer. Install an English voice on your device to hear those lines offline.
 
 Turn off **Read aloud automatically** in **Settings** to listen on demand. **Mute sound** silences voices and effects together. Each story remembers these choices when you reset progress.
 

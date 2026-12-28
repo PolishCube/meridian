@@ -37,21 +37,24 @@ function chooseVoice(speaker) {
   const offline = localOnly || !navigator.onLine;
   const cast = (synth.getVoices?.() || []).filter(v =>
     /^en($|[-_])/i.test(v.lang) && (!offline || v.localService));
-  const quality = v => (/Natural|Neural|Premium|Enhanced|Google UK English Male/i.test(v.name) ? 12 : 0)
+  const enhanced = /Natural|Neural|Premium|Enhanced|Google UK English (?:Fe)?Male/i;
+  const quality = v => (enhanced.test(v.name) ? 12 : 0)
     + (v.localService ? 5 : 0) + (/^en[-_]AU$/i.test(v.lang) ? 2 : 0) + (v.default ? 1 : 0);
   cast.sort((a,b) => quality(b) - quality(a));
   const local = cast.filter(v => v.localService);
   const installed = local.length ? local : cast;
   const match = (list, pattern) => list.find(v => pattern.test(v.name));
-  if (['Rae','Nia','Tess','Captain Vega','Lumen'].includes(speaker)) {
+  if (speaker !== 'Pip' && speaker !== 'Mike') {
+    const female = /\b(Female|Aria|Ava|Emma|Jenny|Sonia|Libby|Olivia|Natasha|Freya|Michelle|Samantha|Zoe|Allison|Karen|Serena|Moira|Catherine|Zira)\b/i;
+    const natural = cast.filter(v => enhanced.test(v.name) && female.test(v.name));
+    const role = {Tess:1, Nia:2, 'Captain Vega':3, Lumen:4}[speaker] || 0;
     const preferred = speaker === 'Tess' ? /Zira|Serena|Moira/i : /Catherine|Karen|Samantha/i;
-    return match(installed, preferred) || installed[0];
+    return natural[role] || natural[0] || match(installed, preferred) || match(installed, female) || installed[0];
   }
   const male = /\b(Male|Lee|Daniel|Oliver|Alex|Tom|Aaron|Evan|Nathan|Jamie|Ryan|Guy|Andrew|Brian|Christopher|William|Mitchell|Eric|Steffan)\b/i;
-  const natural = cast.filter(v => quality(v) >= 12 && male.test(v.name));
+  const natural = cast.filter(v => enhanced.test(v.name) && male.test(v.name));
   if (natural.length) return natural[speaker === 'Mike' ? 1 : 0] || natural[0];
-  // Use a separate guide for instructions when only basic desktop voices exist.
-  const fallback = speaker === 'Mike' ? /Mark/i : speaker === 'Pip' ? /James/i : /Catherine|Karen|Samantha/i;
+  const fallback = speaker === 'Mike' ? /Mark/i : /James/i;
   return match(installed, male) || match(installed, fallback) || installed[0];
 }
 
@@ -148,12 +151,14 @@ function play(page, parts = pages.get(page)) {
     player.onplaying = () => {
       if (active !== take) return;
       clearTimeout(timer);
-      timer = setTimeout(stop, 16000);
+      // Leave room for the closing story as well as short radio messages.
+      const duration = Number.isFinite(player.duration) ? player.duration : 30;
+      timer = setTimeout(stop, 6000 + Math.min(duration, 45) * 1000);
     };
     timer = setTimeout(fallback, 3500);
     refresh();
     try {
-      player.src = new URL('./voices/' + item.clip + '.wav', import.meta.url).href;
+      player.src = new URL('./voices/' + item.clip, import.meta.url).href;
       player.play().catch(fallback);
     } catch { fallback(); }
   }

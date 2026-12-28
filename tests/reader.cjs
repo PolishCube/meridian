@@ -120,7 +120,9 @@ async function check(browser, base) {
     const voices = [
       {lang:'en-US',name:'Microsoft David',localService:true,default:true},
       {lang:'en-GB',name:'Ryan Online (Natural)',localService:false},
-      {lang:'en-AU',name:'Lee (Enhanced)',localService:true}
+      {lang:'en-AU',name:'Lee (Enhanced)',localService:true},
+      {lang:'en-US',name:'Microsoft Zira',localService:true},
+      {lang:'en-AU',name:'Karen (Premium)',localService:true}
     ];
     const names = [];
     speechSynthesis.getVoices = () => voices;
@@ -130,12 +132,13 @@ async function check(browser, base) {
       line.onstart();
       line.onend();
     };
-    reader.room({speaker:'Pip',text:'Try the dial.'});
-    voices.pop();
-    reader.room({speaker:'Mike',text:'Can you hear me?'}, 'Look up.');
+    reader.room({speaker:'Nia',text:'Follow the whale.'}, {speaker:'Pip',text:'Try the dial.'});
+    voices.splice(4,1);
+    voices.splice(2,1);
+    reader.room({speaker:'Mike',text:'Can you hear me?'}, {speaker:'Tess',text:'Look up.'});
     return names;
   });
-  assert.deepEqual(attempts,['Lee (Enhanced)','Ryan Online (Natural)','Microsoft David','Microsoft David']);
+  assert.deepEqual(attempts,['Karen (Premium)','Lee (Enhanced)','Ryan Online (Natural)','Microsoft David','Microsoft Zira']);
   assert.deepEqual(errors,[]);
   const unsupported = await browser.newPage({reducedMotion:'reduce'});
   await unsupported.addInitScript(()=> {

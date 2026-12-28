@@ -4,7 +4,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css',
   '.webmanifest':'application/manifest+json','.webp':'image/webp','.svg':'image/svg+xml',
-  '.png':'image/png','.wav':'audio/wav'};
+  '.png':'image/png','.wav':'audio/wav','.mp3':'audio/mpeg'};
 
 // Use the same subdirectory as the deployment on GitHub Pages.
 module.exports = () => http.createServer((req, res) => {

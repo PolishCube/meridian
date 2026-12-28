@@ -28,23 +28,52 @@ async function check(browser, base) {
     const {recordings} = await import('../shared/recordings.js');
     const {default:light} = await import('../last-light/story.js');
     const {default:colony} = await import('../forgotten-colony/story.js');
-    const {rooms} = await import('../glass-sea/story.js');
+    const {rooms,encounters,ending} = await import('../glass-sea/story.js');
+    const {lastWave,radioLine} = await import('../glass-sea/calf.js');
+    const {answer,equation} = await import('../glass-sea/bench.js');
     const tasks = [...light.rooms,...colony.rooms,...rooms]
       .map(r=>r.puzzle?.question || r.task).filter(Boolean);
     if (tasks.length !== 22) throw Error('Unexpected number of puzzles');
-    for (const text of tasks) if (!recordings.has(text)) throw Error('No recording for '+text);
+    const lines = [...tasks, light.finale, colony.finale, light.reviewIntro];
+    for (const room of [...light.rooms,...colony.rooms]) {
+      if (room.entrySpeaker) lines.push(room.entryDialogue);
+      for (const spot of room.hotspots.filter(s=>s.kind==='character'))
+        lines.push(spot.description,spot.activationText,spot.afterText);
+      if (!room.puzzle) continue;
+      const p = room.puzzle;
+      lines.push('Correct. '+p.solution+'.');
+      if (p.reactionSpeaker) lines.push(p.companionReaction);
+      for (const frame of p.workbench || []) if (frame.review)
+        lines.push(frame.review.dialogue,frame.review.explanation);
+    }
+    for (const room of rooms) {
+      if (room.rows) {
+        const [x,y] = answer(room);
+        lines.push('Row A. '+equation(room,0)+'. Row B. '+equation(room,1)+'.',
+          'Both rows match. x = '+x+', and y = '+y+'.');
+      }
+      for (const whale of [{},{hello:'ss',ribbon:0,reef:0},{hello:'ll',ribbon:1}])
+        lines.push(radioLine(room,false,whale),radioLine(room,true,whale));
+    }
+    for (const scene of Object.values(encounters))
+      lines.push(scene.prompt,...scene.choices.map(choice=>choice[1]));
+    for (const hello of [undefined,'ss','sl','ls','ll']) lines.push(lastWave({hello}));
+    for (const ribbon of [undefined,0,1]) lines.push(ending({ribbon}));
+    for (const text of lines) if (text && !recordings.has(text)) throw Error('No recording for '+text);
     const decoder = new OfflineAudioContext(1,1,24000);
     for (const id of recordings.values()) {
-      const response = await fetch('../shared/voices/'+id+'.wav');
+      const response = await fetch('../shared/voices/'+id);
       const clip = await decoder.decodeAudioData(await response.arrayBuffer());
-      if (clip.duration < 1 || clip.duration > 14 || !clip.getChannelData(0).some(x=>Math.abs(x)>0.1))
+      if (clip.duration < 1 || clip.duration > 30 || !clip.getChannelData(0).some(x=>Math.abs(x)>0.1))
         throw Error('Check duration and volume of '+id);
     }
+    const partial = await fetch('../shared/voices/sea-nia-tree.mp3',{headers:{Range:'bytes=0-1'}});
+    if (partial.status !== 206 || (await partial.arrayBuffer()).byteLength !== 2) throw Error('Offline MP3 seek');
     return recordings.size;
   });
   console.log(count, 'voice clips decoded offline, including all 22 puzzle prompts');
   const action = name => page.click('[data-do="'+name+'"]:visible');
-  const playing = file => page.waitForFunction(name => window.clips.at(-1) === name+'.wav'
+  const playing = file => page.waitForFunction(name => window.clips.at(-1)?.split('.')[0] === name
     && !window.player.paused && window.player.currentTime>0, file);
   await page.reload();
   if (await page.innerText('#opening .listen') === 'Stop') await page.click('#opening .listen');
@@ -56,6 +85,8 @@ async function check(browser, base) {
   assert(await page.evaluate(()=>window.player.paused));
   await action('sound');
   await playing('light-stuck');
+  await action('advance');
+  await playing('light-rae-radio');
   await action('skip');
   await playing('light-pip');
   await playing('light-tool');
@@ -63,10 +94,19 @@ async function check(browser, base) {
   assert(await page.evaluate(()=>window.player.paused));
   await page.goto(base+'forgotten-colony/');
   await playing('colony-flight');
+  await action('advance');
+  await playing('colony-tess-radio');
+  await action('advance');
+  await playing('colony-nia-seed');
   await action('skip');
   await playing('colony-pip');
   await page.goto(base+'glass-sea/');
-  for (let i=0;i<3;i++) await action('advance');
+  await playing('sea-nia-tree');
+  await action('advance');
+  await playing('sea-tess-call');
+  await action('advance');
+  await playing('sea-nia-calf');
+  await action('advance');
   await playing('sea-rows');
   assert.deepEqual(errors,[]);
   console.log('All three stories played offline. Replay, interrupt, mute and queued clips passed.');
