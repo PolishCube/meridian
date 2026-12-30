@@ -8,6 +8,8 @@ See [The Forgotten Colony artwork](forgotten-colony.md) for the current cover, a
 
 See [The Glass Sea artwork](glass-sea.md) for the new cover, opening, ten locations and reunion. The earlier prompts below describe the original versions.
 
+See [The Night Bloom artwork](night-bloom.md#artwork) for the moth cover, opening, ending and both views of all eight garden sites.
+
 See [The Sun Kite artwork](sun-kite.md#art) for the flying mirror, the ridge trail and the first patch of sunlight in the schoolyard.
 
 ## Covers

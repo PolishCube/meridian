@@ -3,6 +3,7 @@ import {load as ship, systems as decks} from './last-light/mission.js';
 import {load as colony, systems as sites} from './forgotten-colony/mission.js';
 import {load as sea, systemList as stations} from './glass-sea/mission.js';
 import {load as sky, systems as flight} from './sky-post/mission.js';
+import {load as bloom, rooms as gardens} from './night-bloom/mission.js';
 import {load as kite, rooms as ridge} from './sun-kite/mission.js';
 
 const help = document.querySelector('dialog');
@@ -34,6 +35,7 @@ function refresh() {
   progress('colony', colony(), sites);
   progress('sea', sea(), stations);
   progress('sky', sky(), flight);
+  progress('bloom', bloom(), gardens);
   progress('kite', kite(), ridge);
   try {
     localStorage.setItem('meridian.storage-check', '1');

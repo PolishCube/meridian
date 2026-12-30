@@ -185,6 +185,7 @@ kbd { color: var(--gold); font: inherit }
   #colony img { object-position: 50% 40% }
   #sea img { object-position: 50% 24% }
   #sky img { object-position: 50% 26% }
+  #bloom img { object-position: 50% 23% }
   #kite img { object-position: 50% 13% }
   a:before { background: linear-gradient(90deg,#080f19 0 34%, #080f19d9 43%, #080f1969 60%, transparent 78%), linear-gradient(to top, #030708ee, transparent 52%) }
   .number { gap: 8px; font-size: 10px; margin-bottom: 0 }
@@ -223,6 +224,18 @@ kbd { color: var(--gold); font: inherit }
   .summary p { font-size: 13px; margin-bottom: 6px }
   .action { padding: 7px 0 }
   footer { margin-top: 8px }
+}
+/* Give six covers space for titles and saved progress. */
+@media(min-width:721px) {
+  nav:has(a:nth-child(6)) { gap: clamp(10px, 1.2vw, 20px) }
+}
+@media(min-width:1120px) and (min-height:651px) {
+  nav:has(a:nth-child(6)) a { height: clamp(330px, min(37vw,62dvh), 535px); --inset: clamp(13px, 1.2vw, 20px) }
+}
+@media (min-width:721px) and (max-width:1119px) {
+  nav:has(a:nth-child(6)) a { height: clamp(235px, calc((100dvh - 240px)/2), 430px); --inset: 14px }
+  nav:has(a:nth-child(6)) img { object-position: 50% 27% }
+  nav:has(a:nth-child(6)) .summary p { margin-block: 4px 10px }
 }
 @container (max-width: 185px) {
   .number { font-size: 10px; gap: 6px }

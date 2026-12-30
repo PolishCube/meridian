@@ -10,6 +10,7 @@ const games = [
   ['colony', 'forgotten-colony', 'Landing Pad', 'meridian.forgotten-colony.v1', 8],
   ['sea', 'glass-sea', 'Moon Pier', 'meridian.glass-sea.v1', 8],
   ['kite', 'sun-kite', 'Ridge Station', 'meridian.sun-kite.v1', 10],
+  ['bloom', 'night-bloom', 'Fern Gate', 'meridian.night-bloom.v1', 8],
   ['sky', 'sky-post', 'Signal Tower', 'meridian.sky-post.v1', 8]
 ];
 

@@ -8,11 +8,9 @@ A light blinks outside a stranded ship. A school bell rings on a moon that shoul
 | --- | --- | --- |
 | [![The Meridian above a planet at sunrise](last-light/cover.webp)](https://polishcube.github.io/meridian/last-light/) | [![Aster’s colony at sunset](forgotten-colony/cover.webp)](https://polishcube.github.io/meridian/forgotten-colony/) | [![A glass whale under the ice](glass-sea/cover.webp)](https://polishcube.github.io/meridian/glass-sea/) |
 | Repair six ship systems with algebra. Explore nine rooms and follow a signal to its source. | Restore eight sites with geometry. Explore eleven locations and bring an orchard back into sunlight. | Solve eight pairs of simultaneous equations. Navigate ten sites and reunite a calf with her mother. |
-
-| The Sky Post | The Sun Kite |
-| --- | --- |
-| [![A red mail airship among the clouds](sky-post/cover.webp)](https://polishcube.github.io/meridian/sky-post/) | [![A sun kite high above Aster](sun-kite/cover.webp)](https://polishcube.github.io/meridian/sun-kite/) |
-| Solve inequalities to bring the mail home. | Explore circles to bring sunlight to a schoolyard. |
+| **The Sky Post** | **The Night Bloom** | **The Sun Kite** |
+| [![A red mail airship among the clouds](sky-post/cover.webp)](https://polishcube.github.io/meridian/sky-post/) | [![A gold moth over a moon lily](night-bloom/cover.webp)](https://polishcube.github.io/meridian/night-bloom/) | [![A sun kite high above Aster](sun-kite/cover.webp)](https://polishcube.github.io/meridian/sun-kite/) |
+| Solve inequalities to bring the mail home. | Use probability to guide a moth through the garden before sunrise. | Explore circles to bring sunlight to a schoolyard. |
 
 ## Playing and saving
 
@@ -22,7 +20,7 @@ Start anywhere. Use the gold marker to follow your next objective, **Look** to i
 
 The first three adventures include recorded dialogue, 22 puzzle prompts, the endings and many directions. Choose **Listen** to hear the current message or **Stop** to interrupt it. If the first line is silent, tap **Listen** to start.
 
-The recordings are included in the offline game. Your browser reads the dialogue in **The Sky Post** and **The Sun Kite**, plus feedback that changes with your answer. Install an English voice on your device to hear those lines offline.
+The recordings are included in the offline game. Your browser reads the dialogue in **The Sky Post**, **The Night Bloom** and **The Sun Kite**, plus feedback that changes with your answer. Install an English voice on your device to hear those lines offline.
 
 Turn off **Read aloud automatically** in **Settings** to listen on demand. **Mute sound** silences voices and effects together. Each story remembers these choices when you reset progress.
 
@@ -33,6 +31,8 @@ In **The Last Light**, inspect a clue or a device to see the quantities in the p
 In **The Glass Sea**, light Moon Pier and tap the calf or choose **Look → Calf**. Teach her a two-flash greeting, play at the window and decide what to do with her gift. The [encounters](docs/glass-sea.md#meeting-the-calf) are optional. The Notebook keeps your memories.
 
 In [**The Sky Post**](docs/sky-post.md), help Nia bring a missing mail airship back to Aster School. Solve eight inequalities by moving the dots on a number line and choosing which values to include. **Test a value** compares your line with the original rule. Use the map to practise and the notebook to reread Nia’s reply.
+
+In [**The Night Bloom**](docs/night-bloom.md), guide a gold moth to the moon lily Nia’s grandad planted on her birthday. Eight Grade 7 probability puzzles take you from a spinning vent to a seed packet press. Run an experiment, mark possible outcomes and compare chances. Tap the moth to name her. **Practise this skill** gives you a new version of a puzzle while your **Notebook** keeps the original solution.
 
 In [**The Sun Kite**](docs/sun-kite.md), fly a mirror above the cliffs to bring sunlight to Kit’s schoolyard. Ten sites explore Grade 7 circles. Unroll a rim, roll a wheel and rearrange the mirror’s slices to see how the area formula works. Enter an exact answer with **π** or use 3.14. Open the **Notebook** to see how doubling a radius changes both circumference and area.
 

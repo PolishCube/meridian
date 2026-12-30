@@ -52,6 +52,7 @@ async function check(browser, base) {
   const action = name=>click('[data-do="'+name+'"]:visible');
   const read = ()=>page.evaluate(()=>finishSpeech().join(' '));
   const games = [
+    ['night-bloom', /moon lily/, /orange case/, /8 slots are equally likely/, /more than 1/],
     ['sun-kite', /winter the sun/, /orange case/, /120 centimetres across/, /too small/],
     ['last-light', /Survey complete/, /the red tool/, /3 marks.*8 marks.*more clicks/, /Try again/],
     ['forgotten-colony', /Halfway home/, /orange case/, /6 metres long and 4 metres wide/, /outside edge/],
@@ -75,7 +76,7 @@ async function check(browser, base) {
     assert.match(await read(),intro);
     await action('skip');
     assert.match(await read(),goal);
-    for (let i=0;i<(sea||sky||slug==='sun-kite'?4:3);i++) {
+    for (let i=0;i<(sea||sky||slug==='sun-kite'||slug==='night-bloom'?4:3);i++) {
       if (i) await read();
       await action('next');
     }

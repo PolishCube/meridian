@@ -31,7 +31,6 @@ async function run() {
     page.setDefaultTimeout(25000);
     const waitForBuild = n=>page.waitForFunction(n=>
       document.body?.dataset.build === String(n) && window.loadedCode === n,n);
-    const waitForMenu = ()=>page.locator('#ship').waitFor();
     const saves = ()=>page.evaluate(()=>({...localStorage}));
     const reconnect = ()=>page.evaluate(()=>window.dispatchEvent(new Event('online')));
     const settings = ()=>page.tap('#help-button');
@@ -51,10 +50,12 @@ async function run() {
       await page.tap('[data-do=next]');
       await page.tap('[data-do=next]');
       await page.tap('a.stories:visible');
-      await waitForMenu();
+      // The cards are visible before the menu module attaches the help handler.
+      await waitForBuild(1);
     }
     assert.equal(Object.keys(await saves()).filter(k=>k.endsWith('.v1')).length,stories.length);
-    await page.tap('#help-button');
+    await settings();
+    await page.locator('dialog[open]').waitFor();
     const before = await saves();
     release = build = 2;
     await reconnect();
