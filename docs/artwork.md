@@ -8,7 +8,11 @@ See [The Forgotten Colony artwork](forgotten-colony.md) for the current cover, a
 
 See [The Glass Sea artwork](glass-sea.md) for the new cover, opening, ten locations and reunion. The earlier prompts below describe the original versions.
 
+See [The Sun Kite artwork](sun-kite.md#art) for the flying mirror, the ridge trail and the first patch of sunlight in the schoolyard.
+
 ## Covers
+
+See [The Sky Post artwork](sky-post.md#artwork-and-prompts) for Ruby’s cover and the twelve frames from Aster School to the mail airship and back.
 
 `last-light/cover, forgotten-colony/cover, glass-sea/cover`
 

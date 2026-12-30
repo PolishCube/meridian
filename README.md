@@ -2,12 +2,17 @@
 
 [Play Meridian](https://polishcube.github.io/meridian/) · [The Last Light](https://polishcube.github.io/meridian/last-light/) · [The Forgotten Colony](https://polishcube.github.io/meridian/forgotten-colony/) · [The Glass Sea](https://polishcube.github.io/meridian/glass-sea/)
 
-A light blinks outside a stranded ship. A school bell rings on a moon that should be empty. A whale calls through the ice. Join the crew of the Meridian in three point-and-click maths adventures.
+A light blinks outside a stranded ship. A school bell rings on a moon that should be empty. A whale calls through the ice. Join the crew of the Meridian in a collection of point-and-click maths adventures.
 
 | The Last Light | The Forgotten Colony | The Glass Sea |
 | --- | --- | --- |
 | [![The Meridian above a planet at sunrise](last-light/cover.webp)](https://polishcube.github.io/meridian/last-light/) | [![Aster’s colony at sunset](forgotten-colony/cover.webp)](https://polishcube.github.io/meridian/forgotten-colony/) | [![A glass whale under the ice](glass-sea/cover.webp)](https://polishcube.github.io/meridian/glass-sea/) |
 | Repair six ship systems with algebra. Explore nine rooms and follow a signal to its source. | Restore eight sites with geometry. Explore eleven locations and bring an orchard back into sunlight. | Solve eight pairs of simultaneous equations. Navigate ten sites and reunite a calf with her mother. |
+
+| The Sky Post | The Sun Kite |
+| --- | --- |
+| [![A red mail airship among the clouds](sky-post/cover.webp)](https://polishcube.github.io/meridian/sky-post/) | [![A sun kite high above Aster](sun-kite/cover.webp)](https://polishcube.github.io/meridian/sun-kite/) |
+| Solve inequalities to bring the mail home. | Explore circles to bring sunlight to a schoolyard. |
 
 ## Playing and saving
 
@@ -15,9 +20,9 @@ Start anywhere. Use the gold marker to follow your next objective, **Look** to i
 
 ### Listen to a story
 
-Pip, Mike, Rae, Nia, Tess, Lumen and Captain Vega have recorded dialogue. Recordings also cover all 22 main puzzle prompts, the endings and many directions. Choose **Listen** to hear the current message or **Stop** to interrupt it. If the first line is silent, tap **Listen** to start.
+The first three adventures include recorded dialogue, 22 puzzle prompts, the endings and many directions. Choose **Listen** to hear the current message or **Stop** to interrupt it. If the first line is silent, tap **Listen** to start.
 
-The recordings are included in the offline game. Your browser reads the remaining text, such as feedback that changes with your answer. Install an English voice on your device to hear those lines offline.
+The recordings are included in the offline game. Your browser reads the dialogue in **The Sky Post** and **The Sun Kite**, plus feedback that changes with your answer. Install an English voice on your device to hear those lines offline.
 
 Turn off **Read aloud automatically** in **Settings** to listen on demand. **Mute sound** silences voices and effects together. Each story remembers these choices when you reset progress.
 
@@ -27,6 +32,10 @@ In **The Last Light**, inspect a clue or a device to see the quantities in the p
 
 In **The Glass Sea**, light Moon Pier and tap the calf or choose **Look → Calf**. Teach her a two-flash greeting, play at the window and decide what to do with her gift. The [encounters](docs/glass-sea.md#meeting-the-calf) are optional. The Notebook keeps your memories.
 
+In [**The Sky Post**](docs/sky-post.md), help Nia bring a missing mail airship back to Aster School. Solve eight inequalities by moving the dots on a number line and choosing which values to include. **Test a value** compares your line with the original rule. Use the map to practise and the notebook to reread Nia’s reply.
+
+In [**The Sun Kite**](docs/sun-kite.md), fly a mirror above the cliffs to bring sunlight to Kit’s schoolyard. Ten sites explore Grade 7 circles. Unroll a rim, roll a wheel and rearrange the mirror’s slices to see how the area formula works. Enter an exact answer with **π** or use 3.14. Open the **Notebook** to see how doubling a radius changes both circumference and area.
+
 The game saves progress in this browser on this device. The three individual PolishCube web games and this collection use the same save keys. In a browser profile sharing the same site storage, changes here also apply to the original game, including resets. Other browsers, installed apps with separate storage and the Windows editions have independent saves.
 
 Open the collection online once. Check **How to play** to see when the stories are ready offline. Install from your browser or use **Share → Add to Home Screen** in Safari. Each story has its own sound, motion and object name settings.
@@ -35,7 +44,7 @@ Open the collection online once. Check **How to play** to see when the stories a
 
 Open the game online. It checks for updates at launch, when you return or reconnect, and every 15 minutes while visible. A notice appears before the game reloads. You can finish your puzzle or choose **Later**. If progress could not be saved, the game stays open.
 
-If you still see an older version, choose **How to play → Refresh game files** on the menu or **Settings → Refresh game files** inside a story. For older installations without this button, open the [update page](https://polishcube.github.io/meridian/update.html) in the same browser. A refresh keeps your progress and settings in all three stories. Leave the browser’s site data intact. A failed download leaves the previous offline copy available.
+If you still see an older version, choose **How to play → Refresh game files** on the menu or **Settings → Refresh game files** inside a story. For older installations without this button, open the [update page](https://polishcube.github.io/meridian/update.html) in the same browser. A refresh keeps your progress and settings in every story. Leave the browser’s site data intact. A failed download leaves the previous offline copy available.
 
 ## Running locally
 
@@ -44,9 +53,9 @@ With Node.js 24, run `node tools/serve.cjs` in the repository root. Visit [the l
 ## Project structure
 
 - `index.html`, `menu.css` and `menu.js` provide story selection and progress.
-- `last-light/`, `forgotten-colony/` and `glass-sea/` contain each story’s missions, scenes, sound effects and puzzles.
+- Each story folder, such as `sky-post/`, contains its missions, scenes and puzzles.
 - `shared/` contains the film player, scene rendering, portraits, equipment, interface styles, read-aloud controls and offline support.
-- `sw.js` caches all three games, including audio byte ranges. Its cache names are scoped to this collection.
+- `sw.js` caches every story, including audio byte ranges. Its cache names are scoped to this collection.
 - [Artwork notes](docs/artwork.md) list the image prompts and the exported frames.
 
 The collection brings together [The Last Light](https://github.com/PolishCube/meridian-the-last-light/tree/bda39662ce560127b0800d1ed4b8cba2db09a41f), [The Forgotten Colony](https://github.com/PolishCube/meridian-the-forgotten-colony/tree/892fb4fb6a705d518a778bea0d7a68a39ccbdd60) and [The Glass Sea](https://github.com/PolishCube/meridian-the-glass-sea/tree/93f119d3ab58f12bbe33d306eaaabc00fa7d6e2e). All game files are included here. The original repositories retain their history.

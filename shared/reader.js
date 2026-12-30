@@ -3,8 +3,14 @@ import { recordings } from './recordings.js';
 // Keep the spoken version separate from the notation in the diagrams.
 export function spokenText(text) {
   const operators = {'+':'plus', '−':'minus', '×':'times', '÷':'divided by',
+    '<':'is less than', '>':'is greater than', '≤':'is less than or equal to', '≥':'is greater than or equal to',
     '=':'equals', '≠':'does not equal', '≈':'is about', 'π':'pi', '→':', so', '·':'.', '•':'.'};
   return text
+    .replace(/(\d+(?:\.\d+)?) cm(²?)(?=\s|[.,?!)]|$)/g, (_,n,power) =>
+      n + (power ? ' square ' : ' ') + 'centimetre' + (n === '1' ? '' : 's'))
+    .replace(/([\dr])²/g,'$1 squared')
+    .replace(/π (c?m)(²?)(?=\s|[.,?!)]|$)/g, (_,unit,power) =>
+      'π ' + (power ? 'square ' : '') + (unit === 'm' ? 'metres' : 'centimetres'))
     .replace(/(metre|litre|pi) \((?:1 m[²³]?|1 L|π)\)/g,'$1')
     .replace(/(\d+(?:\.\d+)?) (m[²³]?|L)(?=\s|[.,?!)]|$)/g, (_,n,unit) => {
       const name = {m:'metre','m²':'square metre','m³':'cubic metre',L:'litre'}[unit];
@@ -15,7 +21,7 @@ export function spokenText(text) {
     .replace(/=\s*\?/g,'equals the missing number')
     .replace(/^(\d?[AB])\s{2,}/gm,'Row $1. ')
     .replace(/≠ means/g,'The not equal sign means')
-    .replace(/[+−×÷=≠≈π→·•]/g, symbol => ' ' + operators[symbol] + ' ')
+    .replace(/[+−×÷=≠≈π→·•<>≤≥]/g, symbol => ' ' + operators[symbol] + ' ')
     .replace(/\b([xy])\b/g, letter => letter === 'x' ? 'ex' : 'why')
     .replace(/\s+([.,?!])/g,'$1').replace(/\s+/g,' ').trim();
 }

@@ -1,0 +1,97 @@
+/* The Sun Kite */
+.sun-kite #screen.shot0 img {object-position:38% 80%}
+.sun-kite #screen[data-shot="launch"] img {object-position:43% center}
+.sun-kite #screen.shot0 .titles {bottom:auto;top:18%}
+.sun-kite #screen.shot0:after {background:linear-gradient(150deg,#080915b8,transparent 61%)}
+.mark[data-id="case"] span {transform:translate(8%,-22%)}
+.mark[data-id="lumen"] span {transform:translateY(8%)}
+.verified {display:flex;gap:9px;align-items:center;color:var(--mint);font-weight:650;margin:10px 0}
+#panel .leadHead {gap:10px}
+.math,.rule,.caption {color:var(--mint)}
+.working #scene {aspect-ratio:auto;max-width:none;background:#102334;border:1px solid #344958;overflow:hidden}
+.drawing {width:100%;height:auto;letter-spacing:0;stroke-linecap:round;stroke-linejoin:round;font-weight:550;
+  background-image:linear-gradient(#adcada0a 1px,transparent 1px),linear-gradient(90deg,#adcada0a 1px,transparent 1px);
+  background-size:5% 10.67%}
+.caption {font-size:15px;margin:0;padding:5px 14px 12px;text-align:center}
+.views,.work-tools {display:flex;gap:8px}
+.views {background:#101b25;padding:10px;justify-content:center;border-top:1px solid var(--edge)}
+.views button,.work-tools button {font-size:14px;padding:7px 11px;flex:auto}
+.views button {max-width:200px}
+.views button[aria-pressed="true"] {background:#244447;color:#bdf6ed;border-color:var(--mint)}
+.work-tools {margin-top:9px}
+.work-tools button {background:transparent;color:var(--mint)}
+#question {color:var(--text);font-weight:540;font-size:clamp(16px,1.45vw,19px);margin-top:7px}
+#solve .rule {font-size:14px;margin:8px 0}
+#solve .stepper>div {min-width:0}
+#answer {font-variant-numeric:tabular-nums}
+#units {font-size:16px}
+#reading.error {text-align:left}
+.formula {padding:16px 12px;margin:14px 0;color:var(--gold);background:#0a151e;text-align:center;border-radius:6px;font-size:clamp(17px,4vw,22px);font-weight:600}
+#content .controls {margin-top:16px}
+.calc {max-width:370px;margin:auto}
+.calc output {display:block;text-align:right;padding:12px;background:#071523;color:var(--mint);font-size:22px;font-weight:650;overflow-wrap:anywhere}
+.keypad {display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.keypad button {font-size:19px}
+.keypad button[aria-label] {color:var(--gold)}
+.keypad button:last-child {grid-column:span 2}
+.calc p {font-size:14px}
+.lab label {display:flex;justify-content:space-between}
+.lab input {width:100%;accent-color:var(--gold);min-height:42px;margin:0}
+.lab table {width:100%;margin-bottom:12px;border-collapse:collapse;font-size:15px}
+.lab th,.lab td {text-align:right;border-bottom:1px solid var(--edge);padding:5px 0}
+.lab th:first-child {text-align:left;font-weight:500;color:var(--mint)}
+.lab td {white-space:nowrap;font-variant-numeric:tabular-nums}
+@keyframes roll {from {transform:translateX(-376.991px)}}
+@keyframes turn {from {transform:rotate(-360deg)}}
+body:not(.still) .rolling {animation:roll 1.8s ease-in-out both}
+body:not(.still) .spoke {transform-origin:444.991px 105px;animation:turn 1.8s ease-in-out both}
+@media(max-width:919px) and (min-height:551px) {
+  .working #panel {margin-top:12px}
+  .drawing {max-height:33dvh}
+}
+@media(max-width:620px) {
+  .working #panel {margin:10px 10px 0;padding:13px}
+  .caption {font-size:13px;padding:3px 10px 9px}
+  .views {padding:6px 10px;gap:5px}
+  .views button {padding:6px;font-size:13px}
+  .mark[data-id="case"] span {transform:translate(14%,-12%)}
+  #solve label {font-size:14px;margin:7px 0 5px}
+  #solve .rule {font-size:13px;margin:5px 0}
+  #question {margin-top:3px}
+}
+@media(max-width:370px) {
+  .working .location h1 {font-size:17px}
+  .lab table {font-size:12px}
+  .work-tools button {font-size:13px;padding-inline:5px}
+}
+@media(max-width:620px) and (max-height:710px) {
+  .working .eyebrow {display:none}
+  .working .drawing {max-height:clamp(125px,24dvh,163px)}
+  .working #panel {margin-top:6px;padding:9px 12px}
+  .working #question {font-size:15px;margin-top:0}
+  .working .caption {padding-block:0 6px}
+  .working .views {padding-block:4px}
+  #solve label {margin-block:4px 2px}
+}
+@media(max-width:620px) and (max-height:620px) {
+  .working #measure .caption {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .working .drawing {max-height:125px}
+  .working .location {height:38px}
+  .working #question {font-size:14px}
+  #solve .stepper button {min-height:44px}
+  #answer {height:42px}
+}
+@media(orientation:landscape) and (min-width:660px) and (max-height:550px) {
+  .working .world {position:static}
+  .views button {padding:5px 8px}
+  .views {padding:5px}
+  .caption {font-size:13px;padding-bottom:4px}
+  .working .drawing {max-height:clamp(120px,calc(100dvh - 254px),200px)}
+  .working #panel {padding:10px 12px}
+  .working .eyebrow {display:none}
+  .working #solve label {margin:4px 0}
+  #solve .wide,.work-tools {margin-top:6px}
+  #solve .primary {min-height:44px}
+  #question {font-size:15px}
+  #solve .rule {font-size:13px}
+}

@@ -8,7 +8,9 @@ const output = path.join(__dirname,'bin', chrome ? 'menu-chrome' : 'menu-webkit'
 const games = [
   ['ship', 'last-light', 'Docking Bay', 'meridian.the-last-light.v1', 6],
   ['colony', 'forgotten-colony', 'Landing Pad', 'meridian.forgotten-colony.v1', 8],
-  ['sea', 'glass-sea', 'Moon Pier', 'meridian.glass-sea.v1', 8]
+  ['sea', 'glass-sea', 'Moon Pier', 'meridian.glass-sea.v1', 8],
+  ['kite', 'sun-kite', 'Ridge Station', 'meridian.sun-kite.v1', 10],
+  ['sky', 'sky-post', 'Signal Tower', 'meridian.sky-post.v1', 8]
 ];
 
 async function check(browser, base) {
@@ -32,8 +34,8 @@ async function check(browser, base) {
   for (const [width,height] of [[1440,900],[1280,720],[850,1100],[390,844],[320,568],[844,390]]) {
     await page.setViewportSize({width,height});
     await pic('menu-'+width);
-    assert(await page.locator('nav a').evaluateAll(links => links.length === 3 &&
-      links.every(a => a.scrollWidth <= a.clientWidth+1 && a.scrollHeight <= a.clientHeight+1)), 'card text clipped');
+    assert(await page.locator('nav a').evaluateAll((links,ids) => ids.every(id=>links.some(a=>a.id===id)) &&
+      links.every(a => a.scrollWidth <= a.clientWidth+1 && a.scrollHeight <= a.clientHeight+1),games.map(([id])=>id)), 'missing or clipped card');
   }
   await page.setViewportSize({width:390,height:844});
   await page.focus('#help-button');
@@ -92,7 +94,7 @@ async function check(browser, base) {
   await page.setViewportSize({width:1280,height:800});
   await pic('continue-wide');
   assert.deepEqual(errors,[]);
-  console.log('Passed responsive menu, help, offline story selection, switching and all three saves');
+  console.log('Passed responsive menu, help, offline story selection, switching and independent saves');
   await ctx.close();
 }
 (async()=>{

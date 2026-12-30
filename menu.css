@@ -3,7 +3,7 @@
   --gold: #edcb94;
   --paper: #fcf8f0;
   --edge: #c7d5e02b;
-  --width: min(1190px, 90vw, max(1000px, 137dvh));
+  --width: min(1440px, 94vw);
   font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   background: #080d13;
   color: var(--paper);
@@ -60,9 +60,9 @@ h1 {
 }
 h1:before, h1:after { content: ""; height: 1px; width: 2em; background: linear-gradient(to right, transparent, #ecc98d94) }
 h1:after { transform: rotate(180deg) }
-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.75vw, 28px) }
+nav { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: clamp(12px, 1.45vw, 22px) }
 a {
-  --inset: clamp(17px, 2vw, 30px);
+  --inset: clamp(16px, 1.55vw, 24px);
   isolation: isolate;
   min-width: 0;
   position: relative;
@@ -75,7 +75,7 @@ a {
   color: inherit;
   text-decoration: none;
   container-type: inline-size;
-  height: clamp(340px, min(45vw, 64.5dvh), 615px);
+  height: clamp(340px, min(30vw, 64.5dvh), 500px);
   box-shadow: 0 14px 35px #0004;
   transition: transform .35s ease;
   -webkit-tap-highlight-color: transparent;
@@ -151,12 +151,24 @@ dialog button:hover { color: #16120e; background: #ffe0b3 }
 }
 #refresh-game { color: var(--gold); background: transparent; border-color: var(--edge); margin-top: 0; }
 kbd { color: var(--gold); font: inherit }
-@media(max-width: 900px) and (min-width: 721px) {
-  main { width: 95% }
-  a { --inset: 13px; height: min(54vw, 600px) }
-  .action { font-size: 14px; gap: 5px }
+@container (max-width: 245px) {
+  .action { gap: 5px; font-size: 14px }
   .action small { font-size: 12px }
-  .action svg { width: 20px }
+  .action svg { width: 18px }
+}
+@media(max-width: 1000px) and (min-width: 721px) {
+  main { width: 95% }
+  a { --inset: 12px; height: min(45vw, 475px) }
+  .number { font-size: 10px }
+  .number:before { width: 18px }
+  .summary p { font-size: 13px }
+}
+@media (min-width: 721px) and (max-width: 1119px) {
+  nav { grid-auto-flow: row; grid-template-columns: repeat(3,minmax(0,1fr)) }
+  a { --inset: 16px; height: clamp(235px, 34dvh, 450px) }
+  a img { object-position: 50% 30% }
+  .summary p { margin-block: 4px 12px; font-size: 15px }
+  .action { padding: 12px 0 }
 }
 @media(max-width: 720px) {
   .wordmark { gap: 8px; font-size: 15px; letter-spacing: .21em }
@@ -167,16 +179,18 @@ kbd { color: var(--gold); font: inherit }
   main { padding: 20px 0 16px; max-width: 540px; width: calc(100% - 32px) }
   h1 { font-size: clamp(30px, 8vw, 40px); margin-bottom: 20px }
   h1:before, h1:after { width: 1.1em }
-  nav { grid-template-columns: 1fr; gap: 14px }
-  a { height: clamp(170px, 24.5dvh, 275px); --inset: clamp(16px, 4vw, 22px) }
+  nav { grid-auto-flow: row; grid-template-columns: 1fr; gap: 10px }
+  a { height: clamp(170px, 21dvh, 240px); --inset: clamp(14px, 4vw, 22px) }
   a img { width: 66%; left: auto; object-position: 50% 28% }
   #colony img { object-position: 50% 40% }
   #sea img { object-position: 50% 24% }
+  #sky img { object-position: 50% 26% }
+  #kite img { object-position: 50% 13% }
   a:before { background: linear-gradient(90deg,#080f19 0 34%, #080f19d9 43%, #080f1969 60%, transparent 78%), linear-gradient(to top, #030708ee, transparent 52%) }
   .number { gap: 8px; font-size: 10px; margin-bottom: 0 }
   .number:before { width: 20px }
   h2 { font-size: clamp(24px, 7.25cqi, 34px); max-width: 75% }
-  #colony h2 { max-width: 8.5em; text-wrap: initial }
+  #colony h2 { max-width: 8.5em; text-wrap: initial; font-size: clamp(23px, 6.3cqi, 31px) }
   .summary p { margin: 4px 0 10px; font-size: 14px }
   .action { font-size: 14px; padding: 10px 0 }
   .action svg { width: 21px }
@@ -192,7 +206,7 @@ kbd { color: var(--gold); font: inherit }
   header { padding-block: 6px }
   main { padding: 10px 0 }
   h1 { font-size: 30px; margin-bottom: 14px }
-  a { height: max(280px, 100dvh - 178px); --inset: 16px }
+  a { height: max(280px, 100dvh - 178px); --inset: clamp(10px,1.45vw,16px) }
   a img, #colony img { object-position: 50% 38% }
   .number { font-size: 10px }
   .summary p { margin: 3px 0 10px }
@@ -209,6 +223,14 @@ kbd { color: var(--gold); font: inherit }
   .summary p { font-size: 13px; margin-bottom: 6px }
   .action { padding: 7px 0 }
   footer { margin-top: 8px }
+}
+@container (max-width: 185px) {
+  .number { font-size: 10px; gap: 6px }
+  .number:before { width: 16px }
+  h2 { font-size: clamp(19px,13cqi,23px); }
+  .summary p { font-size: 13px; text-wrap: balance }
+  .action:has(small) { display:grid; grid-template-columns:1fr auto; gap:2px }
+  .action small { grid-row:2; grid-column:1/-1 }
 }
 @media(prefers-reduced-motion: reduce) {
   a, a img, .action svg { transition: none; transform: none !important }

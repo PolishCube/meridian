@@ -1,4 +1,6 @@
 export const media = new Map();
+// A story can reuse an existing set of effects, including offline on iOS.
+export const effectURL = name => `${document.body.dataset.effects || './audio'}/${name}.wav`;
 
 export async function playFile(name,loop) {
   let file = media.get(name);
@@ -10,7 +12,7 @@ export async function playFile(name,loop) {
     file.crossOrigin = 'anonymous';
     file.setAttribute('playsinline','');
     file.setAttribute('webkit-playsinline','');
-    file.src = `./audio/${name}.wav`;
+    file.src = effectURL(name);
     file.loop = loop;
     media.set(name,file);
   }

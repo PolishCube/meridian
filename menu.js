@@ -2,13 +2,15 @@ import { offlineReady, checkForUpdate } from './shared/offline.js';
 import {load as ship, systems as decks} from './last-light/mission.js';
 import {load as colony, systems as sites} from './forgotten-colony/mission.js';
 import {load as sea, systemList as stations} from './glass-sea/mission.js';
+import {load as sky, systems as flight} from './sky-post/mission.js';
+import {load as kite, rooms as ridge} from './sun-kite/mission.js';
 
 const help = document.querySelector('dialog');
 document.querySelector('#refresh-game').onclick = event => checkForUpdate(event.currentTarget);
 document.querySelector('#help-button').addEventListener('click', () => help.showModal());
 offlineReady.then(ready => {
   document.querySelector('#offline').textContent = ready
-    ? 'All three stories are ready to play offline.'
+    ? 'All stories are ready to play offline.'
     : 'Offline play is unavailable. Stay online while playing.';
 });
 
@@ -31,6 +33,8 @@ function refresh() {
   progress('ship', ship(), decks);
   progress('colony', colony(), sites);
   progress('sea', sea(), stations);
+  progress('sky', sky(), flight);
+  progress('kite', kite(), ridge);
   try {
     localStorage.setItem('meridian.storage-check', '1');
     localStorage.removeItem('meridian.storage-check');

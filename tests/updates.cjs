@@ -44,7 +44,8 @@ async function run() {
       await caches.open('another-game:kept');
       localStorage.setItem('another-game','keep');
     });
-    for (const id of ['ship','colony','sea']) {
+    const stories=await page.locator('nav a').evaluateAll(links=>links.map(link=>link.id));
+    for (const id of stories) {
       await page.tap('#'+id);
       await page.tap('[data-do=skip]');
       await page.tap('[data-do=next]');
@@ -52,7 +53,7 @@ async function run() {
       await page.tap('a.stories:visible');
       await waitForMenu();
     }
-    assert.equal(Object.keys(await saves()).filter(k=>k.endsWith('.v1')).length,3);
+    assert.equal(Object.keys(await saves()).filter(k=>k.endsWith('.v1')).length,stories.length);
     await page.tap('#help-button');
     const before = await saves();
     release = build = 2;
@@ -66,7 +67,7 @@ async function run() {
     assert.ok(keys.includes('another-game:kept') && keys.includes('meridian-collection:http://other.local/game/:kept'));
     assert.equal(keys.filter(k=>k.endsWith(':release-2')).length,1);
     assert.ok(!keys.some(k=>k.endsWith(':release-1')));
-    assert.equal(await page.getByText('Continue',{exact:true}).count(),3);
+    assert.equal(await page.getByText('Continue',{exact:true}).count(),stories.length);
     await page.tap('#ship');
     await page.tap('[data-do=settings]');
     await page.locator('[data-do=update]').waitFor();

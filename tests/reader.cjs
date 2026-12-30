@@ -52,12 +52,14 @@ async function check(browser, base) {
   const action = name=>click('[data-do="'+name+'"]:visible');
   const read = ()=>page.evaluate(()=>finishSpeech().join(' '));
   const games = [
+    ['sun-kite', /winter the sun/, /orange case/, /120 centimetres across/, /too small/],
     ['last-light', /Survey complete/, /the red tool/, /3 marks.*8 marks.*more clicks/, /Try again/],
     ['forgotten-colony', /Halfway home/, /orange case/, /6 metres long and 4 metres wide/, /outside edge/],
-    ['glass-sea', /pear tree/, /orange case/, /plus and minus.*ex plus why equals 7.*2 times ex plus why equals 10/, /Neither row matches/]
+    ['glass-sea', /pear tree/, /orange case/, /plus and minus.*ex plus why equals 7.*2 times ex plus why equals 10/, /Neither row matches/],
+    ['sky-post', /bicycle bell/, /orange case/, /strength ex of at least 3/, /Your line leaves it out/]
   ];
   for (const [slug, intro, goal, puzzle, error] of games) {
-    const sea = slug === 'glass-sea';
+    const sea = slug === 'glass-sea', sky = slug === 'sky-post';
     await page.goto(base+slug+'/');
     assert.match(await read(),intro);
     await click('#opening .listen');
@@ -73,15 +75,16 @@ async function check(browser, base) {
     assert.match(await read(),intro);
     await action('skip');
     assert.match(await read(),goal);
-    for (let i=0;i<(sea?4:3);i++) {
+    for (let i=0;i<(sea||sky||slug==='sun-kite'?4:3);i++) {
       if (i) await read();
       await action('next');
     }
     assert.match(await read(),puzzle);
-    if (!sea) await page.fill('#answer','24');
+    if (sky) await click('[data-move="1"]');
+    else if (!sea) await page.fill('#answer','24');
     else await click('[data-dial="x+"]');
     assert.equal(await read(),'','No interruptions when editing a number');
-    await click(sea ? '[data-do=submit]' : '#solve [type=submit]');
+    await click(sea||sky ? '[data-do=submit]' : '#solve [type=submit]');
     assert.match(await read(),error);
     await action('hint');
     const hint = await read();
@@ -112,9 +115,12 @@ async function check(browser, base) {
   }
   const maths = await page.evaluate(async()=>{
     const {spokenText} = await import('../shared/reader.js');
-    return ['1 m, 24 m², 36 m³', '10 × 3.14 ≈ 31.4', '2x − y = 4', 'I’m Pip!'].map(spokenText);
+    return ['1 m, 24 m², 36 m³', '10 × 3.14 ≈ 31.4', '2x − y = 4', 'I’m Pip!',
+      '2 ≤ x < 7', 'x ≥ 4', 'x > −3', '1 cm, 1256 cm², 4π m², r²'].map(spokenText);
   });
-  assert.deepEqual(maths,['1 metre, 24 square metres, 36 cubic metres','10 times 3.14 is about 31.4','2 times ex minus why equals 4','I’m Pip!']);
+  assert.deepEqual(maths,['1 metre, 24 square metres, 36 cubic metres','10 times 3.14 is about 31.4','2 times ex minus why equals 4','I’m Pip!',
+    '2 is less than or equal to ex is less than 7','ex is greater than or equal to 4','ex is greater than minus 3',
+    '1 centimetre, 1256 square centimetres, 4 pi square metres, r squared']);
   const attempts = await page.evaluate(async () => {
     const {reader} = await import('../shared/reader.js');
     const voices = [

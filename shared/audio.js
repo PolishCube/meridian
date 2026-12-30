@@ -1,4 +1,4 @@
-import { media, playFile } from './media.js';
+import { media, playFile, effectURL } from './media.js';
 
 // A Home Screen app can get stuck resuming Web Audio on iOS. Play media
 // directly in the tap handler there, including on iPads in desktop mode.
@@ -10,7 +10,7 @@ const effects = new Set();
 
 function clip(name) {
   if (!clips.has(name)) {
-    const buffer = fetch(`./audio/${name}.wav`)
+    const buffer = fetch(effectURL(name))
       .then(response => response.arrayBuffer())
       .then(bytes => context.decodeAudioData(bytes))
       .catch(() => { clips.delete(name); return null; });
