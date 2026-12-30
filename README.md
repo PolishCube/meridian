@@ -18,9 +18,9 @@ Start anywhere. Use the gold marker to follow your next objective, **Look** to i
 
 ### Listen to a story
 
-The first three adventures include recorded dialogue, 22 puzzle prompts, the endings and many directions. Choose **Listen** to hear the current message or **Stop** to interrupt it. If the first line is silent, tap **Listen** to start.
+All six adventures include recorded dialogue, endings and directions. The recordings cover all 49 main puzzle prompts, including both parts of the launch arch. Choose **Listen** to hear the current message or **Stop** to interrupt it. If the first line is silent, tap **Listen** to start.
 
-The recordings are included in the offline game. Your browser reads the dialogue in **The Sky Post**, **The Night Bloom** and **The Sun Kite**, plus feedback that changes with your answer. Install an English voice on your device to hear those lines offline.
+The recordings work offline once the game has downloaded. Your browser reads any remaining lines, including feedback that depends on your answers and the results of experiments. Install an English voice on your device to hear those lines offline.
 
 Turn off **Read aloud automatically** in **Settings** to listen on demand. **Mute sound** silences voices and effects together. Each story remembers these choices when you reset progress.
 

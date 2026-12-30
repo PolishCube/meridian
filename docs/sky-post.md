@@ -10,7 +10,7 @@ Move a dot by tapping or dragging on the number line. The **−** and **+** butt
 
 **Test a value** lets you check the original rule against your line without changing it. Try 5.5 at the hangar. Would the launch lever unlock? Does the line you drew agree?
 
-Use **Ask Pip** for a hint or **Show me the steps** for a worked example. Return to a solved site on the **Map** to practise. **Notebook** keeps discoveries, solutions and Nia’s reply. The browser saves this story separately under `meridian.sky-post.v1`. Read-aloud uses browser speech synthesis and needs an English voice on the device for offline listening.
+Use **Ask Pip** for a hint or **Show me the steps** for a worked example. Return to a solved site on the **Map** to practise. **Notebook** keeps discoveries, solutions and Nia's reply. The browser saves this story separately under `meridian.sky-post.v1`. The dialogue, puzzles, hints and all three replies have offline recordings. For feedback that depends on your answer, offline listening uses an installed English voice.
 
 ## What the puzzles teach
 

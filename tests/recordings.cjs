@@ -24,7 +24,7 @@ async function check(browser, base) {
   await page.goto(base+'last-light/');
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller, null, {timeout:90000});
   await context.setOffline(true);
-  const count = await page.evaluate(async () => {
+  const {count, prompts, games} = await page.evaluate(async () => {
     const {recordings} = await import('../shared/recordings.js');
     const {default:light} = await import('../last-light/story.js');
     const {default:colony} = await import('../forgotten-colony/story.js');
@@ -33,8 +33,46 @@ async function check(browser, base) {
     const {answer,equation} = await import('../glass-sea/bench.js');
     const tasks = [...light.rooms,...colony.rooms,...rooms]
       .map(r=>r.puzzle?.question || r.task).filter(Boolean);
-    if (tasks.length !== 22) throw Error('Unexpected number of puzzles');
-    const lines = [...tasks, light.finale, colony.finale, light.reviewIntro];
+    const sky = await import('../sky-post/story.js');
+    const bloom = await import('../night-bloom/story.js');
+    const kite = await import('../sun-kite/story.js');
+    const {lesson} = await import('../sun-kite/circles.js');
+    const {notation, solution, ruleText} = await import('../sky-post/maths.js');
+    const {problem} = await import('../night-bloom/maths.js');
+    const {draft} = await import('../night-bloom/mission.js');
+    const spoken = text => text.replace(/(\d+)\/(\d+)/g,'$1 out of $2');
+    const lines = [light.finale, colony.finale, light.reviewIntro];
+    const games = [];
+    for (const [slug,story] of [['sky-post',sky],['night-bloom',bloom],['sun-kite',kite]]) {
+      const intro = (story.opening || story.shots).map(shot=>shot[2]);
+      lines.push(...intro,story.ending);
+      const first = story.rooms[0];
+      const question = first.task || spoken(problem(first.id,draft()).question);
+      games.push({slug,intro:intro.map(t=>recordings.get(t)),arrival:recordings.get(first.line),
+        question:recordings.get(question)});
+      for (const r of story.rooms) {
+        lines.push(r.line,r.ready,r.result,r.clue[1],r.gear?.detail,r.scan);
+        if (story === bloom) {
+          lines.push(r.moth[2]+' ',r.moth[2]+' What should we call her?');
+          for (const practice of [false,true]) {
+            const p = problem(r.id,draft(),practice);
+            if (!practice) tasks.push(spoken(p.question));
+            lines.push(spoken(p.question),...p.hints.map(spoken),spoken(p.proof));
+          }
+        } else if (story === sky) {
+          tasks.push(r.task);
+          lines.push(ruleText(r),notation(solution(r)),...r.steps.flat());
+        } else {
+          const first = lesson(r,0), last = lesson(r,1);
+          tasks.push(...new Set([first.task,last.task]));
+          lines.push(...first.steps.flat(),...last.steps.flat(),
+            'Correct. '+(last.exact?last.exact+' ≈ ':'')+last.value+' '+last.unit+'.');
+        }
+      }
+    }
+    for (const name of bloom.names) lines.push(bloom.ending.replace('Our moth',name));
+    lines.push(...sky.replies.map(reply=>reply[1]),...tasks);
+    if (tasks.length !== 49) throw Error('Unexpected number of main puzzle prompts');
     for (const room of [...light.rooms,...colony.rooms]) {
       if (room.entrySpeaker) lines.push(room.entryDialogue);
       for (const spot of room.hotspots.filter(s=>s.kind==='character'))
@@ -69,9 +107,9 @@ async function check(browser, base) {
     }
     const partial = await fetch('../shared/voices/sea-nia-tree.mp3',{headers:{Range:'bytes=0-1'}});
     if (partial.status !== 206 || (await partial.arrayBuffer()).byteLength !== 2) throw Error('Offline MP3 seek');
-    return recordings.size;
+    return {count:recordings.size,prompts:tasks.length,games};
   });
-  console.log(count, 'voice clips decoded offline, including all 22 puzzle prompts');
+  console.log(count, 'voice clips decoded offline, including all', prompts, 'main puzzle prompts');
   const action = name => page.click('[data-do="'+name+'"]:visible');
   const playing = file => page.waitForFunction(name => window.clips.at(-1)?.split('.')[0] === name
     && !window.player.paused && window.player.currentTime>0, file);
@@ -108,8 +146,29 @@ async function check(browser, base) {
   await playing('sea-nia-calf');
   await action('advance');
   await playing('sea-rows');
+  for (const {slug,intro,arrival,question} of games) {
+    const hear = file => playing(file.split('.')[0]);
+    await page.goto(base+slug+'/');
+    await hear(intro[0]);
+    await action('sound');
+    assert(await page.evaluate(()=>window.player.paused));
+    await action('sound');
+    await hear(intro[0]);
+    for (const clip of intro.slice(1)) {
+      await action('advance');
+      await hear(clip);
+    }
+    await action('skip');
+    await hear(arrival);
+    for (let i=0;i<4;i++) await action('next');
+    await hear(question);
+    await page.click('main .listen');
+    assert(await page.evaluate(()=>window.player.paused));
+    await page.click('main .listen');
+    await hear(question);
+  }
   assert.deepEqual(errors,[]);
-  console.log('All three stories played offline. Replay, interrupt, mute and queued clips passed.');
+  console.log('All six stories played offline. Replay, interrupt, mute and queued clips passed.');
 }
 
 (async () => {

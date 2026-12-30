@@ -30,7 +30,7 @@ The **Map** opens two paths after the loft. Finish the arch and sail in either o
 ## Implementation and checks
 
 - The independent browser save is `meridian.sun-kite.v1`. It remembers partial answers, including which part of the arch you reached.
-- The game uses Meridian’s crew portraits, the colony’s sound effects and the browser’s speech reader. An installed English voice lets **Listen** work offline.
+- The game uses Meridian's crew portraits and the colony's sound effects. **Listen** plays offline recordings of the dialogue, questions, hints and worked examples. An installed English voice reads additional feedback offline.
 - Run `node tests/kite.cjs` for the WebKit playthrough. Add `--chrome` for offline play, the early reel pickup and the alternate route. Screenshots go under `tests/bin/`.
 
 ## Art

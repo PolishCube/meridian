@@ -21,7 +21,7 @@ The eight original puzzles follow the probability skills in [Khan Academy's Grad
 
 Use **Ask Pip** for a hint or **Show me the steps** for a worked example. A chance can be a fraction, a decimal or a percentage, such as `1/2`, `0.5` or `50%`. The two symbol buttons help with phone keyboards. The Pollen Lab asks for a percentage and the lamps and stamps ask for whole numbers.
 
-Tap the moth after a puzzle to name her or see what she does next. The **Notebook** keeps discoveries, worked solutions and the final seed packet. Choose **Practise this skill** for a new version of a solved puzzle. Practice leaves the original readings and stamp intact. Browser voices read the new lines on supported devices. For offline speech, use an installed English voice.
+Tap the moth after a puzzle to name her or see what she does next. The **Notebook** keeps discoveries, worked solutions and the final seed packet. Choose **Practise this skill** for a new version of a solved puzzle. Practice leaves the original readings and stamp intact. The dialogue, questions, hints and all four versions of the ending have offline recordings. Your browser reads variable results such as the number of drops that hit a leaf. Install an English voice to hear those results offline.
 
 ## Implementation and checks
 
