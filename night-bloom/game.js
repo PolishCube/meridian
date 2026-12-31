@@ -26,10 +26,10 @@ function save() {
   } catch { $('#warning').hidden = false; }
 }
 
-// Leave the moth its own touch target when it lands on the equipment.
+// Follow the lever when it locks and leave the moth its own touch target.
 const moved = {
   pool: {clue:[97,305,148,165]},
-  fans: {device:[364,209,245,221]},
+  fans: {device:[364,209,245,221],clue:[98,161,174,238]},
   garden: {clue:[579,307,202,100]}
 };
 function places(r) {

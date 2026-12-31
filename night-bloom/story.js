@@ -24,7 +24,7 @@ export const rooms = [
   {
     id:'pool', title:'Mist Pool', needs:['airlock'], device:'Sprayer',
     station:[513,162,340,172], clueAt:[135,325,240,151], scout:110,
-    after:'pool-done', moth:[241,333,'A drop rolls down the leaf. She watches her reflection slide upside down into the pool.'],
+    after:'pool-done', moth:[241,356,'A drop rolls down the leaf. She watches her reflection slide upside down into the pool.'],
     goal:'Test the mist', action:'Set the sprayer',
     speaker:'Pip', line:'One drop on my lens and I walked into a fern. Twice. Let’s find out how often the big leaves catch the drops.',
     clue:['Leaves','The leaves overlap like roof tiles. On the underside, a little row of eggs glows like pearls.'],
@@ -33,7 +33,7 @@ export const rooms = [
   },
   {
     id:'bridges', title:'Twin Bridges', needs:['pool'], device:'Signpost',
-    station:[403,183,264,201], clueAt:[676,78,184,128], scout:96,
+    station:[400,161,348,202], clueAt:[676,78,184,128], scout:96,
     after:'bridges-done', moth:[651,184,'She flies the whole length of the handrail, dipping down to greet each light.'],
     goal:'Find the calmer route', action:'Mark the route',
     speaker:'Rae', line:'A gust just blew Pip into my backpack. The little moth needs still air. I logged the wind at both bridges.',
@@ -44,7 +44,7 @@ export const rooms = [
   {
     id:'lamps', title:'Lantern Walk', needs:['pool'], device:'Switches',
     station:[666,200,205,211], clueAt:[143,286,240,200], scout:359,
-    after:'lamps-done', moth:[430,264,'Pip turns his own lamp down low. She loops around him once, then settles on his head.'],
+    after:'lamps-done', moth:[476,319,'Pip turns his own lamp down low. She loops around him once, then settles on his head.'],
     goal:'Light a trail', action:'Switch on the lamps',
     speaker:'Pip', line:'Some of these old bulbs won’t light. I need an estimate so I can space the working ones along her path.',
     clue:['Cable','A little brass tag on the cable says “For night walks”. Grandad strung these lamps so we could find the lily in the dark.'],
@@ -73,8 +73,8 @@ export const rooms = [
   },
   {
     id:'fans', title:'Wind Hall', needs:['mast'], device:'Fans',
-    station:[465,220,400,213], clueAt:[146,257,162,226], scout:700,
-    after:'fans-done', moth:[617,175,'She circles the open tunnel twice. Pip is still holding the lever with both claws.'],
+    station:[465,220,400,213], clueAt:[171,149,176,258], scout:700,
+    after:'fans-done', moth:[655,182,'She circles the open tunnel twice. Pip is still holding the lever with both claws.'],
     goal:'Find a gap in the wind', action:'Signal the crossing',
     speaker:'Pip', line:'The fans blow down separate tunnels. When a fan stops, its tunnel is safe. I’ll wait for a clear light before I wave her through.',
     clue:['Lever','The lever locks a stopped fan in place. Once we spot a gap, we can hold it open for as long as she needs.'],

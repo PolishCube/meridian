@@ -44,8 +44,8 @@ function opening() {
 function objects(g) {
   const r=g.here, yard=stage(r)==='yard';
   const spots=[
-    ['station',yard?'Tricycle':r.device,yard?[461,263,170,145]:r.station,g.done(r),'search'],
-    ['clue',yard?'Swings':r.clue[0],yard?[109,231,160,157]:r.clueAt,state.seen.includes(r.id),'search'],
+    ['station',yard?'Tricycle':r.device,yard?[484,294,170,188]:r.station,g.done(r),'search'],
+    ['clue',yard?'Swings':r.clue[0],yard?[111,265,160,200]:r.clueAt,state.seen.includes(r.id),'search'],
     ['lumen','Lumen',[['ridge','tram','arch','loft','launch'].includes(r.id)?106:681,75,137,107],false,'talk']
   ];
   if (r.gear) spots.push(['case','Case',r.gear.at,state.found.includes(r.gear.id),'kit']);
