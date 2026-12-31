@@ -1,0 +1,34 @@
+#feedback.error { margin-top: 12px; color: var(--gold) }
+.pattern { width:100%; max-width:365px; margin:16px auto; display:flex; justify-content:space-between; gap:4%; color:#95eee2 }
+.pattern span { display:flex; flex:1; justify-content:space-evenly; padding:13px 2px; border-radius:8px;
+  border:1px solid #385160; background:linear-gradient(#061219,#102429); box-shadow:inset 0 2px 5px #020810ab }
+.pattern i { background:currentColor; width:clamp(7px,2.5vw,12px); aspect-ratio:1; border-radius:100%; box-shadow:0 0 7px currentColor }
+.pattern.reply, .sum { color:var(--gold) }
+.sum { font-size:20px; text-align:center }
+#pulse { position:absolute; pointer-events:none; width:6%; aspect-ratio:1; left:38%; top:34%; border-radius:50%;
+  border:2px solid #bfeff3; box-shadow:0 0 8px #a5f4ff80, inset 0 0 8px #a5f4ff80; opacity:0 }
+#pulse.reply { width:12%; left:76.5%; top:35%; border:none; box-shadow:none;
+  background:radial-gradient(ellipse,#fff9c8,#ffd6698f 28%,transparent 69%) }
+#screen.shot0:after { background:linear-gradient(transparent 54%,#04090ed9) }
+#screen.shot0 img { object-position:28% center }
+.titles { bottom:6%; max-width:95% }
+.titles strong { font-size:clamp(36px,5.4cqi,68px) }
+.titles:after { display:none }
+.map { grid-template-columns:1fr }
+.mark.done span { opacity:.82 }
+#scene[data-stage="solved"] .mark span { animation:none }
+@media (min-width:920px) and (min-height:551px) {
+  #panel { margin-top:56px }
+  #panel > p:not(.sum) { line-height:1.5 }
+  #panel > .primary { margin-top:20px }
+}
+@media (max-width: 620px) {
+  .working #radio { display: none }
+  .working #scene { max-width: 84%; margin: 0 auto 12px }
+  #deck { font-size: 10px }
+  .pattern { margin:12px auto }
+  .pattern span { padding:10px 2px }
+  #screen.shot0 img { content:url(./cover.webp); object-position:50% 42%; transform-origin:50% 38% }
+  .titles { bottom:7% }
+  .titles strong { max-width:9em; font-size:clamp(34px,10vw,54px) }
+}

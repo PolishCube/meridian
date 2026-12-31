@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian · Artwork and narration</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--gold:#f1c989;--teal:#94ddce;--line:#30404e;--dim:#a6bace;--panel:#111d29;font:15px/1.5 system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 75% 0,#19334960,transparent 580px),#080f17;color:#f7f4ed}
+header,main{margin:auto;width:min(1340px,93vw)}
+header,nav,.bar,.actions,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid var(--line)}
+header img{width:36px}
+header b,small{font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+header b{letter-spacing:.23em;color:var(--gold)}
+header span{padding-left:16px;border-left:1px solid var(--line);color:var(--dim)}
+a{color:var(--teal);text-underline-offset:4px}
+header a,.push{margin-left:auto}
+h1,h2,p{margin:0}
+h1{font:normal clamp(39px,5vw,62px)/1.14 Georgia,serif;letter-spacing:-.035em;margin:26px 0 6px}
+h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
+#counts,.muted,summary{color:var(--dim)}
+nav{gap:22px;border-bottom:1px solid var(--line);margin:20px 0;align-items:stretch}
+button,select,input{font:inherit;color:inherit;padding:8px 12px;border:1px solid var(--line);background:#182637;border-radius:5px;max-width:100%}
+button,select,summary{cursor:pointer}
+button{font-weight:550;font-size:14px}
+button:hover,select:hover{border-color:var(--gold)}
+nav button{border:0;background:transparent;border-bottom:3px solid transparent;border-radius:0;color:var(--dim);font-size:16px;padding:12px 0}
+nav button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#filter{margin-bottom:18px}
+#filter input[type=search]{min-width:0;flex:1 1 200px;background:#0c1621}
+#filter label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold)}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:34px}
+#grid:has(.poster){grid-template-columns:minmax(0,.71fr) repeat(2,minmax(0,1fr))}
+#grid.pairs{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#grid.list{grid-template-columns:1fr;gap:10px}
+article{border-radius:9px;overflow:hidden;border:1px solid var(--line);background:var(--panel);min-width:0;display:flex;flex-direction:column}
+.info{padding:13px 16px;overflow-wrap:anywhere}
+.poster{grid-row:span 2}
+.picture{position:relative;background:#152537;aspect-ratio:800/440;overflow:hidden;display:block}
+.poster .picture{aspect-ratio:1/2;flex:1;min-height:240px}
+.picture img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.reference .picture{aspect-ratio:3/2;background:#0b151e}
+.reference .picture img{object-fit:contain}
+.reference .info{flex:1;display:flex;flex-direction:column;gap:5px}
+.reference .actions{margin-top:auto;padding-top:8px}
+.reference small{letter-spacing:.05em}
+#find{margin-bottom:20px}
+#refCommand{display:block;margin-top:6px}
+.picture span{position:absolute;outline:1.5px solid #ade3db;background:#14363833;display:grid;place-items:center}
+.picture b{font-size:11px;background:#0a1420ed;color:#fff;padding:2px 5px;border-radius:3px}
+body:not(.boxes) .picture span{display:none}
+.status{color:var(--gold);letter-spacing:.06em}
+.good{color:var(--teal)}
+.warn{color:#ffbfab}
+code{color:#bcd1e3;font:13px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.actions{margin-top:10px;gap:8px;font-size:13px}
+.actions button{min-height:35px;padding:6px 10px;background:transparent}
+.actions button:first-child{color:var(--gold)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.line{flex-direction:row;gap:18px;padding:17px 20px}
+.line.playing{border-color:var(--teal);background:#152b32}
+#listen{margin:0 0 18px}
+#reference{min-width:0;flex:1 1 260px;max-width:410px}
+#reference audio{margin:0}
+#play{color:var(--teal)}
+#position{font-variant-numeric:tabular-nums}
+.take code{display:block;margin-top:5px}
+.role{width:132px;display:flex;align-items:center;gap:10px}
+.role img{width:40px;border-radius:50%}
+.role b{color:var(--gold);overflow-wrap:anywhere}
+.speech{flex:1 1 290px;overflow-wrap:anywhere}
+.speech p{font-size:16px;margin:4px 0}
+.speech small{color:var(--dim);letter-spacing:.05em}
+.take{width:260px;max-width:100%}
+audio{display:block;width:100%;height:38px;margin-top:6px}
+details{margin:10px 0 18px}
+details p{margin:8px 0;overflow-wrap:anywhere}
+article details{margin:8px 0 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:44vh;overflow:auto;color:#d6e2ef;user-select:text}
+.job{padding:18px}
+.job .bar{margin-bottom:14px}
+.cue{display:grid;grid-template-columns:56px auto;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+dialog{width:min(640px,94vw);background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:8px}
+dialog::backdrop{background:#000b}
+@media(max-width:970px){#grid,#grid:has(.poster){grid-template-columns:repeat(2,minmax(0,1fr))}.line .take{width:100%}}
+@media(max-width:640px){#grid,#grid:has(.poster),#grid.pairs{grid-template-columns:minmax(0,1fr)}
+header span{display:none}.poster .picture{min-height:0;width:min(240px,100%);margin:auto;flex:none}nav{gap:14px}nav button{font-size:14px}
+header{padding:12px 0}h1{margin-top:17px}.line{gap:10px}.role{width:auto}.line .speech{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><img src="../../../../shared/mark.svg" alt=""><b>Meridian</b><span>Story production</span><a href="plan.json" download>Download plan ↓</a></header>
+<main>
+<h1></h1><p id="counts"></p>
+<nav aria-label="Media"></nav>
+<div id="filter" class="bar">
+  <input type="search" placeholder="Find a scene, line or character" aria-label="Search">
+  <select id="speaker" aria-label="Speaker" hidden></select>
+  <select id="forFrame" aria-label="References for frame" hidden></select>
+  <select id="attention" aria-label="Line status" hidden>
+    <option value="">All lines</option><option value="flagged">Review first</option>
+    <option value="missing">Unrecorded</option><option value="blocked">Blocked</option>
+  </select>
+  <label id="toggle"><input type="checkbox">Show hotspots</label>
+  <label id="stageFilter"><input type="checkbox" id="staged">Staged only</label>
+</div>
+<div id="listen" class="bar" hidden>
+  <button id="play">Play visible</button>
+  <span id="position" class="muted" role="status"></span>
+  <div id="reference" class="push"></div>
+</div>
+<div id="find" class="muted" hidden>
+  <p>Search Wikimedia Commons from the Meridian folder, then reload. Add <code>--local</code> to search the collection offline.</p>
+  <code id="refCommand"></code>
+</div>
+<details id="help"><summary>How to prepare files</summary>
+<p>Copy a prompt for a single image or four frames. For speech, use one voice per character and review each transcript before recording. Save the finished sources with the suggested filenames under <code>input/</code> beside this page.</p>
+<p>Run <code id="stage"></code> from Meridian and reload. Inspect each staged frame and listen to each take. After review, run <code id="apply"></code>. Original files stay in the input folder.</p>
+<p>Choose a speaker to compare their reference. Listen for changed words, extra voices, missing syllables and abrupt joins. A single WAV named for a line replaces its batch cut. Save the master separately.</p>
+</details>
+<div id="grid"></div>
+</main>
+<dialog><h2>Copy this text</h2><pre></pre><form method="dialog"><button>Close</button></form></dialog>
+<script id="data" type="application/json">/* MEDIA_DATA */</script>
+<script>
+const data = JSON.parse(document.querySelector('#data').textContent);
+const $ = s=>document.querySelector(s);
+const grid = $('#grid'), speaker = $('#speaker'), query = $('[type=search]'), forFrame = $('#forFrame');
+const root = '../../../../';
+const attention = $('#attention'), play = $('#play'), position = $('#position');
+let queue = [], active;
+function stop() {
+  queue = [];
+  if (active) active.pause();
+  active = undefined;
+  play.textContent='Play visible';
+  position.textContent='';
+}
+function next() {
+  if (!queue.length) return stop();
+  active = queue.shift();
+  active.currentTime=0;
+  const row=active.closest('.line');
+  row.scrollIntoView({block:'nearest'});
+  position.textContent=active.dataset.speaker+' · '+(queue.length+1)+' left';
+  active.play().catch(()=>{stop();position.textContent='Could not play this clip.';});
+}
+play.onclick=()=>{
+  if (active) return stop();
+  queue=[...grid.querySelectorAll('.line audio')];
+  play.textContent='Stop';
+  next();
+};
+function player(host,source,name) {
+  const a=add(host,'audio');
+  a.controls=true;
+  a.preload='none';
+  a.src=source;
+  a.dataset.speaker=name;
+  a.setAttribute('aria-label',name);
+  a.onplay=()=>{
+    if (active && active!==a) stop();
+    for (const other of document.querySelectorAll('audio')) if (other!==a && !other.paused) other.pause();
+    a.closest('.line')?.classList.add('playing');
+  };
+  a.onpause=()=>a.closest('.line')?.classList.remove('playing');
+  a.onended=()=>{if (a===active) next();};
+}
+const add = (host,tag,text,cls='')=>{
+  const el=document.createElement(tag);
+  el.className=cls;
+  if (text !== undefined) el.textContent=text;
+  host.append(el);
+  return el;
+};
+function copy(host,label,value) {
+  const b=add(host,'button',label);
+  b.onclick=async()=>{
+    try {
+      await navigator.clipboard.writeText(value);
+      b.textContent='Copied';
+      setTimeout(()=>b.textContent=label,1400);
+    } catch {
+      $('dialog pre').textContent=value;
+      $('dialog').showModal();
+      const range=document.createRange();
+      range.selectNodeContents($('dialog pre'));
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+    }
+  };
+}
+function link(host,text,href) {
+  const a=add(host,'a',text);
+  a.href=href;
+  a.target='_blank';
+  a.rel='noopener';
+  return a;
+}
+function details(host,title,value) {
+  const node=add(host,'details');
+  add(node,'summary',title);
+  add(node,'pre',value);
+}
+const src = item => (item.preview ? 'preview/' : root) + item.target;
+function state(host,item) {
+  const status=item.preview ? 'Staged' : item.status;
+  add(host,'small',status,'status ' + (['Installed','Recorded'].includes(status) ? 'good' :
+    ['Missing file','Voice conflict','Long line'].includes(status) ? 'warn' : ''));
+}
+function picture(host,item) {
+  const a = link(host,'',src(item));
+  a.className='picture';
+  if (item.status !== 'Missing' || item.preview) {
+    const img=add(a,'img');
+    img.src=src(item);
+    img.alt=item.id;
+  } else a.textContent='Awaiting image';
+  for (const m of item.markers || []) {
+    const [x,y,w,h]=m.at;
+    const box=add(a,'span');
+    box.style.cssText=`left:${(x-w/2)/8}%;top:${(y-h/2)/4.4}%;width:${w/8}%;height:${h/4.4}%`;
+    add(box,'b',m.label);
+  }
+}
+function frame(f) {
+  const card=add(grid,'article',undefined,f.id==='cover'?'poster':'');
+  picture(card,f);
+  const info=add(card,'div',undefined,'info'), bar=add(info,'div',undefined,'bar');
+  add(bar,'h2',f.title || f.id.replaceAll('-',' ').replace(/^./,c=>c.toUpperCase()));
+  state(bar,f);
+  if (f.preview?.replace) add(info,'p','Replaces existing art','warn');
+  const controls=add(info,'div',undefined,'actions');
+  if (f.status==='Reference') add(controls,'code',f.target);
+  else {
+    copy(controls,'Copy prompt',f.prompt);
+    copy(controls,'Filename',f.input+'.png');
+  }
+  if (f.reference) link(controls,'Before',src(data.frames.find(r=>r.target===f.reference)));
+  if (f.preview && f.status!=='Missing') link(controls,'Original',root+f.target);
+  const count=data.references.filter(r=>!r.frame || r.frame===f.id).length;
+  if (count) add(controls,'button','References ('+count+')').onclick=()=>{
+    selectTab('References',f.id);
+    $('nav').scrollIntoView();
+  };
+  if (f.prompt) details(info,f.target,f.input+'.png\n\n'+f.prompt);
+}
+function reference(r) {
+  const card=add(grid,'article',undefined,'reference');
+  const preview=link(card,'',root+r.file);
+  preview.className='picture';
+  const image=add(preview,'img');
+  image.src=preview.href;
+  image.alt=r.title;
+  const info=add(card,'div',undefined,'info');
+  add(info,'small',(r.frame || 'Whole story')+' · '+r.query,'status');
+  add(info,'h2',r.title.replace(/\.(jpg|jpeg|png|webp)$/i,''));
+  if (r.provider==='Meridian') add(info,'code',r.file);
+  else {
+    const credit=add(info,'p',(r.artist || 'Credit unavailable')+' · ','muted');
+    if (r.license && r.licenseUrl?.startsWith('https://')) link(credit,r.license,r.licenseUrl);
+    else add(credit,'span',r.license || 'Check licence at source');
+  }
+  const actions=add(info,'div',undefined,'actions');
+  copy(actions,'Copy path',r.path);
+  if (r.source?.startsWith('https://commons.wikimedia.org/wiki/File:')) link(actions,'Wikimedia Commons ↗',r.source);
+  if (r.width) add(actions,'span',r.width+' × '+r.height,'muted');
+}
+function sheet(s) {
+  const card=add(grid,'article');
+  const tiles=add(card,'div',undefined,'mosaic');
+  for (const id of s.frames) picture(tiles,data.frames.find(f=>f.id===id));
+  const info=add(card,'div',undefined,'info');
+  add(info,'h2',s.frames.join(' · '));
+  add(info,'code',s.input+'.png');
+  const controls=add(info,'div',undefined,'actions');
+  copy(controls,'Copy sheet prompt',s.prompt);
+  copy(controls,'Filename',s.input+'.png');
+  details(info,'Prompt and references',[...s.references,s.prompt].join('\n'));
+}
+function role(host,name) {
+  const block=add(host,'div',undefined,'role');
+  if (['Pip','Nia','Mike','Rae','Tess','Lumen','Captain Vega'].includes(name))
+    add(block,'img').src=root+'shared/art/'+name.split(' ').at(-1).toLowerCase()+'.webp';
+  add(block,'b',name);
+}
+function line(l) {
+  const card=add(grid,'article',undefined,'line');
+  role(card,l.speakers.join(' / '));
+  const words=add(card,'div',undefined,'speech');
+  add(words,'small',l.at.join(' · '));
+  add(words,'p',l.text);
+  if (l.text!==l.spoken) add(words,'div','Read as “'+l.spoken+'”','muted');
+  const take=add(card,'div',undefined,'take');
+  state(take,l);
+  if (l.error) add(take,'p',l.error,'warn');
+  if (l.preview || l.status==='Recorded') player(take,src(l),l.speaker);
+  if (l.preview) {
+    const p=l.preview;
+    add(take,'code',p.seconds+' s · '+p.rate+' Hz · '+data.format.toUpperCase());
+    add(take,'code',p.source+' · '+p.from+'–'+p.to+' s');
+    for (const warning of p.warnings || []) add(take,'div',warning,'warn');
+  }
+  if (l.status==='To record') {
+    const controls=add(take,'div',undefined,'actions');
+    copy(controls,'Copy words',l.spoken);
+    copy(controls,'Filename',l.id+'.wav');
+  }
+}
+function batch(b) {
+  const card=add(grid,'article',undefined,'job'), bar=add(card,'div',undefined,'bar');
+  role(bar,b.speaker);
+  add(bar,'small',b.sound.seconds+' seconds · '+b.status,b.status==='Source saved'?'good':'status');
+  if (b.status==='Awaiting take') copy(bar,'Copy Sound JSON',JSON.stringify(b.sound,null,2));
+  if (b.status==='Choose voice') add(card,'p','Add this speaker to meridian-cast.json or supply a WAV.','warn');
+  if (b.status==='Partial') add(card,'p','Only the marked lines need individual takes.','warn');
+  details(card,'Delivery',b.sound.caption.description);
+  for(const [i,row] of b.sound.transcript.entries()) {
+    const div=add(card,'div',undefined,'cue');
+    add(div,'code',row.start+'s');
+    const words=add(div,'p',row.text);
+    if (b.status==='Partial' && b.missing.includes(b.ids[i])) add(words,'code',' · Missing '+b.ids[i]+'.wav','warn');
+  }
+  const controls=add(card,'div',undefined,'actions');
+  add(controls,'code',b.input+'.wav');
+  copy(controls,'Filename',b.input+'.wav');
+}
+const tabs=[['Artwork',data.frames,frame],['Sheets',data.sheets,sheet,'pairs'],['References',data.references,reference],
+  ['Voice lines',data.lines,line,'list'],['Batches',data.batches,batch,'pairs']];
+const tabsByHash={'#references':'References','#voices':'Voice lines','#batches':'Batches','#art':'Artwork'};
+let current=tabsByHash[location.hash] || (data.voicesOnly ? 'Voice lines' : 'Artwork');
+function selectTab(name,id='') {
+  current=name;
+  forFrame.value=id;
+  query.value='';
+  history.replaceState(null,'',Object.keys(tabsByHash).find(key=>tabsByHash[key]===name) || location.href.split('#')[0]);
+  show();
+}
+function show() {
+  const [,items,draw,layout]=tabs.find(([name])=>name===current);
+  stop();
+  const refs=draw===reference;
+  const comparison=$('#reference');
+  comparison.querySelector('audio')?.pause();
+  comparison.replaceChildren();
+  const sample=data.cast[speaker.value]?.reference;
+  if ((draw===line || draw===batch) && sample) {
+    add(comparison,'small',speaker.value+' · Reference','muted');
+    player(comparison,root+sample,speaker.value+' reference');
+  }
+  $('#listen').hidden=draw!==line && !(draw===batch && sample);
+  play.hidden=attention.hidden=draw!==line;
+  [...$('nav').children].forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===current)));
+  grid.querySelectorAll('audio').forEach(a=>{if (!a.paused) a.pause();});
+  grid.replaceChildren();
+  grid.className=layout || '';
+  speaker.hidden=draw!==line && draw!==batch;
+  $('#toggle').hidden=draw!==frame && draw!==sheet;
+  $('#stageFilter').hidden=$('#help').hidden=refs;
+  forFrame.hidden=$('#find').hidden=!refs;
+  query.placeholder=refs ? 'Filter saved references' : 'Find a scene, line or character';
+  $('#refCommand').textContent='node tools/story.cjs refs '+data.slug+(forFrame.value ? ' --frame '+forFrame.value : '')+' --query "subject" --json';
+  const staged=!refs && $('#staged').checked;
+  for (const item of items) {
+    if (draw===line) {
+      if (attention.value==='flagged' && !data.coverage.reviewFirst.includes(item.id)) continue;
+      if (attention.value==='blocked' && !data.coverage.blocked.includes(item.id)) continue;
+      if (attention.value==='missing' && item.status==='Recorded') continue;
+    }
+    if (refs && forFrame.value && item.frame && item.frame!==forFrame.value) continue;
+    if (!speaker.hidden && speaker.value && item.speaker!==speaker.value) continue;
+    if (staged && !(item.preview || item.frames?.some(id=>data.frames.find(f=>f.id===id).preview) ||
+        item.ids?.some(id=>data.lines.find(l=>l.id===id).preview))) continue;
+    const searchable=refs ? [item.title,item.query,item.frame,item.artist,item.license,item.provider,
+      item.provider==='Meridian' ? item.file : ''].join(' ') : JSON.stringify(item);
+    if (!searchable.toLowerCase().includes(query.value.toLowerCase())) continue;
+    draw(item);
+  }
+  play.disabled=!grid.querySelector('.line audio');
+  if (!grid.children.length) add(grid,'p',refs ? 'No matching references saved.' :
+    draw===batch && !data.batches.length ? 'No recording batches needed.' : 'No matching items.','muted');
+}
+tabs.forEach(([name])=>add($('nav'),'button',name).onclick=()=>selectTab(name));
+forFrame.add(new Option('All frames',''));
+for (const f of data.frames) forFrame.add(new Option(f.id,f.id));
+speaker.add(new Option('All voices',''));
+for (const name of new Set(data.lines.map(l=>l.speaker))) speaker.add(new Option(name,name));
+attention.onchange=speaker.onchange=forFrame.onchange=query.oninput=$('#staged').onchange=show;
+$('#toggle input').onchange=e=>document.body.classList.toggle('boxes',e.target.checked);
+$('h1').textContent=data.title;
+document.title=data.title+' · Media';
+$('#counts').textContent=`${data.frames.length} images  ·  ${data.references.length} references  ·  ${data.lines.filter(l=>l.status==='Recorded').length} of ${data.lines.length} lines recorded  ·  ${data.staged} staged`;
+if (data.coverage.reviewFirst.length) $('#counts').textContent+='  ·  '+data.coverage.reviewFirst.length+' flagged';
+const command='node tools/story.cjs media '+data.slug+(data.voicesOnly?' --voices-only':'')+(data.format==='mp3'?' --mp3':'');
+$('#stage').textContent=command+' --stage';
+$('#apply').textContent=command+' --apply';
+for(const note of data.notes) add($('#help'),'p',note,'muted');
+for(const issue of data.issues) add($('#help'),'p',issue,'warn');
+if(data.issues.length) $('#help').open=true;
+show();
+</script>
+</body>
+</html>

@@ -50,6 +50,12 @@ If you still see an older version, choose **How to play → Refresh game files**
 
 With Node.js 24, run `node tools/serve.cjs` in the repository root. Visit [the local collection](http://127.0.0.1:8080/meridian/). The game uses ES modules and a service worker, so open it through the local server.
 
+## Creating a story
+
+See the [story authoring guide](docs/authoring.md) for the playable starter, scene board, recording lists and browser playthroughs. Run `node tools/story.cjs --help` for commands or `node tools/story.cjs check --all` to inspect the current stories.
+
+Run `node tools/story.cjs media sky-post` to try the [artwork and narration tools](docs/media.md). The local review page combines image prompts, references, scene targets, recording scripts and available audio for one story. Use `node tools/story.cjs refs sky-post --query "airship" --local` to [find reference images](docs/media.md#find-reference-images) in Meridian. Omit `--local` to search Wikimedia Commons.
+
 ## Project structure
 
 - `index.html`, `menu.css` and `menu.js` provide story selection and progress.

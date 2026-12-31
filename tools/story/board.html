@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian · Scene positions</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:dark; --ink:#0a1017; --gold:#f3ce91; --teal:#a0dfdb; --edge:#354550; font:16px/1.45 system-ui,sans-serif }
+body { margin:0; background:var(--ink); color:#f7f6ec }
+header,main { width:min(1200px,94vw); margin:auto }
+header,.row { display:flex; flex-wrap:wrap; align-items:center; gap:12px }
+header { padding:20px 0; border-bottom:1px solid var(--edge) }
+header img { width:40px }
+header b { margin-right:auto; text-transform:uppercase; letter-spacing:.2em; color:var(--gold); font-size:14px }
+h1,h2,p { margin:0 }
+h1 { font:normal clamp(24px,4vw,38px)/1.2 Georgia,serif }
+h2 { font-size:18px }
+p { color:#becdd6 }
+main { margin:22px auto; display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:24px }
+label,button,select,input { font:inherit }
+button,select,input { max-width:100%; color:inherit; background:#17242e; border:1px solid var(--edge); border-radius:6px; padding:8px 12px; min-height:42px }
+button,select,input[type=checkbox] { cursor:pointer }
+button:hover,select:hover { border-color:var(--gold) }
+select { flex:1; min-width:140px; font-weight:600 }
+.row label { display:flex; align-items:center; gap:4px }
+input[type=checkbox] { accent-color:var(--gold); margin:0 4px; width:17px }
+#stage { position:relative; aspect-ratio:800/440; margin:14px 0; cursor:crosshair; touch-action:none; background:#182533; user-select:none; isolation:isolate }
+#stage img,#markers,#stage.grid:after { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+#stage.grid:after { content:""; background:linear-gradient(#fff3 1px,transparent 1px),linear-gradient(90deg,#fff3 1px,transparent 1px); background-size:10% 10%; z-index:1 }
+#stage img { object-fit:cover }
+#markers span { position:absolute; outline:2px solid var(--teal); background:#87e9e218; display:flex; align-items:center; justify-content:center }
+#markers b { background:#08141aef; padding:1px 6px; color:var(--teal); font-size:clamp(10px,1.5vw,14px); border-radius:4px }
+#markers span.selected { outline-color:var(--gold); background:#f3ce912a; z-index:2 }
+#markers .selected b { color:var(--gold) }
+aside { background:#101c26; padding:18px; border:1px solid var(--edge); border-radius:8px; align-self:start }
+aside p { font-size:14px; margin:8px 0 12px }
+#spots { display:grid; gap:6px; margin:12px 0 }
+#spots button { text-align:left; overflow-wrap:anywhere }
+#spots [aria-pressed=true] { color:var(--gold); border-color:var(--gold) }
+#coords { width:100%; background:var(--ink); font:15px monospace; margin:12px 0 }
+#copy { background:var(--gold); color:var(--ink); font-weight:bold }
+#status { color:var(--teal); min-height:20px }
+#pointer { margin-left:auto; font:14px monospace; color:var(--teal) }
+@media (max-width:820px) { main { grid-template-columns:1fr } #spots { grid-template-columns:repeat(auto-fit,minmax(100px,1fr)) } }
+</style>
+</head>
+<body>
+<header><img src="../../shared/mark.svg" alt=""><b>Scene positions</b><h1></h1></header>
+<main>
+  <section>
+    <div class="row">
+      <select aria-label="Scene" id="rooms"></select>
+      <label><input id="grid" type="checkbox">Grid</label>
+      <label><input id="show" type="checkbox" checked>Hotspots</label>
+    </div>
+    <div id="stage"><img id="scene" draggable="false" alt=""><div id="markers"></div></div>
+    <div class="row"><h2 id="file"></h2><output id="pointer">800 × 440</output></div>
+    <p id="goal"></p>
+  </section>
+  <aside>
+    <h2>Measure a target</h2>
+    <p>Select an object to see its bounds, or drag a rectangle on the image.</p>
+    <div id="spots"></div>
+    <label for="coords">Centre x, centre y, width, height</label>
+    <input id="coords" readonly>
+    <div class="row"><button id="copy">Copy array</button><button id="reset">Clear</button></div>
+    <p id="status" role="status"></p>
+    <p>Paste the result into the story source. Measurements here are temporary.</p>
+  </aside>
+</main>
+<script id="data" type="application/json">/* STORY_DATA */</script>
+<script>
+const $ = s => document.querySelector(s);
+const {title,slug,rooms} = JSON.parse($('#data').textContent);
+$('h1').textContent = title;
+const stage = $('#stage'), picker = $('#rooms');
+const scenes = rooms.flatMap(r => [r, ...(r.after ? [{...r,id:r.after,title:r.title + ' · After'}] : [])]);
+scenes.forEach((r,i) => picker.add(new Option(r.title,i)));
+let room, start, draft, selected;
+function draw() {
+  const layer = $('#markers');
+  layer.replaceChildren();
+  const current = draft || room.markers[selected]?.at;
+  $('#coords').value = current ? JSON.stringify(current) : '';
+  $('#copy').disabled = !current;
+  $('#status').textContent = current ? 'Top left at ' + (current[0] - current[2]/2) + ', ' + (current[1] - current[3]/2) : '';
+  function box(label,[x,y,w,h],active) {
+    const span = document.createElement('span'), name = document.createElement('b');
+    span.style.cssText = `left:${(x-w/2)/8}%;top:${(y-h/2)/4.4}%;width:${w/8}%;height:${h/4.4}%`;
+    name.textContent = label;
+    span.classList.toggle('selected', active);
+    span.append(name);
+    layer.append(span);
+  }
+  room.markers.forEach((m,i) => {
+    const active = i === selected;
+    $('#spots').children[i].setAttribute('aria-pressed',active);
+    if ($('#show').checked || active) box(m.label,m.at,active);
+  });
+  if (draft) box('New',draft,true);
+}
+function select(i) {
+  selected = i;
+  draft = start = null;
+  draw();
+}
+function change() {
+  room = scenes[picker.value];
+  const file = slug + '/art/' + room.id + '.webp';
+  $('#file').textContent = file;
+  $('#goal').textContent = room.goal;
+  $('#scene').alt = room.title;
+  $('#scene').src = '../../' + file;
+  $('#spots').replaceChildren();
+  room.markers.forEach((m,i) => {
+    const button = document.createElement('button');
+    button.textContent = m.label;
+    button.onclick = () => select(i);
+    $('#spots').append(button);
+  });
+  select(-1);
+}
+function point(event) {
+  const rect = stage.getBoundingClientRect();
+  const scale = (value,max) => Math.max(0,Math.min(max,Math.round(value*max)));
+  return [scale((event.clientX-rect.left)/rect.width,800),scale((event.clientY-rect.top)/rect.height,440)];
+}
+stage.onpointerdown = e => {
+  if (!e.isPrimary || e.button !== 0) return;
+  stage.setPointerCapture(e.pointerId);
+  select(-1);
+  start = point(e);
+};
+stage.onpointermove = e => {
+  if (!e.isPrimary) return;
+  const [x,y] = point(e);
+  $('#pointer').textContent = x + ', ' + y;
+  if (!start) return;
+  const [a,b] = start;
+  draft = x !== a && y !== b ? [(x+a)/2,(y+b)/2,Math.abs(x-a),Math.abs(y-b)] : null;
+  draw();
+};
+stage.onpointerup = e => { if (e.isPrimary) { stage.onpointermove(e); start = null; } };
+stage.onpointercancel = () => select(-1);
+$('#reset').onclick = () => select(-1);
+$('#grid').onchange = e => stage.classList.toggle('grid',e.target.checked);
+$('#show').onchange = draw;
+$('#copy').onclick = async () => {
+  const input = $('#coords');
+  try { await navigator.clipboard.writeText(input.value); $('#status').textContent = 'Array copied'; }
+  catch { input.select(); $('#status').textContent = 'Press Ctrl+C or ⌘C to copy'; }
+};
+picker.onchange = change;
+change();
+</script>
+</body>
+</html>

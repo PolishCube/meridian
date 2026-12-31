@@ -1,0 +1,9 @@
+#feedback.error { margin-top: 12px; color: var(--gold) }
+#panel > img { width: 80px; margin: auto; border-radius: 6px }
+.choice { color: var(--gold); font-size: 18px }
+#scene[data-stage="solved"] .background { filter: brightness(1.08) }
+@media (max-width: 620px) {
+  .working #radio { display: none }
+  .working #scene { max-width: 64%; margin: 0 auto 12px }
+  #deck { font-size: 10px }
+}
